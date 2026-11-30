@@ -42,6 +42,7 @@ for u in rows(units_f):
         "internal": num(u["Internal (sqft)"]), "external": num(u["External (sqft)"]), "total": num(u["Total (sqft)"]),
         "price": num(u["Selling price (AED)"]), "discount": str(u["Discount"]), "after": num(u["Price after discount (AED)"]),
         "plan": u["Payment plan"], "status": u["Status"] or "Available",
+        "pick": str(u.get("Unit of the day") or "").strip().lower() in ("yes", "y", "x", "1", "true"),
     })
 
 # ---- availability history -> badges ----
@@ -77,8 +78,14 @@ for u in live:
 sold_recent = [dict(s, project=s["key"].split("|")[0], unit=s["key"].split("|")[1]) for s in state["sold"] if recent(s["date"], 7)]
 if state_f: json.dump(state, open(state_f, "w"), indent=1)
 
+# ---- unit of the day: the row marked "Yes" in the sheet's "Unit of the day" column, else a daily rotation (newest projects first) ----
+rank = {p["name"]: i for i, p in enumerate(projects)}
+pool = sorted(live, key=lambda u: (rank.get(u["project"], 99), u["after"]))
+picked = [u for u in pool if u.get("pick")]
+uod = (picked or pool[d0.toordinal() % len(pool):] or [None])[0] if pool else None
+
 extras = json.load(open(extras_f))
-data = {"updated": updated, "today": today, "projects": projects, "units": live, "sold": sold_recent, "extras": extras}
+data = {"updated": updated, "today": today, "projects": projects, "units": live, "sold": sold_recent, "uod": (uod["project"] + "|" + uod["unit"]) if uod else "", "extras": extras}
 html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
