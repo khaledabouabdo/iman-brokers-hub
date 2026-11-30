@@ -78,12 +78,12 @@
   ]
  },
  "construction": {
-  "15 Cascade": 10,
-  "One Park Square": 18,
-  "One Sky Park": 9,
-  "One Park Central": 34,
-  "Gardens 2": 96,
-  "10 Oxford": 91
+  "Gardens 2": "BCC",
+  "10 Oxford": "BCC",
+  "One Park Central": 32.35,
+  "One Sky Park": 21.7,
+  "One Park Square": 20,
+  "15 Cascade": 10
  },
  "floorplans": {
   "113 Residences": {
