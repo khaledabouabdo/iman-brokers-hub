@@ -161,6 +161,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .md .bd{padding:22px}
 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:4px 0 20px}
 .spec div{background:var(--card);padding:12px}.spec span{display:block;font-size:12px;color:var(--mut)}.spec b{font-weight:600;font-size:15px}
+.lay{display:block;margin:0 0 20px;border:1px solid var(--line);background:#fff}.lay img{display:block;width:100%;max-height:70vh;object-fit:contain}
 .calc{border:1px solid var(--line)}.calc .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--stone)}
 .calc table td{padding:10px 16px}.calc .tot td{font-weight:700;border-bottom:0}
 .big{font:400 30px/1 Marcellus,serif;color:var(--g)}
@@ -351,7 +352,7 @@ const RANK=Object.fromEntries(D.projects.map((p,i)=>[p.name,i]));
 const img=n=>{const p=projByName[n];return p&&p.img?'img/'+p.img+'.jpg':''};
 const live=()=>[...new Set(units.map(u=>u.project))].sort((a,b)=>(RANK[a]??99)-(RANK[b]??99));
 const key=u=>u.project+'|'+u.unit;
-const dl=url=>{const m=String(url||'').match(/\/file\/d\/([\w-]+)/)||String(url||'').match(/^([\w-]{20,})$/);return m?'https://drive.google.com/uc?export=download&id='+m[1]:url};
+const dl=url=>{const m=String(url||'').match(/\/file\/d\/([\w-]+)/)||String(url||'').match(/^([\w-]{20,})$/);return m?'https://drive.usercontent.google.com/download?id='+m[1]+'&export=download&confirm=t':url};
 const isFolder=url=>/\/folders\//.test(String(url||''));
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const uid=u=>'u-'+slug(u.project)+'-'+slug(u.unit);
@@ -431,7 +432,7 @@ function ladderOpts(u){
  if(!X.alt_plans.includes(u.project)||!p.ladder)return base;
  return p.ladder.split('|').map(x=>{const [l,v]=x.split(':');const pct=parseFloat(v)||0;const lab=l.trim();return {label:lab,after:Math.round(u.price*(1-pct/100)),disc:pct+'%',sched:X.plans[lab]||X.plans[lab.replace(' (Standard)','')]||[[100,'On booking']]}});
 }
-function fpLink(u){const up=(X.unit_plans||{})[key(u)];if(up)return dl(up);const f=X.floorplans[u.project];if(!f)return '';const v=f.floors[String(floorNo(u.floor))]||f.all;return isFolder(v)?v:dl(v)}
+function fpLink(u){const up=(X.unit_plans||{})[key(u)];if(up)return up.startsWith('img/')?up:dl(up);const f=X.floorplans[u.project];if(!f)return '';const v=f.floors[String(floorNo(u.floor))]||f.all;return isFolder(v)?v:dl(v)}
 function shareText(u){return `${u.project} – Unit ${u.unit}\n${shortType(u.type)} · ${area(u.total)} · ${u.view}\n${moneyFull(u.after)}${/\d/.test(u.discount)?' (after '+u.discount+' discount)':''} · ${u.plan}\n\n${SITE}#${uid(u)}`}
 function openUnit(k){
  const u=units.find(x=>key(x)===k);if(!u)return;
@@ -441,12 +442,13 @@ function openUnit(k){
  <div class="hd"><img src="${esc(img(u.project))}" alt=""><div><span class="tag live">${esc(u.project)}</span>${badges(u)}<h3 style="margin-top:8px"><span class="u" style="font-size:inherit">${esc(u.unit)}</span> · ${esc(trType(u.type))}</h3></div></div>
  <div class="bd">
   <div class="spec"><div><span>${esc(t('floor'))}</span><b>${esc(trFloor(u.floor))}</b></div><div><span>${esc(t('view'))}</span><b>${esc(trView(u.view))}</b></div><div><span>${esc(t('total2'))}</span><b>${area(u.total)}</b></div><div><span>${esc(t('internal'))} / ${esc(t('external'))}</span><b>${area(u.internal)} / ${area(u.external)}</b></div><div><span>${esc(t('listPrice'))}</span><b>${moneyFull(u.price)}</b></div><div><span>${esc(t('priceAfter'))}</span><b>${moneyFull(u.after)}</b></div><div><span>${esc(t('perSq'))}</span><b>${S.cur} ${num(psf(u)*CUR[S.cur])}</b></div><div><span>${esc(t('handoverL'))}</span><b>${esc(p.handover||'')}</b></div></div>
+  ${(X.unit_plans||{})[k]&&X.unit_plans[k].startsWith('img/')?`<a class="lay" href="${esc(X.unit_plans[k])}" target="_blank" rel="noopener"><img src="${esc(X.unit_plans[k])}" alt="${esc(t('floorPlan'))} ${esc(u.unit)}" loading="lazy"></a>`:''}
   <div class="calc"><div class="ch"><b>${esc(t('payCalc'))}</b>${O.length>1?`<label class="f" style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0">${esc(t('option'))} <select id="calcO">${O.map((o,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(trPlan(o.label))} · ${esc(o.disc)} ${esc(t('off'))}</option>`).join('')}</select></label>`:`<span class="meta">${esc(trPlan(u.plan))}</span>`}</div><div id="calcB"></div></div>
   <p class="note">${esc(t('calcNote'))}</p>
   <div class="acts">
    <a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Khaled, please send me the sales offer for '+u.project+' unit '+u.unit+' ('+shortType(u.type)+', '+moneyFull(u.after)+').')}">${esc(t('reqOffer'))}</a>
    <a class="btn" href="https://wa.me/?text=${encodeURIComponent(shareText(u))}" target="_blank" rel="noopener">${esc(t('share'))}</a>
-   ${fp?`<a class="btn" href="${esc(fp)}" ${isFolder(fp)?'target="_blank" rel="noopener"':'download'}>${esc(isFolder(fp)?t('floorPlanOpen'):(X.unit_plans||{})[key(u)]?t('floorPlan'):t('floorPlanF'))}</a>`:''}
+   ${fp?`<a class="btn" href="${esc(fp)}" ${isFolder(fp)?'target="_blank" rel="noopener"':`download="${esc(slug(u.project)+'-'+slug(u.unit))}-layout"`}>${esc(isFolder(fp)?t('floorPlanOpen'):(X.unit_plans||{})[key(u)]?t('floorPlan'):t('floorPlanF'))}</a>`:''}
    ${p.brochure?`<a class="btn" href="${esc(dl(p.brochure))}" download>${esc(t('viewBrochure'))}</a>`:''}
    <button class="btn" id="mCopy">${esc(t('copyLink'))}</button>
    <button class="btn" id="mSel">${esc(on?t('remSel'):t('addSel'))}</button>
