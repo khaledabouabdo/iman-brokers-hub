@@ -267,11 +267,9 @@
  ],
  "form": {
   "action": "https://docs.google.com/forms/d/e/1FAIpQLSc3nmL_IYvwKIUWJzICQD-SfFJ0SaE0JLETpehqoiMsApBsoQ/formResponse",
-  "name": "entry.957663640",
-  "agency": "entry.241268708",
-  "whatsapp": "entry.187976634",
-  "email": "entry.1857503956",
-  "rera": "entry.401931035"
+  "company": "entry.241268708",
+  "phone": "entry.187976634",
+  "email": "entry.1857503956"
  },
  "track": {
   "launched": 19,
