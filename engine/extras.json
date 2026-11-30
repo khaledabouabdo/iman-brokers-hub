@@ -277,5 +277,17 @@
   "handed_over": 9,
   "handing_over": 2,
   "since": 2016
+ },
+ "unit_plans": {
+  "15 Cascade|614": "1ceb5fBT2uPny4KjngW1vXj3X7uYRwohl",
+  "15 Cascade|904": "1S5rkNscEIVBQEzqhsQ1Tt2Otk3E9mdR2",
+  "15 Cascade|836": "1nj-1yuZddwnK7j5aK5gNTcXywHEaD_KC",
+  "15 Cascade|421": "19aLwGjlX0Z__ZA04qWp48TY2b6tVlW7f",
+  "15 Cascade|431": "1iB5A1qPzPprvXVGYP_LbzvNJ1fRO3_4U",
+  "One Sky Park|A101": "1WiOZxaUaOSwukebHhBsmjNVqvfPBh31w",
+  "One Sky Park|A115": "1TrenQiZkK9Mr4ENzO05YTLCZWwRMTtht",
+  "One Sky Park|A303": "1AzP2gMfigvpOQsuwskcl6DQVQC5YIwMZ",
+  "One Sky Park|A305": "1eyvtz72ivRp0jcEZuPNNADWOaDJrm3HY",
+  "One Sky Park|A507": "1A-ZfMYtpSif0lFQrZVJWwVPEo0JfR6jy"
  }
 }
