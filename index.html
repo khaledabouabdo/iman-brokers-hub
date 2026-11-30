@@ -1,25 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iman Brokers Hub · Khaled</title>
+<title>Iman Brokers Hub · Khaled Mohamed</title>
+<meta name="description" content="Live availability across Iman Developers' projects: prices, discounts, payment plans, commission and brochures. Updated daily.">
+<meta property="og:title" content="Iman Developers · Live Availability">
+<meta property="og:description" content="Available units, prices, payment plans and brochures across Iman projects. Updated daily by Khaled Mohamed.">
+<meta property="og:image" content="https://iman-live-availability.khaledmohamed.ae/img/element.jpg">
+<meta property="og:url" content="https://iman-live-availability.khaledmohamed.ae/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* VOICE: Iman's own sales gallery — quiet luxury, exact numbers, nothing shouty
    IDEA: the developer's property brochure, turned into a live availability board
    PICTURE: Element's aerial render full-bleed behind the header; every project shown by its real render
-   COLOUR and TYPE: white, Iman forest green #064322, ink, warm stone #f3efe8, brass #a8875a for small marks; Marcellus caps + Montserrat
-   LAYOUT: hero; selling-now gallery; filters + units; terms; Element band; full portfolio; contact */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#111511,#eef0ec);--mut:light-dark(#5f665f,#9da69f);--line:light-dark(#e6e2da,#26302a);--stone:light-dark(#f3efe8,#151d18);--card:light-dark(#fff,#131a16);--g:light-dark(#064322,#6fc596);--gd:#064322;--gink:#fff;--brass:light-dark(#a8875a,#c9a878);--sel:light-dark(#e8f1ec,#16271d)}
+   COLOUR and TYPE: white, Iman forest green #064322, ink, warm stone #f3efe8, brass #a8875a for small marks; Marcellus caps + Montserrat (IBM Plex Sans Arabic in Arabic)
+   LAYOUT: hero; bar; sold ticker; selling now; units; terms; Element; track record; map; portfolio; register; contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#111511,#eef0ec);--mut:light-dark(#5f665f,#9da69f);--line:light-dark(#e6e2da,#26302a);--stone:light-dark(#f3efe8,#151d18);--card:light-dark(#fff,#131a16);--g:light-dark(#064322,#6fc596);--gd:#064322;--brass:light-dark(#a8875a,#c9a878);--sel:light-dark(#e8f1ec,#16271d);--red:light-dark(#a3261c,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Montserrat,system-ui,sans-serif}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.01em}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0}
 h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(28px,3.4vw,40px);text-transform:uppercase}h3{font-size:22px}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.mark{font-family:Marcellus,serif;letter-spacing:.42em;font-size:22px;line-height:1}.mark small{display:block;font:500 9px/1 Montserrat,sans-serif;letter-spacing:.5em;margin-top:6px;opacity:.85}
+.mark{font-family:Marcellus,serif;letter-spacing:.42em;font-size:22px;line-height:1;direction:ltr}.mark small{display:block;font:500 9px/1 Montserrat,sans-serif;letter-spacing:.5em;margin-top:6px;opacity:.85}
 .hero{position:relative;color:#fff;background:#0b1a12 center/cover no-repeat;min-height:min(92vh,760px);display:flex;flex-direction:column;padding-top:20px;padding-bottom:0}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,11,.6) 0%,rgba(4,20,11,.25) 28%,rgba(4,20,11,.78) 55%,rgba(4,20,11,.95) 100%)}
 .hero>*{position:relative}.hero>.wrap{width:100%}
@@ -27,50 +37,58 @@ h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(28px,3.4vw,40px);text-trans
 .hero .lede{max-width:52ch;font-size:17px;margin:14px 0 0;color:rgba(255,255,255,.9)}
 .hgrow{flex:1;display:flex;align-items:flex-end;padding:48px 0 32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid currentColor;background:transparent;color:inherit;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
-.btn.g{background:var(--gd);border-color:var(--gd);color:#fff}.btn.w{background:#fff;border-color:#fff;color:var(--gd)}
+[dir=rtl] .btn{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+.btn.g{background:var(--gd);border-color:var(--gd);color:#fff}.btn.w{background:#fff;border-color:#fff;color:var(--gd)}.btn.sm{min-height:40px;padding:0 14px;font-size:12px}
 .btn:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.35)}
 .figs div{padding:18px 16px 26px 0}.figs b{font:400 clamp(28px,3.6vw,44px)/1 Marcellus,serif;display:block}
 .figs span{font-size:13px;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:8px;margin-top:8px}.figs span::before{content:"";width:6px;height:6px;background:var(--brass)}
 .who{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);background:rgba(4,20,11,.55);backdrop-filter:blur(6px);padding:10px 18px 10px 10px;border:1px solid rgba(255,255,255,.2)}.who b{display:block;color:#fff;font:400 20px Marcellus,serif;margin-bottom:2px}
 .who img{width:84px;height:105px;object-fit:cover;display:block}
-.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}.me img{width:150px;height:188px;object-fit:cover;display:block}
-.bar{position:relative;z-index:5;background:var(--gd);color:#fff;padding:10px max(5vw,16px)}
+.bar{position:relative;z-index:500;background:var(--gd);color:#fff;padding:10px max(5vw,16px)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .seg{display:inline-flex;border:1px solid rgba(255,255,255,.5)}
 .seg button{min-height:40px;padding:0 14px;border:0;background:transparent;color:rgba(255,255,255,.8);font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--gd)}
 .bar label{display:flex;align-items:center;gap:8px;font-size:13px}.bar select{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.bar select option{color:#111}
-.upd{font-size:13px;color:rgba(255,255,255,.8);margin-left:auto}
+.upd{font-size:13px;color:rgba(255,255,255,.8);margin-inline-start:auto}
+.ticker{background:var(--stone);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);font-size:14px}
+.ticker .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.ticker b{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.ticker span{white-space:nowrap}.ticker span+span::before{content:"·";margin-inline-end:18px;color:var(--mut)}
 select,input{min-height:46px;font:16px Montserrat,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;padding:0 10px}
+[dir=rtl] select,[dir=rtl] input{font-family:"IBM Plex Sans Arabic",sans-serif}
 label.f{display:grid;gap:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g);font-weight:600;margin-bottom:12px}.eyebrow::before{content:"";width:7px;height:7px;background:var(--g)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;color:#fff;text-align:left;border:0;padding:0;cursor:pointer;background:#0b1a12;font:inherit}
+.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;color:#fff;text-align:start;border:0;padding:0;cursor:pointer;background:#0b1a12;font:inherit}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,18,10,.9))}
-.tile div{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}.tile h3{font-size:26px}.tile p{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
-.tile .cnt{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:var(--gd);font-size:12px;font-weight:700;padding:6px 10px;letter-spacing:.04em}
+.tile div{position:absolute;inset-inline:18px;bottom:18px;z-index:1}.tile h3{font-size:26px}.tile p{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
+.tile .cnt{position:absolute;top:14px;inset-inline-start:14px;z-index:1;background:#fff;color:var(--gd);font-size:12px;font-weight:700;padding:6px 10px;letter-spacing:.04em}
 .tile[aria-pressed=true]{outline:3px solid var(--brass);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.tile img{transition:transform .6s}.tile:hover img{transform:scale(1.04)}}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:26px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{min-height:42px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--gd);border-color:var(--gd);color:#fff}.chip small{font-weight:500;opacity:.75;margin-left:6px}
+[dir=rtl] .chip{font-family:"IBM Plex Sans Arabic",sans-serif}
+.chip[aria-pressed=true]{background:var(--gd);border-color:var(--gd);color:#fff}.chip small{font-weight:500;opacity:.75;margin-inline-start:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;text-align:start;padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
 td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.sel td{background:var(--sel)}
+#tb tr{cursor:pointer}#tb tr:hover td{background:var(--stone)}#tb tr.sel:hover td{background:var(--sel)}
 .th{width:64px}.th img{width:64px;height:44px;object-fit:cover;display:block}
-.u{font:400 19px Marcellus,serif}.pj{font-size:12px;color:var(--mut);display:block}
-.disc{display:inline-block;padding:2px 7px;background:var(--gd);color:#fff;font-size:12px;font-weight:600;margin-left:4px}
+.u{font:400 19px Marcellus,serif;direction:ltr;unicode-bidi:isolate}.pj{font-size:12px;color:var(--mut);display:block}
+.disc{display:inline-block;padding:2px 7px;background:var(--gd);color:#fff;font-size:12px;font-weight:600;margin-inline-start:4px}
 .was{text-decoration:line-through;color:var(--mut);font-size:12px;display:block}
+.bdg{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-inline-start:6px;vertical-align:middle;line-height:1.2}
+.bdg.new{background:var(--gd);color:#fff}.bdg.back{background:var(--brass);color:#fff}.bdg.drop{background:var(--red);color:#fff}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .empty{padding:28px;text-align:center;color:var(--mut)}
-.tray{position:sticky;bottom:0;z-index:6;background:var(--gd);color:#fff;padding:12px max(5vw,16px);display:none;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.tray{position:sticky;bottom:0;z-index:600;background:var(--gd);color:#fff;padding:12px max(5vw,16px);display:none;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
 .tray.on{display:block}.tray .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.terms{background:var(--stone)}
+.terms,.stone{background:var(--stone)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:28px}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .card .im{aspect-ratio:16/9;overflow:hidden;background:var(--stone)}.card .im img{width:100%;height:100%;object-fit:cover;display:block}
@@ -88,12 +106,60 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .el img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .pp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.35);margin:22px 0}
 .pp div{padding:14px 10px 0 0;font-size:13px;color:rgba(255,255,255,.85)}.pp b{font:400 32px/1 Marcellus,serif;display:block;color:#fff;margin-bottom:6px}
+.prog{height:6px;background:var(--line);margin-top:4px}.prog i{display:block;height:100%;background:var(--g)}
+/* track record */
+.tr-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.tr-figs div{padding:18px 12px 8px 0}.tr-figs b{font:400 clamp(34px,4.4vw,56px)/1 Marcellus,serif;color:var(--g);display:block}.tr-figs span{font-size:14px;color:var(--mut)}
+.cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;margin-top:30px}
+.cons div{font-size:14px}.cons .row{display:flex;justify-content:space-between;gap:8px}
+.rrs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:10px}
+.rr{flex:0 0 min(340px,82vw);scroll-snap-align:start}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--stone);user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .hnd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.cmp .hnd::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--gd);display:grid;place-items:center;font-size:18px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.08em;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;direction:ltr}
+.rr p{margin:10px 0 0;font-size:14px}
+.rowbtn{display:flex;gap:8px;margin-top:14px}
+/* map */
+.mapw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:28px}
+#map{height:520px;background:var(--stone);border:1px solid var(--line);z-index:1}
+.mlist{max-height:520px;overflow:auto;border:1px solid var(--line)}
+.mlist button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Montserrat,sans-serif;text-align:start;cursor:pointer;min-height:44px}
+[dir=rtl] .mlist button{font-family:"IBM Plex Sans Arabic",sans-serif}
+.mlist button:hover{background:var(--stone)}.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;margin-inline-end:8px}
+.pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.leaflet-popup-content{font:14px/1.5 Montserrat,sans-serif;margin:12px 14px}.leaflet-popup-content b{font:400 18px Marcellus,serif}
+/* register */
+.reg{background:var(--gd);color:#fff}.reg .meta{color:rgba(255,255,255,.82)}
+.reg form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.reg label.f{color:rgba(255,255,255,.8)}.reg input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff}
+.reg .full{grid-column:1/-1}.ok{background:#fff;color:var(--gd);padding:18px;font-weight:600}
+/* modal */
+.ov{position:fixed;inset:0;z-index:1000;background:rgba(5,15,9,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px}
+.ov.on{display:flex}
+.md{background:var(--bg);color:var(--ink);width:min(820px,100%);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.md .hd{position:relative;aspect-ratio:21/8;background:#0b1a12;color:#fff;overflow:hidden}.md .hd img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.md .hd div{position:absolute;inset-inline:22px;bottom:16px}.md .hd h3{font-size:30px}
+.md .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border:0;background:#fff;color:var(--gd);font-size:22px;cursor:pointer}
+.md .bd{padding:22px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:4px 0 20px}
+.spec div{background:var(--card);padding:12px}.spec span{display:block;font-size:12px;color:var(--mut)}.spec b{font-weight:600;font-size:15px}
+.calc{border:1px solid var(--line)}.calc .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--stone)}
+.calc table td{padding:10px 16px}.calc .tot td{font-weight:700;border-bottom:0}
+.big{font:400 30px/1 Marcellus,serif;color:var(--g)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cmpt th,.cmpt td{text-align:start;white-space:normal}.cmpt th{width:22%}.cmpt td{border-inline-start:1px solid var(--line)}
 .foot{background:#0b1a12;color:#fff}.foot .meta,.foot .note{color:rgba(255,255,255,.7)}
 .ft{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}.me img{width:150px;height:188px;object-fit:cover;display:block}
 .scroll{overflow-x:auto}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.two{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pp{grid-template-columns:repeat(2,minmax(0,1fr))}.who{width:100%}.me{grid-template-columns:110px minmax(0,1fr)}.me img{width:110px;height:138px}.upd{margin-left:0}}
-@media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(4,20,11,.55),rgba(4,20,11,.82) 30%,rgba(4,20,11,.95))}.gal{grid-template-columns:1fr}.tile{aspect-ratio:16/11}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack td.n{text-align:start}.stack td.th{padding-inline-start:0}.stack td.th::before{display:none}.th,.th img{width:100%;height:auto;aspect-ratio:16/7}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;z-index:1100;display:none}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.mapw{grid-template-columns:1fr}#map{height:400px}.mlist{max-height:260px}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.figs,.tr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pp{grid-template-columns:repeat(2,minmax(0,1fr))}.who{width:100%}.upd{margin-inline-start:0}.me{grid-template-columns:110px minmax(0,1fr)}.me img{width:110px;height:138px}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.reg form{grid-template-columns:1fr}.md .hd{aspect-ratio:16/8}}
+@media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(4,20,11,.55),rgba(4,20,11,.82) 30%,rgba(4,20,11,.95))}.gal{grid-template-columns:1fr}.tile{aspect-ratio:16/11}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack td.n{text-align:start}.stack td.th{padding-inline-start:0}.stack td.th::before{display:none}.th,.th img{width:100%;height:auto;aspect-ratio:16/7}.md .bd{padding:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -101,13 +167,13 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 <header class="band hero" style="background-image:url('img/element.jpg')">
  <div class="wrap nav">
   <div class="mark">IMAN<small>DEVELOPERS</small></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn w" href="https://wa.me/971525797173">WhatsApp me</a><a class="btn" href="#availability">See availability</a></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn w" href="https://wa.me/971525797173" data-i="waMe">WhatsApp me</a><a class="btn" href="#availability" data-i="seeAv">See availability</a></div>
  </div>
- <div class="wrap hgrow" style="width:100%">
+ <div class="wrap hgrow">
   <div style="width:100%">
    <div class="nav" style="align-items:flex-end">
-    <div><h1>Brokers Hub</h1><p class="lede">Live availability across Iman's portfolio, with commission, discount ladders and payment plans. Pick units and send me one message for the offers.</p></div>
-    <div class="who"><img src="img/khaled.jpg" alt="Khaled Mohamed"><div><b>Khaled Mohamed</b>Relationship Manager<br>+971 52 579 7173<br>khaled@imandevelopers.com</div></div>
+    <div><h1 data-i="hubTitle">Brokers Hub</h1><p class="lede" data-i="lede">Live availability across Iman's portfolio, with commission, discount ladders and payment plans. Pick units and send me one message for the offers.</p></div>
+    <div class="who"><img src="img/khaled.jpg" alt="Khaled Mohamed"><div><b>Khaled Mohamed</b><span data-i="rm">Relationship Manager</span><br><span dir="ltr">+971 52 579 7173</span><br>khaled@imandevelopers.com</div></div>
    </div>
    <div class="figs" id="figs" style="margin-top:34px"></div>
   </div>
@@ -115,157 +181,331 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 </header>
 
 <div class="bar"><div class="wrap">
- <div class="seg" role="group" aria-label="View"><button id="mA" aria-pressed="true">Agent</button><button id="mC" aria-pressed="false">Client</button></div>
+ <div class="seg" role="group" aria-label="View"><button id="mA" aria-pressed="true" data-i="agent">Agent</button><button id="mC" aria-pressed="false" data-i="client">Client</button></div>
  <div class="seg" role="group" aria-label="Area unit"><button id="aF" aria-pressed="true">sqft</button><button id="aM" aria-pressed="false">m²</button></div>
- <label>Currency <select id="cur"></select></label>
+ <label><span data-i="currency">Currency</span> <select id="cur"></select></label>
+ <div class="seg" role="group" aria-label="Language"><button id="lE" aria-pressed="true">EN</button><button id="lA" aria-pressed="false" lang="ar">عربي</button></div>
  <span class="upd" id="upd"></span>
 </div></div>
+<div class="ticker" id="ticker" hidden><div class="wrap" id="tickw"></div></div>
 
 <main>
 <section class="band" id="selling"><div class="wrap">
- <div class="eyebrow">Selling now</div>
- <h2>Projects with stock today</h2>
+ <div class="eyebrow" data-i="sellingNow">Selling now</div>
+ <h2 data-i="withStock">Projects with stock today</h2>
  <div class="gal" id="gal"></div>
 </div></section>
 
 <section class="band" id="availability" style="padding-top:0"><div class="wrap">
- <div class="eyebrow">Availability</div>
+ <div class="eyebrow" data-i="availability">Availability</div>
  <h2 id="avh">Available units</h2>
  <div class="chips" id="chips"></div>
  <div class="filters">
-  <label class="f">Type<select id="fType"></select></label>
-  <label class="f">Payment plan<select id="fPlan"></select></label>
-  <label class="f">Max price<select id="fMax"></select></label>
-  <label class="f">Sort by<select id="fSort"><option value="price">Price, low to high</option><option value="-price">Price, high to low</option><option value="psf">Price per area</option><option value="area">Size, large first</option><option value="disc">Biggest discount</option></select></label>
-  <label class="f">Search<input id="fQ" type="search" placeholder="Unit, view, floor"></label>
+  <label class="f"><span data-i="type">Type</span><select id="fType"></select></label>
+  <label class="f"><span data-i="plan">Payment plan</span><select id="fPlan"></select></label>
+  <label class="f"><span data-i="maxPrice">Max price</span><select id="fMax"></select></label>
+  <label class="f"><span data-i="sortBy">Sort by</span><select id="fSort"></select></label>
+  <label class="f"><span data-i="search">Search</span><input id="fQ" type="search"></label>
  </div>
- <div class="scroll"><table class="stack" id="tbl"><thead><tr><th></th><th></th><th>Unit</th><th>Type</th><th>Floor &amp; view</th><th class="n">Total area</th><th class="n">Price</th><th class="n">Per area</th><th>Plan</th></tr></thead><tbody id="tb"></tbody></table></div>
- <p class="note">Prices shown after the listed discount. Areas are total (internal + balcony). Availability moves fast: I confirm every unit before an offer.</p>
+ <div class="scroll"><table class="stack" id="tbl"><thead><tr><th></th><th></th><th data-i="unit">Unit</th><th data-i="type">Type</th><th data-i="floorView">Floor &amp; view</th><th class="n" data-i="totalArea">Total area</th><th class="n" data-i="price">Price</th><th class="n" data-i="perArea">Per area</th><th data-i="plan">Plan</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="note" data-i="unitsNote">Tap a unit for its payment schedule, floor plan and share link. Prices shown after the listed discount; areas are total (internal + balcony). Availability moves fast: I confirm every unit before an offer.</p>
 </div></section>
 
 <section class="band terms" id="terms"><div class="wrap">
- <div class="eyebrow">Terms</div>
- <h2>Commission, discounts and plans</h2>
+ <div class="eyebrow" data-i="termsE">Terms</div>
+ <h2 data-i="termsH">Commission, discounts and plans</h2>
  <div class="grid" id="terms-g"></div>
 </div></section>
 
 <section class="band el" id="element"><div class="wrap two">
- <img src="img/element2.jpg" alt="Element by Iman, Dubai Science Park, exterior render">
+ <img src="img/element2.jpg" alt="Element by Iman, Dubai Science Park">
  <div>
-  <span class="tag" style="background:#fff;color:var(--gd)">Sold out in 1 hour · 26 Nov 2026</span>
+  <span class="tag" style="background:#fff;color:var(--gd)" data-i="elTag">Sold out in 1 hour · 26 Nov 2026</span>
   <h2 style="margin-top:16px">Element by Iman</h2>
-  <p class="meta" style="margin-top:10px">Dubai Science Park · 2B + G + 11 + R · 158 apartments and 4 retail units · rooftop infinity pool · handover Q2 2029</p>
-  <div class="pp"><div><b>24%</b>down payment incl. 4% DLD</div><div><b>10%</b>within 90 days</div><div><b>10%</b>at 40% construction</div><div><b>60%</b>on handover</div></div>
-  <h3>Cancellations go to my broker groups first</h3>
-  <p class="meta" style="margin:8px 0 18px">When an Element unit comes back, I post it to my Iman broker WhatsApp groups before anywhere else.</p>
-  <a class="btn" style="margin-right:8px" href="https://drive.google.com/file/d/1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe/view" target="_blank" rel="noopener">View brochure</a><a class="btn w" href="https://wa.me/971525797173?text=Hi%20Khaled%2C%20please%20add%20me%20to%20your%20Iman%20broker%20group%20for%20Element%20cancellations.">Add me to the group</a>
+  <p class="meta" style="margin-top:10px" data-i="elMeta">Dubai Science Park · 2B + G + 11 + R · 158 apartments and 4 retail units · rooftop infinity pool · handover Q2 2029</p>
+  <div class="pp"><div><b>24%</b><span data-i="pp1">down payment incl. 4% DLD</span></div><div><b>10%</b><span data-i="pp2">within 90 days</span></div><div><b>10%</b><span data-i="pp3">at 40% construction</span></div><div><b>60%</b><span data-i="pp4">on handover</span></div></div>
+  <h3 data-i="cancH">Cancellations go to my broker groups first</h3>
+  <p class="meta" style="margin:8px 0 18px" data-i="cancP">When an Element unit comes back, I post it to my Iman broker WhatsApp groups before anywhere else.</p>
+  <a class="btn" style="margin-inline-end:8px" href="https://drive.google.com/file/d/1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe/view" target="_blank" rel="noopener" data-i="viewBro">View brochure</a><a class="btn w" href="https://wa.me/971525797173?text=Hi%20Khaled%2C%20please%20add%20me%20to%20your%20Iman%20broker%20group%20for%20Element%20cancellations." data-i="addGroup">Add me to the group</a>
  </div>
 </div></section>
 
+<section class="band" id="track"><div class="wrap">
+ <div class="eyebrow" data-i="trackE">Track record</div>
+ <h2 data-i="trackH">Every Iman launch has sold out</h2>
+ <p class="meta" style="margin-top:12px;max-width:62ch" data-i="trackP">Iman builds boutique: small buildings with a limited number of homes. What you sell is what gets delivered: compare the renders with the finished buildings below.</p>
+ <div class="tr-figs" id="trf"></div>
+ <h3 style="margin-top:40px" data-i="consH">Construction progress</h3>
+ <div class="cons" id="cons"></div>
+ <h3 style="margin-top:44px" data-i="rrH">Render vs real</h3>
+ <p class="meta" style="margin-top:6px" data-i="rrP">Drag across each photo: render on one side, the delivered building on the other.</p>
+ <div class="rrs" id="rrs"></div>
+ <div class="rowbtn"><button class="btn sm" id="rrPrev" aria-label="Previous">←</button><button class="btn sm" id="rrNext" aria-label="Next">→</button></div>
+</div></section>
+
+<section class="band stone" id="mapS"><div class="wrap">
+ <div class="eyebrow" data-i="mapE">Locations</div>
+ <h2 data-i="mapH">Where Iman builds</h2>
+ <div class="mapw"><div id="map" role="region" aria-label="Map of Iman projects"></div><div class="mlist" id="mlist"></div></div>
+ <p class="note"><span class="dot" style="background:#064322"></span><span data-i="lgAv">Units available now</span> &nbsp; <span class="dot" style="background:#111511"></span><span data-i="lgSo">Sold out</span> &nbsp; <span class="dot" style="background:#a8875a"></span><span data-i="lgOt">Off-plan, handing over or ready</span></p>
+</div></section>
+
 <section class="band" id="portfolio"><div class="wrap">
- <div class="eyebrow">Our properties</div>
- <h2>The full Iman portfolio</h2>
- <p class="meta" style="margin-top:12px;max-width:60ch">Since 2016: boutique buildings with a limited number of homes, not towers with thousands. Status, building and unit mix for every project.</p>
+ <div class="eyebrow" data-i="propsE">Our properties</div>
+ <h2 data-i="propsH">The full Iman portfolio</h2>
+ <p class="meta" style="margin-top:12px;max-width:60ch" data-i="propsP">Since 2016: boutique buildings with a limited number of homes, not towers with thousands. Status, building and unit mix for every project.</p>
  <div class="chips" id="pchips"></div>
  <div class="grid" id="port"></div>
+</div></section>
+
+<section class="band reg" id="register"><div class="wrap two">
+ <div>
+  <div class="eyebrow" style="color:#fff;--g:#fff" data-i="regE">For brokers</div>
+  <h2 data-i="regH">Register as an Iman broker</h2>
+  <p class="meta" style="margin-top:12px" data-i="regP">Get new availability, cancellations and launch EOIs from me first, plus the sales offers and materials for your clients.</p>
+ </div>
+ <div id="regBox">
+  <form id="regF" novalidate>
+   <label class="f"><span data-i="fName">Full name *</span><input name="name" required autocomplete="name"></label>
+   <label class="f"><span data-i="fAgency">Agency / brokerage *</span><input name="agency" required autocomplete="organization"></label>
+   <label class="f"><span data-i="fWa">WhatsApp number *</span><input name="whatsapp" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+   <label class="f"><span data-i="fEmail">Email</span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+   <label class="f full"><span data-i="fRera">RERA / BRN number (optional)</span><input name="rera"></label>
+   <p class="note full" id="regErr" style="color:#ffd7d2;margin:0" hidden></p>
+   <button class="btn w full" type="submit" data-i="fSend">Register</button>
+  </form>
+ </div>
 </div></section>
 </main>
 
 <footer class="band foot"><div class="wrap ft">
- <div class="me"><img src="img/khaled.jpg" alt="Khaled Mohamed" loading="lazy"><div><div class="mark" style="margin-bottom:18px">IMAN<small>DEVELOPERS</small></div><h3>Khaled Mohamed</h3><p class="meta">Relationship Manager, Iman Developers<br>Your direct line for availability, offers and EOIs.<br>WhatsApp +971 52 579 7173 · khaled@imandevelopers.com</p></div></div>
- <a class="btn w" href="https://wa.me/971525797173">Message me on WhatsApp</a>
+ <div class="me"><img src="img/khaled.jpg" alt="Khaled Mohamed" loading="lazy"><div><div class="mark" style="margin-bottom:18px">IMAN<small>DEVELOPERS</small></div><h3>Khaled Mohamed</h3><p class="meta"><span data-i="rmFull">Relationship Manager, Iman Developers</span><br><span data-i="direct">Your direct line for availability, offers and EOIs.</span><br>WhatsApp <span dir="ltr">+971 52 579 7173</span> · khaled@imandevelopers.com</p></div></div>
+ <a class="btn w" href="https://wa.me/971525797173" data-i="msgMe">Message me on WhatsApp</a>
  <p class="note" id="upd2" style="flex-basis:100%"></p>
 </div></footer>
 
 <div class="tray" id="tray"><div class="wrap">
- <span id="trayT">0 units selected</span>
- <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="clr">Clear</button><button class="btn" id="cpy">Copy list</button><a class="btn w" id="wa" href="#">Request offers on WhatsApp</a></span>
+ <span id="trayT"></span>
+ <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="clr" data-i="clear">Clear</button><button class="btn sm" id="cmpB" data-i="compare">Compare</button><button class="btn sm" id="cpy" data-i="copyList">Copy list</button><a class="btn w sm" id="wa" href="#" data-i="reqOffers">Request offers on WhatsApp</a></span>
 </div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"updated": "30 Nov 2026, 2:20 PM", "projects": [{"name": "Element", "location": "Dubai Science Park", "handover": "Q2 2029", "status": "Sold out", "commission": "", "discount": "", "plans": "40/60", "ladder": "", "ladder_note": "", "config": "2B + G + 11 + R", "total": 162, "mix": "158 apartments (Studio to 3BR Duplex + Pool); Retail 4", "img": "element2", "brochure": "https://drive.google.com/file/d/1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe/view", "show": true}, {"name": "113 Residences", "location": "Al Sufouh", "handover": "Q2 2029", "status": "Selling", "commission": "7%", "discount": "4% - 14%", "plans": "40-60 PP", "ladder": "20% DP (Standard): 4% | 40% DP: 6% | 50% DP: 7% | 60% DP: 8% | 100% Full: 14%", "ladder_note": "", "config": "B + G + 9", "total": 113, "mix": "1BR 17; 1BR + Study 5; 2BR 39; 2BR + Study 20; 2BR + Maid 9; 3BR + Study 9; 3BR + Maid 9; 4BR Duplex + Pool 5", "img": "113-residences", "brochure": "https://drive.google.com/file/d/1Sj552gR4kI4QxRDjqKltqvWs7OvCmGoL/view", "show": true}, {"name": "Oxford Cove", "location": "JVC", "handover": "Q1 2029", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + P + 5", "total": 253, "mix": "Studio 109; 1BR 68; 1BR + Study 30; 2BR 21; 2BR + Study 15; 2BR Duplex + Pool 4; Retail 6", "img": "oxford-cove", "brochure": "https://drive.google.com/file/d/1VJpPsWqZRq4JlgS4QqORZ-yjaj-wNF8g/view", "show": true}, {"name": "Sierra", "location": "Motor City", "handover": "Q2 2029", "status": "Selling", "commission": "7%", "discount": "4% - 18%", "plans": "40-60 PP", "ladder": "20% DP (Standard): 4% | 40% DP: 6% | 50% DP: 7% | 60% DP: 8% | 100% Full: 18%", "ladder_note": "", "config": "B + G + 41", "total": 598, "mix": "Studio 197; 1BR 154; 1BR + Study 40; 2BR 80; 2BR + Study 104; 4BR Duplex + Pool 18; Retail 5", "img": "sierra", "brochure": "https://drive.google.com/file/d/19K0VzN6T8FB4O48CM0DZ4t5dvmVJ1VTz/view", "show": true}, {"name": "15 Cascade", "location": "Motor City", "handover": "Q3 2028", "status": "Selling", "commission": "5%", "discount": "4% - 14%", "plans": "60% DP, 100% Full", "ladder": "60% DP: 4% | 100% Full: 14%", "ladder_note": "", "config": "B + LG + G + 15", "total": 442, "mix": "Studio 150; 1BR 203; 2BR 64; 3BR 4; 3BR Duplex 2; 4BR Duplex 5; 4BR Penthouse 2; Retail 12", "img": "15-cascade", "brochure": "https://drive.google.com/file/d/1AU3EQPvWuHxTkW0RjCL3nPOj2AGaPn_A/view", "show": true}, {"name": "One Park Square", "location": "JVC", "handover": "Q2 2028", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "G + 5P + 24", "total": 269, "mix": "Studio 107; 1BR 115; 2BR 34; 2BR Duplex 6; 3BR Duplex Penthouse 4; Retail 3", "img": "one-park-square", "brochure": "https://drive.google.com/file/d/1vdOqTd6Xjkbt3vK42GxfwScCFzI6ltVW/view", "show": true}, {"name": "One Sky Park", "location": "JVC", "handover": "Q1 2028", "status": "Selling", "commission": "5%", "discount": "4% - 14%", "plans": "60% DP, 100% Full", "ladder": "60% DP: 4% | 100% Full: 14%", "ladder_note": "", "config": "B + G + 4P + 26 / 37", "total": 584, "mix": "Studio 218; 1BR 239; 2BR 67; 3BR 37; 3BR Penthouse 9; 4BR Penthouse 2; Retail 12", "img": "one-sky-park", "brochure": "https://drive.google.com/file/d/14o_TVW3ViDY2a73GjmctpYgY9LETQYb_/view", "show": true}, {"name": "One Park Central", "location": "JVC", "handover": "Q2 2027", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5P + 23", "total": 526, "mix": "Studio 197; 1BR 185; 2BR 88; 2BR Duplex 6; 3BR Penthouse 4; 4BR Penthouse 2; Commercial 38; Retail 6", "img": "one-park-central", "brochure": "https://drive.google.com/file/d/1lc1LHwiPL0Fo1D6EceNu1bDyqrZ79Imc/view", "show": true}, {"name": "Gardens 2", "location": "Arjan", "handover": "Q4 2026", "status": "Handing over", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 223, "mix": "Studio 140; 1BR 46; 2BR 22; Retail 15", "img": "gardens-2", "brochure": "https://drive.google.com/file/d/1yLT4GD9iAydxwRhqlqS4jMgD0RvH_-__/view", "show": true}, {"name": "10 Oxford", "location": "JVC", "handover": "Q4 2026", "status": "Handing over", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + LG + G + 5", "total": 430, "mix": "Studio 274; 1BR 101; 2BR 55", "img": "10-oxford", "brochure": "https://drive.google.com/file/d/11RigD-G-Sg6jS1Or_SQyAyIZ1vvYGUvZ/view", "show": true}, {"name": "Oxford Gardens", "location": "Arjan", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 10", "total": 233, "mix": "Studio 130; 1BR 75; 2BR 27; 4BR 1", "img": "oxford-gardens", "brochure": "https://drive.google.com/file/d/1Vc-O3qmVze7O8o75Negbdai4kM-4xXYp/view", "show": true}, {"name": "The Grove", "location": "Dubai Hills", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "G + 2P + 9", "total": 125, "mix": "Studio 43; 1BR 41; 2BR 26; 3BR 11; Retail 4", "img": "the-grove", "brochure": "https://drive.google.com/file/d/1g1bTKLjDxkk-HkCi18DsN4ijEThs9Ooa/view", "show": true}, {"name": "Oxford Terraces 2", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 4", "total": 101, "mix": "Studio 48; 1BR 40; 2BR 13", "img": "oxford-terraces-2", "brochure": "https://drive.google.com/file/d/1gEdU6eSn6ur4F2KbRZ4SQBxzpiItb922/view", "show": true}, {"name": "Oxford Terraces", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 117, "mix": "Studio 58; 1BR 51; 2BR 8", "img": "oxford-terraces", "brochure": "https://drive.google.com/file/d/1e_4zgHcq2BNUue7fJxqdVGS6ldeL_Q2z/view", "show": true}, {"name": "Oxford 212", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 212, "mix": "Studio 107; 1BR 85; 2BR 20", "img": "oxford-212", "brochure": "https://drive.google.com/file/d/1E2VW6mRvBfC_XmEvOLcbObInyIK_ctNp/view", "show": true}, {"name": "Oxford Boulevard", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 131, "mix": "Studio 73; 1BR 50; 2BR 8", "img": "oxford-boulevard", "brochure": "https://drive.google.com/file/d/1le5w6TSR_uH4lqODK70q95NGiCprXW7a/view", "show": true}, {"name": "Oxford Residence 2", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 147, "mix": "Studio 85; 1BR 48; 2BR 14", "img": "oxford-residence-2", "brochure": "https://drive.google.com/file/d/10RoAYRAtCA_61ndC1ucx1loBSeS0od3b/view", "show": true}, {"name": "Oxford Residence", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 6", "total": 103, "mix": "Studio 43; 1BR 52; 2BR 8", "img": "oxford-residence", "brochure": "https://drive.google.com/file/d/1oxr13o9hn_0GcKMwoTCaGEGmbyE7ai6D/view", "show": true}, {"name": "Oxford Villas", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "12 villas", "total": 12, "mix": "Villas 12", "img": "oxford-villas", "brochure": "", "show": true}], "units": [{"project": "113 Residences", "unit": "G01", "floor": "Ground Floor", "type": "Two Bedroom with study", "view": "Community View", "internal": 1016.0, "external": 353.0, "total": 1369.0, "price": 3012409.0, "discount": "4%", "after": 2891913.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "102", "floor": "1st Floor", "type": "Three Bedroom with Maid", "view": "Pool/Park View", "internal": 1403.0, "external": 287.0, "total": 1690.0, "price": 3803562.0, "discount": "4%", "after": 3651420.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "105", "floor": "1st Floor", "type": "Two Bedroom", "view": "Community View", "internal": 931.0, "external": 205.0, "total": 1136.0, "price": 2761321.0, "discount": "4%", "after": 2650868.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "106", "floor": "1st Floor", "type": "Four Bedroom Duplex with pool", "view": "Community View", "internal": 2074.0, "external": 458.0, "total": 2532.0, "price": 5443094.0, "discount": "4%", "after": 5225370.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "107", "floor": "1st Floor", "type": "Two Bedroom with Maid", "view": "Community View", "internal": 1095.0, "external": 214.0, "total": 1309.0, "price": 3181129.0, "discount": "4%", "after": 3053884.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "110", "floor": "1st Floor", "type": "Two Bedroom with Study", "view": "Pool View", "internal": 1019.0, "external": 169.0, "total": 1188.0, "price": 3028609.0, "discount": "4%", "after": 2907465.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "205", "floor": "2nd Floor", "type": "Two Bedroom", "view": "Community View", "internal": 889.0, "external": 394.0, "total": 1283.0, "price": 3015945.0, "discount": "4%", "after": 2895307.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "206", "floor": "2nd Floor", "type": "Two Bedroom", "view": "Community View", "internal": 931.0, "external": 186.0, "total": 1117.0, "price": 2737370.0, "discount": "4%", "after": 2627875.0, "plan": "40-60 PP", "status": "Sold"}, {"project": "113 Residences", "unit": "209", "floor": "2nd Floor", "type": "Three Bedroom with Study", "view": "Pool/Community View", "internal": 1551.0, "external": 508.0, "total": 2059.0, "price": 4323508.0, "discount": "4%", "after": 4150568.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "310", "floor": "3rd Floor", "type": "Two Bedroom", "view": "Community View", "internal": 909.0, "external": 217.0, "total": 1126.0, "price": 2793579.0, "discount": "4%", "after": 2681836.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "312", "floor": "3rd Floor", "type": "Two Bedroom with study", "view": "Pool View", "internal": 1019.0, "external": 190.0, "total": 1209.0, "price": 3178827.0, "discount": "4%", "after": 3051674.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "606", "floor": "6th Floor", "type": "Two Bedroom", "view": "Community View", "internal": 930.0, "external": 218.0, "total": 1148.0, "price": 2915300.0, "discount": "4%", "after": 2798688.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "709", "floor": "7th Floor", "type": "Three Bedroom with Study", "view": "Pool/Community View", "internal": 1550.0, "external": 460.0, "total": 2010.0, "price": 4362515.0, "discount": "4%", "after": 4188014.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "809", "floor": "8th Floor", "type": "Two Bedroom", "view": "Community View", "internal": 909.0, "external": 217.0, "total": 1126.0, "price": 2917488.0, "discount": "4%", "after": 2800788.0, "plan": "40-60 PP", "status": "Available"}, {"project": "113 Residences", "unit": "111", "floor": "1st Floor", "type": "Two Bedroom with Study", "view": "Pool View", "internal": 996.0, "external": 218.0, "total": 1214.0, "price": 3095307.75, "discount": "4%", "after": 2971495.0, "plan": "40-60 PP", "status": "Sold"}, {"project": "113 Residences", "unit": "802", "floor": "8th Floor", "type": "Three Bedroom with Study", "view": "Pool/Park View", "internal": 1404.0, "external": 258.0, "total": 1662.0, "price": 3972569.68, "discount": "4%", "after": 3813667.0, "plan": "40-60 PP", "status": "Available"}, {"project": "Sierra", "unit": "RETAIL-2", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 2873.96, "external": 0, "total": 2873.96, "price": 7919913.0, "discount": "4%", "after": 7603116.0, "plan": "40-60 PP", "status": "Available"}, {"project": "Sierra", "unit": "RETAIL-3", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 2987.42, "external": 0, "total": 2987.42, "price": 8261387.0, "discount": "4%", "after": 7930932.0, "plan": "40-60 PP", "status": "Available"}, {"project": "Sierra", "unit": "RETAIL-4", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 3075.46, "external": 0, "total": 3075.46, "price": 8484112.0, "discount": "4%", "after": 8144748.0, "plan": "40-60 PP", "status": "Available"}, {"project": "Sierra", "unit": "RETAIL-5", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 3933.35, "external": 0, "total": 3933.35, "price": 10079595.0, "discount": "4%", "after": 9676411.0, "plan": "40-60 PP", "status": "Available"}, {"project": "15 Cascade", "unit": "614", "floor": "6th Floor", "type": "Studio", "view": "Community View", "internal": 343.91, "external": 78.9, "total": 422.81, "price": 888573.31, "discount": "14%", "after": 764173.0, "plan": "100% Full", "status": "Available"}, {"project": "15 Cascade", "unit": "904", "floor": "9th Floor", "type": "Studio", "view": "Pool View", "internal": 392.24, "external": 161.46, "total": 553.7, "price": 1083792.6, "discount": "14%", "after": 932062.0, "plan": "100% Full", "status": "Available"}, {"project": "15 Cascade", "unit": "836", "floor": "8th Floor", "type": "One Bedroom with Study", "view": "Community View", "internal": 735.18, "external": 487.5, "total": 1222.67, "price": 1637476.48, "discount": "14%", "after": 1408230.0, "plan": "100% Full", "status": "Available"}, {"project": "15 Cascade", "unit": "421", "floor": "4th Floor", "type": "Studio", "view": "Community View", "internal": 346.81, "external": 78.9, "total": 425.71, "price": 907434.5, "discount": "-", "after": 907434.5, "plan": "60% DP", "status": "Available"}, {"project": "15 Cascade", "unit": "431", "floor": "4th Floor", "type": "One Bedroom with study", "view": "Community View", "internal": 683.72, "external": 157.69, "total": 841.41, "price": 1553420.14, "discount": "-", "after": 1553420.14, "plan": "60% DP", "status": "Available"}, {"project": "One Sky Park", "unit": "A101", "floor": "1st Floor", "type": "One Bedroom", "view": "Pool View", "internal": 640.99, "external": 308.92, "total": 949.92, "price": 1468685.23, "discount": "14%", "after": 1263069.0, "plan": "100% Full", "status": "Available"}, {"project": "One Sky Park", "unit": "A507", "floor": "5th Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 651.65, "external": 154.79, "total": 806.43, "price": 1363042.17, "discount": "14%", "after": 1172216.0, "plan": "100% Full", "status": "Available"}, {"project": "One Sky Park", "unit": "A115", "floor": "1st Floor", "type": "Studio", "view": "Pool View", "internal": 363.71, "external": 114.53, "total": 478.24, "price": 984982.95, "discount": "14%", "after": 847085.0, "plan": "100% Full", "status": "Available"}, {"project": "One Sky Park", "unit": "A303", "floor": "3rd Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 650.79, "external": 257.15, "total": 907.94, "price": 1375000.0, "discount": "4%", "after": 1320000.0, "plan": "60% DP", "status": "Available"}, {"project": "One Sky Park", "unit": "A305", "floor": "3rd Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 653.69, "external": 249.62, "total": 903.31, "price": 1435965.48, "discount": "4%", "after": 1378527.0, "plan": "60% DP", "status": "Available"}]}</script>
+<script id="data" type="application/json">{"updated": "30 Nov 2026, 3:45 PM", "today": "2026-11-30", "projects": [{"name": "Element", "location": "Dubai Science Park", "handover": "Q2 2029", "status": "Sold out", "commission": "", "discount": "", "plans": "40/60", "ladder": "", "ladder_note": "", "config": "2B + G + 11 + R", "total": 162, "mix": "158 apartments (Studio to 3BR Duplex + Pool); Retail 4", "img": "element2", "brochure": "https://drive.google.com/file/d/1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe/view", "show": true}, {"name": "113 Residences", "location": "Al Sufouh", "handover": "Q2 2029", "status": "Selling", "commission": "7%", "discount": "4% - 14%", "plans": "40-60 PP", "ladder": "20% DP (Standard): 4% | 40% DP: 6% | 50% DP: 7% | 60% DP: 8% | 100% Full: 14%", "ladder_note": "", "config": "B + G + 9", "total": 113, "mix": "1BR 17; 1BR + Study 5; 2BR 39; 2BR + Study 20; 2BR + Maid 9; 3BR + Study 9; 3BR + Maid 9; 4BR Duplex + Pool 5", "img": "113-residences", "brochure": "https://drive.google.com/file/d/1Sj552gR4kI4QxRDjqKltqvWs7OvCmGoL/view", "show": true}, {"name": "Oxford Cove", "location": "JVC", "handover": "Q1 2029", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + P + 5", "total": 253, "mix": "Studio 109; 1BR 68; 1BR + Study 30; 2BR 21; 2BR + Study 15; 2BR Duplex + Pool 4; Retail 6", "img": "oxford-cove", "brochure": "https://drive.google.com/file/d/1VJpPsWqZRq4JlgS4QqORZ-yjaj-wNF8g/view", "show": true}, {"name": "Sierra", "location": "Motor City", "handover": "Q2 2029", "status": "Selling", "commission": "7%", "discount": "4% - 18%", "plans": "40-60 PP", "ladder": "20% DP (Standard): 4% | 40% DP: 6% | 50% DP: 7% | 60% DP: 8% | 100% Full: 18%", "ladder_note": "", "config": "B + G + 41", "total": 598, "mix": "Studio 197; 1BR 154; 1BR + Study 40; 2BR 80; 2BR + Study 104; 4BR Duplex + Pool 18; Retail 5", "img": "sierra", "brochure": "https://drive.google.com/file/d/19K0VzN6T8FB4O48CM0DZ4t5dvmVJ1VTz/view", "show": true}, {"name": "15 Cascade", "location": "Motor City", "handover": "Q3 2028", "status": "Selling", "commission": "5%", "discount": "4% - 14%", "plans": "60% DP, 100% Full", "ladder": "60% DP: 4% | 100% Full: 14%", "ladder_note": "", "config": "B + LG + G + 15", "total": 442, "mix": "Studio 150; 1BR 203; 2BR 64; 3BR 4; 3BR Duplex 2; 4BR Duplex 5; 4BR Penthouse 2; Retail 12", "img": "15-cascade", "brochure": "https://drive.google.com/file/d/1AU3EQPvWuHxTkW0RjCL3nPOj2AGaPn_A/view", "show": true}, {"name": "One Park Square", "location": "JVC", "handover": "Q2 2028", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "G + 5P + 24", "total": 269, "mix": "Studio 107; 1BR 115; 2BR 34; 2BR Duplex 6; 3BR Duplex Penthouse 4; Retail 3", "img": "one-park-square", "brochure": "https://drive.google.com/file/d/1vdOqTd6Xjkbt3vK42GxfwScCFzI6ltVW/view", "show": true}, {"name": "One Sky Park", "location": "JVC", "handover": "Q1 2028", "status": "Selling", "commission": "5%", "discount": "4% - 14%", "plans": "60% DP, 100% Full", "ladder": "60% DP: 4% | 100% Full: 14%", "ladder_note": "", "config": "B + G + 4P + 26 / 37", "total": 584, "mix": "Studio 218; 1BR 239; 2BR 67; 3BR 37; 3BR Penthouse 9; 4BR Penthouse 2; Retail 12", "img": "one-sky-park", "brochure": "https://drive.google.com/file/d/14o_TVW3ViDY2a73GjmctpYgY9LETQYb_/view", "show": true}, {"name": "One Park Central", "location": "JVC", "handover": "Q2 2027", "status": "Off-plan", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5P + 23", "total": 526, "mix": "Studio 197; 1BR 185; 2BR 88; 2BR Duplex 6; 3BR Penthouse 4; 4BR Penthouse 2; Commercial 38; Retail 6", "img": "one-park-central", "brochure": "https://drive.google.com/file/d/1lc1LHwiPL0Fo1D6EceNu1bDyqrZ79Imc/view", "show": true}, {"name": "Gardens 2", "location": "Arjan", "handover": "Q4 2026", "status": "Handing over", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 223, "mix": "Studio 140; 1BR 46; 2BR 22; Retail 15", "img": "gardens-2", "brochure": "https://drive.google.com/file/d/1yLT4GD9iAydxwRhqlqS4jMgD0RvH_-__/view", "show": true}, {"name": "10 Oxford", "location": "JVC", "handover": "Q4 2026", "status": "Handing over", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + LG + G + 5", "total": 430, "mix": "Studio 274; 1BR 101; 2BR 55", "img": "10-oxford", "brochure": "https://drive.google.com/file/d/11RigD-G-Sg6jS1Or_SQyAyIZ1vvYGUvZ/view", "show": true}, {"name": "Oxford Gardens", "location": "Arjan", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 10", "total": 233, "mix": "Studio 130; 1BR 75; 2BR 27; 4BR 1", "img": "oxford-gardens", "brochure": "https://drive.google.com/file/d/1Vc-O3qmVze7O8o75Negbdai4kM-4xXYp/view", "show": true}, {"name": "The Grove", "location": "Dubai Hills", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "G + 2P + 9", "total": 125, "mix": "Studio 43; 1BR 41; 2BR 26; 3BR 11; Retail 4", "img": "the-grove", "brochure": "https://drive.google.com/file/d/1g1bTKLjDxkk-HkCi18DsN4ijEThs9Ooa/view", "show": true}, {"name": "Oxford Terraces 2", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 4", "total": 101, "mix": "Studio 48; 1BR 40; 2BR 13", "img": "oxford-terraces-2", "brochure": "https://drive.google.com/file/d/1gEdU6eSn6ur4F2KbRZ4SQBxzpiItb922/view", "show": true}, {"name": "Oxford Terraces", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 117, "mix": "Studio 58; 1BR 51; 2BR 8", "img": "oxford-terraces", "brochure": "https://drive.google.com/file/d/1e_4zgHcq2BNUue7fJxqdVGS6ldeL_Q2z/view", "show": true}, {"name": "Oxford 212", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 212, "mix": "Studio 107; 1BR 85; 2BR 20", "img": "oxford-212", "brochure": "https://drive.google.com/file/d/1E2VW6mRvBfC_XmEvOLcbObInyIK_ctNp/view", "show": true}, {"name": "Oxford Boulevard", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 131, "mix": "Studio 73; 1BR 50; 2BR 8", "img": "oxford-boulevard", "brochure": "https://drive.google.com/file/d/1le5w6TSR_uH4lqODK70q95NGiCprXW7a/view", "show": true}, {"name": "Oxford Residence 2", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 5", "total": 147, "mix": "Studio 85; 1BR 48; 2BR 14", "img": "oxford-residence-2", "brochure": "https://drive.google.com/file/d/10RoAYRAtCA_61ndC1ucx1loBSeS0od3b/view", "show": true}, {"name": "Oxford Residence", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "B + G + 6", "total": 103, "mix": "Studio 43; 1BR 52; 2BR 8", "img": "oxford-residence", "brochure": "https://drive.google.com/file/d/1oxr13o9hn_0GcKMwoTCaGEGmbyE7ai6D/view", "show": true}, {"name": "Oxford Villas", "location": "JVC", "handover": "Ready", "status": "Ready", "commission": "", "discount": "", "plans": "", "ladder": "", "ladder_note": "", "config": "12 villas", "total": 12, "mix": "Villas 12", "img": "oxford-villas", "brochure": "", "show": true}], "units": [{"project": "113 Residences", "unit": "G01", "floor": "Ground Floor", "type": "Two Bedroom with study", "view": "Community View", "internal": 1016.0, "external": 353.0, "total": 1369.0, "price": 3012409.0, "discount": "4%", "after": 2891913.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "102", "floor": "1st Floor", "type": "Three Bedroom with Maid", "view": "Pool/Park View", "internal": 1403.0, "external": 287.0, "total": 1690.0, "price": 3803562.0, "discount": "4%", "after": 3651420.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "105", "floor": "1st Floor", "type": "Two Bedroom", "view": "Community View", "internal": 931.0, "external": 205.0, "total": 1136.0, "price": 2761321.0, "discount": "4%", "after": 2650868.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "106", "floor": "1st Floor", "type": "Four Bedroom Duplex with pool", "view": "Community View", "internal": 2074.0, "external": 458.0, "total": 2532.0, "price": 5443094.0, "discount": "4%", "after": 5225370.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "107", "floor": "1st Floor", "type": "Two Bedroom with Maid", "view": "Community View", "internal": 1095.0, "external": 214.0, "total": 1309.0, "price": 3181129.0, "discount": "4%", "after": 3053884.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "110", "floor": "1st Floor", "type": "Two Bedroom with Study", "view": "Pool View", "internal": 1019.0, "external": 169.0, "total": 1188.0, "price": 3028609.0, "discount": "4%", "after": 2907465.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "205", "floor": "2nd Floor", "type": "Two Bedroom", "view": "Community View", "internal": 889.0, "external": 394.0, "total": 1283.0, "price": 3015945.0, "discount": "4%", "after": 2895307.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "209", "floor": "2nd Floor", "type": "Three Bedroom with Study", "view": "Pool/Community View", "internal": 1551.0, "external": 508.0, "total": 2059.0, "price": 4323508.0, "discount": "4%", "after": 4150568.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "310", "floor": "3rd Floor", "type": "Two Bedroom", "view": "Community View", "internal": 909.0, "external": 217.0, "total": 1126.0, "price": 2793579.0, "discount": "4%", "after": 2681836.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "312", "floor": "3rd Floor", "type": "Two Bedroom with study", "view": "Pool View", "internal": 1019.0, "external": 190.0, "total": 1209.0, "price": 3178827.0, "discount": "4%", "after": 3051674.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "606", "floor": "6th Floor", "type": "Two Bedroom", "view": "Community View", "internal": 930.0, "external": 218.0, "total": 1148.0, "price": 2915300.0, "discount": "4%", "after": 2798688.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "709", "floor": "7th Floor", "type": "Three Bedroom with Study", "view": "Pool/Community View", "internal": 1550.0, "external": 460.0, "total": 2010.0, "price": 4362515.0, "discount": "4%", "after": 4188014.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "809", "floor": "8th Floor", "type": "Two Bedroom", "view": "Community View", "internal": 909.0, "external": 217.0, "total": 1126.0, "price": 2917488.0, "discount": "4%", "after": 2800788.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "113 Residences", "unit": "802", "floor": "8th Floor", "type": "Three Bedroom with Study", "view": "Pool/Park View", "internal": 1404.0, "external": 258.0, "total": 1662.0, "price": 3972569.68, "discount": "4%", "after": 3813667.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "Sierra", "unit": "RETAIL-2", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 2873.96, "external": 0, "total": 2873.96, "price": 7919913.0, "discount": "4%", "after": 7603116.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "Sierra", "unit": "RETAIL-3", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 2987.42, "external": 0, "total": 2987.42, "price": 8261387.0, "discount": "4%", "after": 7930932.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "Sierra", "unit": "RETAIL-4", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 3075.46, "external": 0, "total": 3075.46, "price": 8484112.0, "discount": "4%", "after": 8144748.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "Sierra", "unit": "RETAIL-5", "floor": "Ground Floor", "type": "Retail", "view": "Roadside View", "internal": 3933.35, "external": 0, "total": 3933.35, "price": 10079595.0, "discount": "4%", "after": 9676411.0, "plan": "40-60 PP", "status": "Available", "badges": []}, {"project": "15 Cascade", "unit": "614", "floor": "6th Floor", "type": "Studio", "view": "Community View", "internal": 343.91, "external": 78.9, "total": 422.81, "price": 888573.31, "discount": "14%", "after": 764173.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "15 Cascade", "unit": "904", "floor": "9th Floor", "type": "Studio", "view": "Pool View", "internal": 392.24, "external": 161.46, "total": 553.7, "price": 1083792.6, "discount": "14%", "after": 932062.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "15 Cascade", "unit": "836", "floor": "8th Floor", "type": "One Bedroom with Study", "view": "Community View", "internal": 735.18, "external": 487.5, "total": 1222.67, "price": 1637476.48, "discount": "14%", "after": 1408230.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "15 Cascade", "unit": "421", "floor": "4th Floor", "type": "Studio", "view": "Community View", "internal": 346.81, "external": 78.9, "total": 425.71, "price": 907434.5, "discount": "-", "after": 907434.5, "plan": "60% DP", "status": "Available", "badges": []}, {"project": "15 Cascade", "unit": "431", "floor": "4th Floor", "type": "One Bedroom with study", "view": "Community View", "internal": 683.72, "external": 157.69, "total": 841.41, "price": 1553420.14, "discount": "-", "after": 1553420.14, "plan": "60% DP", "status": "Available", "badges": []}, {"project": "One Sky Park", "unit": "A101", "floor": "1st Floor", "type": "One Bedroom", "view": "Pool View", "internal": 640.99, "external": 308.92, "total": 949.92, "price": 1468685.23, "discount": "14%", "after": 1263069.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "One Sky Park", "unit": "A507", "floor": "5th Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 651.65, "external": 154.79, "total": 806.43, "price": 1363042.17, "discount": "14%", "after": 1172216.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "One Sky Park", "unit": "A115", "floor": "1st Floor", "type": "Studio", "view": "Pool View", "internal": 363.71, "external": 114.53, "total": 478.24, "price": 984982.95, "discount": "14%", "after": 847085.0, "plan": "100% Full", "status": "Available", "badges": []}, {"project": "One Sky Park", "unit": "A303", "floor": "3rd Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 650.79, "external": 257.15, "total": 907.94, "price": 1375000.0, "discount": "4%", "after": 1320000.0, "plan": "60% DP", "status": "Available", "badges": []}, {"project": "One Sky Park", "unit": "A305", "floor": "3rd Floor", "type": "One Bedroom", "view": "Marina Skyline", "internal": 653.69, "external": 249.62, "total": 903.31, "price": 1435965.48, "discount": "4%", "after": 1378527.0, "plan": "60% DP", "status": "Available", "badges": []}], "sold": [{"key": "113 Residences|206", "type": "Two Bedroom", "date": "2026-11-30", "project": "113 Residences", "unit": "206"}, {"key": "113 Residences|111", "type": "Two Bedroom with Study", "date": "2026-11-30", "project": "113 Residences", "unit": "111"}], "extras": {"coords": {"Element": [25.06935, 55.24412], "113 Residences": [25.10908, 55.17857], "Oxford Cove": [25.06623, 55.21105], "Sierra": [25.04571, 55.2271], "15 Cascade": [25.04257, 55.22849], "One Park Square": [25.05941, 55.21422], "One Sky Park": [25.05583, 55.19659], "One Park Central": [25.0559, 55.20255], "Gardens 2": [25.0678, 55.23953], "10 Oxford": [25.06367, 55.20368], "Oxford Gardens": [25.06549, 55.24754], "The Grove": [25.11065, 55.25169], "Oxford Terraces 2": [25.06617, 55.2115], "Oxford Terraces": [25.0625, 55.21072], "Oxford 212": [25.06745, 55.20668], "Oxford Boulevard": [25.05871, 55.19959], "Oxford Residence 2": [25.06637, 55.20814], "Oxford Residence": [25.05141, 55.21212], "Oxford Villas": [25.05645, 55.20157]}, "construction": {"15 Cascade": 10, "One Park Square": 18, "One Sky Park": 9, "One Park Central": 34, "Gardens 2": 96, "10 Oxford": 91}, "floorplans": {"113 Residences": {"floors": {"0": "https://drive.google.com/file/d/1ORrbfM9fBBQTNqRdIEnkAdh4dVnxTuMa/view", "1": "https://drive.google.com/file/d/14I4QaxLJqaMbk2KAaDpvrCWl3zK3YP-B/view", "2": "https://drive.google.com/file/d/1M4qKp7eOjtMVceUKXYRjTuWcjheJuPWb/view", "3": "https://drive.google.com/file/d/1nEKauOIoVFxJHwGUNO61ZDawseUEZ5vf/view", "4": "https://drive.google.com/file/d/14l7LBh6J6z7dndTz1h4FZbyrDH8ehJBm/view", "5": "https://drive.google.com/file/d/1EYFsZPRguOl-N-wlZ7K5I1C0ePpG96EI/view", "6": "https://drive.google.com/file/d/1WM0qyAkaZMV-u3BvdkY2nIJUwqiGTzT-/view", "7": "https://drive.google.com/file/d/1otoRhNFp4WVMneU-zL_uM-nzX9iTX9F6/view", "8": "https://drive.google.com/file/d/144lJd42fCeVuxHPmNKXdCYvbY85eHozo/view", "9": "https://drive.google.com/file/d/1pYjkLBCK5P_tHbGY7arJCrXINIkXiJvJ/view"}, "all": "https://drive.google.com/drive/folders/1IkOrrpsjIN_VW1qvCyOtoZ1VdYwnM5wQ"}, "Sierra": {"floors": {"0": "https://drive.google.com/file/d/1MfjMODd6O9B4Pqq3x3KCUcrCIkSjsykV/view"}, "all": "https://drive.google.com/drive/folders/1iteRi4mCOPfm9-xPUIk2EqVRfCed0yIH"}, "15 Cascade": {"floors": {"1": "https://drive.google.com/drive/folders/1nBt9TkLhrPiMfw8RMyhqlvPlLwXCKFCM", "2": "https://drive.google.com/drive/folders/1BmVowAXcUbZ8Lqm3jDIA1k6b82WHtZSA", "3": "https://drive.google.com/drive/folders/1LmlCeh_So-pj6wKS_3pynNC9OcyPH_qk", "4": "https://drive.google.com/drive/folders/1vw437dawACWK-cSN9Kp87bVMF_zkXgAQ", "5": "https://drive.google.com/drive/folders/1Cl_fB8qwHB9KVl7uDCdf8k-vrHm9-dLp", "6": "https://drive.google.com/drive/folders/1SwuCq-A6CjCkC85giyuZNfNr8nAm2i2u", "7": "https://drive.google.com/drive/folders/1X-mIMEWtpdUsuUmo1mYlT-kHyUKQku2X", "8": "https://drive.google.com/drive/folders/1j3VnmYD7wpCLtRIi0MBaqv_kHccuQ6r5", "9": "https://drive.google.com/drive/folders/1NMcMaftpVZ4Hb3dNVRoGuVGf7-kndXUx", "10": "https://drive.google.com/drive/folders/1cM6nzDBINa5qBY1QA5T9eZt9pXrpGbHG", "11": "https://drive.google.com/drive/folders/1aoaapAhH8aRUqFHVbLs73XO9ySi31TMb", "12": "https://drive.google.com/drive/folders/1D3GgozLhRadCKxcUaM_w4rJICTsdGoMO", "13": "https://drive.google.com/drive/folders/1EXF8hpu-l_cRnbxsvBCd1q2u3uuH4iIt", "14": "https://drive.google.com/drive/folders/1T1kRO4dbbNbJVkzxDVn2mke1hY4YTxe0", "15": "https://drive.google.com/drive/folders/1J1tYUleX-SLZ7gBOue1R2noUzUQwO0vf"}, "all": "https://drive.google.com/drive/folders/1Son2oGZz_Z9WxkZLX--Yw9dRBOesjYhM"}, "One Sky Park": {"floors": {"0": "https://drive.google.com/drive/folders/17rFWyoW6GiD1EYTY0hZk79NeTy4zyQHC", "1": "https://drive.google.com/drive/folders/1R8TRycg9qYvu-yyjgBRsU_GymeDDhQmy", "2": "https://drive.google.com/drive/folders/1RUIfkGJ2L6DLJOuZvH3-cndkvNGASyOg", "3": "https://drive.google.com/drive/folders/119YMFTNvoT_FjmfzBNV8rDmZCsUd2K90", "4": "https://drive.google.com/drive/folders/1nlZYhf-PZoeon5iGeIpWDApaMl3fHbMU", "5": "https://drive.google.com/drive/folders/1m5-tfMM94QFTyjsAcDGrQ5qklfQSQgnj", "6": "https://drive.google.com/drive/folders/1nIGvVGXIykdtxpRmCinsuWcOJEzpPIq8", "7": "https://drive.google.com/drive/folders/1uYNYAr83K8kUjZOz_udZqt0WAEIXHGse", "8": "https://drive.google.com/drive/folders/1tCCUoNDtZwHX4qD7MTHk9CqBbO1-7xby", "9": "https://drive.google.com/drive/folders/1oIemzwUhaI21RXV9GEUkaz0dn7QQZNPi", "10": "https://drive.google.com/drive/folders/1zdjifchpsX-w0wikI9wCC-vqOPO2IFb7", "11": "https://drive.google.com/drive/folders/1cdiLuBHSV3RfWJPXSgA-VDeGFwRsPwqg"}, "all": "https://drive.google.com/drive/folders/11tMfn-zGSmZlesNCqb65EDJoo1NGM0r6"}}, "plans": {"40-60 PP": [[20, "On booking"], [10, "Within 90 days"], [10, "At 40% construction"], [60, "On handover"]], "20% DP (Standard)": [[20, "On booking"], [10, "Within 90 days"], [10, "At 40% construction"], [60, "On handover"]], "40% DP": [[40, "On booking"], [60, "On handover"]], "50% DP": [[50, "On booking"], [50, "On handover"]], "60% DP": [[60, "On booking"], [40, "On handover"]], "60-40 PP": [[60, "On booking"], [40, "On handover"]], "100% Full": [[100, "On booking"]]}, "alt_plans": ["113 Residences", "Sierra"], "rr": [["The Grove", "Lobby", "grove_lobby"], ["The Grove", "Gym", "grove_gym"], ["Oxford Gardens", "Pool deck", "og_pool"], ["Oxford Gardens", "Lobby", "og_lobby"], ["Oxford Gardens", "Clubhouse", "og_club"], ["Oxford 212", "Lobby", "o212_lobby"]], "form": {"action": "https://docs.google.com/forms/d/e/1FAIpQLSc3nmL_IYvwKIUWJzICQD-SfFJ0SaE0JLETpehqoiMsApBsoQ/formResponse", "name": "entry.957663640", "agency": "entry.241268708", "whatsapp": "entry.187976634", "email": "entry.1857503956", "rera": "entry.401931035"}, "track": {"launched": 19, "sold_out": 19, "handed_over": 9, "handing_over": 2, "since": 2016}}}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 {
-const D=JSON.parse(document.getElementById('data').textContent);
+const D=JSON.parse(document.getElementById('data').textContent),X=D.extras;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const WA='971525797173',SITE=location.origin+location.pathname;
 const CUR={AED:1,USD:1/3.6725,SAR:3.75/3.6725,QAR:3.64/3.6725,BHD:0.376/3.6725,OMR:0.3845/3.6725};
-const S={mode:'agent',area:'sqft',cur:'AED',proj:'all',sel:new Set(),pstat:'all'};
-try{const s=JSON.parse(localStorage.getItem('khub')||'{}');Object.assign(S,{mode:s.mode||S.mode,area:s.area||S.area,cur:CUR[s.cur]?s.cur:'AED'})}catch(e){}
-const save=()=>{try{localStorage.setItem('khub',JSON.stringify({mode:S.mode,area:S.area,cur:S.cur}))}catch(e){}};
+const S={mode:'agent',area:'sqft',cur:'AED',lang:'en',proj:'all',sel:new Set(),pstat:'all'};
+try{const s=JSON.parse(localStorage.getItem('khub')||'{}');Object.assign(S,{mode:s.mode||S.mode,area:s.area||S.area,cur:CUR[s.cur]?s.cur:'AED',lang:s.lang==='ar'?'ar':'en'})}catch(e){}
+const save=()=>{try{localStorage.setItem('khub',JSON.stringify({mode:S.mode,area:S.area,cur:S.cur,lang:S.lang}))}catch(e){}};
+
+/* ---------- language ---------- */
+const AR={waMe:'واتساب',seeAv:'شاهد المتاح',hubTitle:'منصة الوسطاء',lede:'التوافر المباشر لمشاريع إيمان مع العمولة وسلّم الخصومات وخطط الدفع. اختر الوحدات وأرسل لي رسالة واحدة للحصول على العروض.',rm:'مدير علاقات',agent:'وسيط',client:'عميل',currency:'العملة',sellingNow:'متاح الآن',withStock:'مشاريع بها وحدات اليوم',availability:'التوافر',type:'النوع',plan:'خطة الدفع',maxPrice:'أقصى سعر',sortBy:'ترتيب حسب',search:'بحث',unit:'الوحدة',floorView:'الطابق والإطلالة',totalArea:'المساحة الإجمالية',price:'السعر',perArea:'سعر المتر/القدم',unitsNote:'اضغط على أي وحدة لعرض جدول الدفع والمخطط ورابط المشاركة. الأسعار بعد الخصم المذكور؛ المساحات إجمالية (داخلية + شرفة). التوافر يتغير بسرعة: أؤكد كل وحدة قبل العرض.',termsE:'الشروط',termsH:'العمولة والخصومات وخطط الدفع',elTag:'بيعت بالكامل خلال ساعة · 26 نوفمبر 2026',elMeta:'دبي ساينس بارك · 2B + G + 11 + R · 158 شقة و4 محلات · مسبح لا متناهي على السطح · التسليم الربع الثاني 2029',pp1:'دفعة أولى تشمل 4% رسوم الدائرة',pp2:'خلال 90 يومًا',pp3:'عند إنجاز 40% من البناء',pp4:'عند التسليم',cancH:'الوحدات الملغاة تصل لمجموعاتي أولاً',cancP:'عندما تعود وحدة في إليمنت، أنشرها في مجموعات الوسطاء على واتساب قبل أي مكان آخر.',viewBro:'عرض الكتيّب',addGroup:'أضفني للمجموعة',trackE:'سجل الإنجاز',trackH:'كل مشاريع إيمان بيعت بالكامل',trackP:'إيمان تبني بأسلوب البوتيك: مبانٍ صغيرة بعدد محدود من الوحدات. ما تبيعه هو ما يُسلَّم: قارن التصاميم بالمباني المنجزة أدناه.',consH:'تقدم البناء',rrH:'التصميم مقابل الواقع',rrP:'اسحب على كل صورة: التصميم في جهة والمبنى المنجز في الجهة الأخرى.',mapE:'المواقع',mapH:'أين تبني إيمان',lgAv:'وحدات متاحة الآن',lgSo:'بيعت بالكامل',lgOt:'قيد الإنشاء أو قيد التسليم أو جاهزة',propsE:'مشاريعنا',propsH:'محفظة إيمان الكاملة',propsP:'منذ 2016: مبانٍ بوتيك بعدد محدود من الوحدات، لا أبراج بالآلاف. الحالة والمبنى وتوزيع الوحدات لكل مشروع.',regE:'للوسطاء',regH:'سجّل كوسيط مع إيمان',regP:'احصل على التوافر الجديد والوحدات الملغاة وطلبات الحجز المسبق للإطلاقات مني أولاً، مع عروض البيع والمواد لعملائك.',fName:'الاسم الكامل *',fAgency:'الشركة / الوساطة *',fWa:'رقم واتساب *',fEmail:'البريد الإلكتروني',fRera:'رقم ريرا / BRN (اختياري)',fSend:'تسجيل',rmFull:'مدير علاقات، إيمان للتطوير',direct:'تواصل مباشر للتوافر والعروض وطلبات الحجز.',msgMe:'راسلني على واتساب',clear:'مسح',compare:'مقارنة',copyList:'نسخ القائمة',reqOffers:'اطلب العروض عبر واتساب',
+unitsNow:'وحدة متاحة الآن',projStock:'مشاريع بها وحدات',startPrice:'يبدأ السعر من',topCom:'أعلى عمولة',available:'متاحة',from:'من',commission:'عمولة',allProjects:'كل المشاريع',allTypes:'كل الأنواع',allPlans:'كل الخطط',any:'أي سعر',upTo:'حتى',sPrice:'السعر من الأقل',sPriceD:'السعر من الأعلى',sPsf:'سعر القدم/المتر',sArea:'المساحة الأكبر',sDisc:'أكبر خصم',availUnits:'الوحدات المتاحة',noMatch:'لا توجد وحدات مطابقة. امسح أحد الفلاتر أو راسلني: الوحدات الجديدة والملغاة تظهر باستمرار.',handover:'التسليم',plans:'الخطط',discount:'الخصم',off:'خصم',seeUnits:'عرض وحدات',ladderNote:'',viewBrochure:'عرض الكتيّب',broReq:'الكتيّب عند الطلب',building:'المبنى',homes:'الوحدات',mix:'التوزيع',ready:'جاهز',all:'الكل',availableNow:'متاحة الآن',soldWeek:'بيعت هذا الأسبوع',new:'جديد',back:'عادت',drop:'تخفيض',sel1:'وحدة محددة',selN:'وحدات محددة',copied:'تم النسخ',copyBlocked:'النسخ غير متاح',payCalc:'جدول الدفع',option:'الخيار',payment:'الدفعة',amount:'المبلغ',dld:'رسوم دائرة الأراضي 4%',total:'الإجمالي مع رسوم الدائرة',yourCom:'عمولتك',calcNote:'تقديري: الأرقام النهائية في عرض البيع من إيمان.',floorPlan:'المخطط',share:'مشاركة عبر واتساب',copyLink:'نسخ الرابط',addSel:'أضف للمقارنة',remSel:'أزل من المقارنة',reqOffer:'اطلب العرض',internal:'داخلية',external:'شرفة',total2:'الإجمالي',view:'الإطلالة',floor:'الطابق',priceAfter:'السعر بعد الخصم',perSq:'السعر للقدم/المتر',cmpTitle:'مقارنة الوحدات',cmpNeed:'اختر وحدتين إلى أربع للمقارنة.',launched:'مشروعًا أُطلقت',soldOut:'بيعت بالكامل',handedOver:'سُلّمت',handingOver:'قيد التسليم الآن',since:'منذ',overall:'الإجمالي',render:'تصميم',real:'واقع',regOk:'شكرًا! تم تسجيلك. سأضيفك إلى مجموعة الوسطاء وأتواصل معك على واتساب.',regReq:'يرجى إدخال الاسم والشركة ورقم واتساب.',updated:'آخر تحديث',footNote:'التوافر حتى',footNote2:'العملات غير الدرهم تستخدم سعر الربط الثابت بالدولار. الأسعار والتوافر قابلة للتغيير وتُؤكَّد في عرض البيع. الصور بإذن من إيمان للتطوير.',onMap:'على الخريطة',justIn:'وصل حديثًا',fromL:'من',handoverL:'التسليم',close:'إغلاق',listPrice:'السعر قبل الخصم'};
+const EN={unitsNow:'units available now',projStock:'projects with stock',startPrice:'starting price',topCom:'top commission',available:'available',from:'from',commission:'commission',allProjects:'All projects',allTypes:'All types',allPlans:'All plans',any:'Any',upTo:'Up to',sPrice:'Price, low to high',sPriceD:'Price, high to low',sPsf:'Price per area',sArea:'Size, large first',sDisc:'Biggest discount',availUnits:'Available units',noMatch:'No units match. Clear a filter, or message me: new stock and cancellations come up often.',handover:'handover',plans:'Plans',discount:'Discount',off:'off',seeUnits:'See units',viewBrochure:'View brochure',broReq:'Brochure on request',building:'Building',homes:'Homes',mix:'Mix',ready:'Ready',all:'All',availableNow:'available now',soldWeek:'Sold this week',new:'New',back:'Back in stock',drop:'Price drop',sel1:'unit selected',selN:'units selected',copied:'Copied',copyBlocked:'Copy blocked',payCalc:'Payment schedule',option:'Option',payment:'Payment',amount:'Amount',dld:'DLD fee 4%',total:'Total incl. DLD fee',yourCom:'Your commission',calcNote:'Indicative: final figures are on Iman\'s sales offer.',floorPlan:'Floor plan',share:'Share on WhatsApp',copyLink:'Copy link',addSel:'Add to compare',remSel:'Remove from compare',reqOffer:'Request offer',internal:'Internal',external:'Balcony',total2:'Total',view:'View',floor:'Floor',priceAfter:'Price after discount',perSq:'Price per area',cmpTitle:'Compare units',cmpNeed:'Select 2 to 4 units to compare.',launched:'projects launched',soldOut:'sold out',handedOver:'handed over',handingOver:'handing over now',since:'since',overall:'overall',render:'RENDER',real:'REAL',regOk:'Thank you! You\'re registered. I\'ll add you to my broker group and reach out on WhatsApp.',regReq:'Please enter your name, agency and WhatsApp number.',updated:'Updated',footNote:'Availability as of',footNote2:'Currencies other than AED use the fixed GCC dollar pegs. Prices and availability are subject to change and are confirmed on the sales offer. Renders and photos courtesy of Iman Developers.',onMap:'on the map',justIn:'Just in',reqOffers:'Request offers on WhatsApp',fromL:'From',handoverL:'Handover',close:'Close',listPrice:'List price'};
+const t=k=>(S.lang==='ar'?AR[k]:EN[k])??EN[k]??k;
+const STAT={Selling:'متاح للبيع','Sold out':'بيعت بالكامل','Off-plan':'قيد الإنشاء','Handing over':'قيد التسليم',Ready:'جاهز'};
+const st=s=>S.lang==='ar'?(STAT[s]||s):s;
+const trType=s=>S.lang!=='ar'?s:String(s).replace(/Four Bedroom/i,'4 غرف نوم').replace(/Three Bedroom/i,'3 غرف نوم').replace(/Two Bedroom/i,'غرفتا نوم').replace(/One Bedroom/i,'غرفة نوم').replace(/Studio/i,'استوديو').replace(/Retail/i,'محل تجاري').replace(/Duplex/i,'دوبلكس').replace(/with study/i,'مع مكتب').replace(/with Maid/i,'مع غرفة خادمة').replace(/with pool/i,'مع مسبح').replace(/with/i,'مع');
+const trView=s=>S.lang!=='ar'?s:String(s).replace(/Community View/i,'إطلالة على المجتمع').replace(/Pool\/Park View/i,'إطلالة على المسبح والحديقة').replace(/Pool\/Community View/i,'إطلالة على المسبح والمجتمع').replace(/Pool View/i,'إطلالة على المسبح').replace(/Marina Skyline/i,'أفق دبي مارينا').replace(/Roadside View/i,'إطلالة على الشارع');
+const floorNo=f=>/ground/i.test(f)?0:parseInt(f)||0;
+const trFloor=f=>S.lang!=='ar'?f:(/ground/i.test(f)?'الطابق الأرضي':'الطابق '+floorNo(f));
+const trPlan=p=>S.lang!=='ar'?p:String(p).replace('40-60 PP','40/60 (40% قبل التسليم)').replace('60-40 PP','60/40').replace('100% Full','دفع كامل 100%').replace(/(\d+)% DP/,'دفعة أولى $1%').replace('On booking','عند الحجز').replace('Within 90 days','خلال 90 يومًا').replace('At 40% construction','عند 40% من البناء').replace('On handover','عند التسليم').replace('(Standard)','(الأساسية)');
+function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=S.lang==='ar'&&AR[e.dataset.i]?AR[e.dataset.i]:e.dataset.en});$('fQ').placeholder=S.lang==='ar'?'الوحدة، الإطلالة، الطابق':'Unit, view, floor';$('lE').setAttribute('aria-pressed',S.lang==='en');$('lA').setAttribute('aria-pressed',S.lang==='ar')}
+
+/* ---------- helpers ---------- */
 const M2=0.09290304;
-const units=D.units.filter(u=>/avail|hold/i.test(u.status));
+const units=D.units;
 const projByName=Object.fromEntries(D.projects.map(p=>[p.name,p]));
 const img=n=>{const p=projByName[n];return p&&p.img?'img/'+p.img+'.jpg':''};
 const live=()=>[...new Set(units.map(u=>u.project))];
-const money=a=>{const v=a*CUR[S.cur];return S.cur+' '+(v>=1e6?(v/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M':Math.round(v).toLocaleString('en-US'))};
-const moneyFull=a=>S.cur+' '+Math.round(a*CUR[S.cur]).toLocaleString('en-US');
-const area=a=>a?(S.area==='sqft'?Math.round(a).toLocaleString('en-US')+' sqft':(a*M2).toLocaleString('en-US',{maximumFractionDigits:1})+' m²'):'';
+const key=u=>u.project+'|'+u.unit;
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const uid=u=>'u-'+slug(u.project)+'-'+slug(u.unit);
+const num=v=>Math.round(v).toLocaleString('en-US');
+const money=a=>{const v=a*CUR[S.cur];return S.cur+' '+(v>=1e6?(v/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M':num(v))};
+const moneyFull=a=>S.cur+' '+num(a*CUR[S.cur]);
+const area=a=>a?(S.area==='sqft'?num(a)+' sqft':(a*M2).toLocaleString('en-US',{maximumFractionDigits:1})+' m²'):'—';
 const psf=u=>S.area==='sqft'?u.after/u.total:u.after/(u.total*M2);
 const shortType=t=>t.replace(/Bedroom/i,'BR').replace(/^One /i,'1 ').replace(/^Two /i,'2 ').replace(/^Three /i,'3 ').replace(/^Four /i,'4 ').replace(/ with /i,' + ').replace(/ BR/,'BR');
 const typeKey=u=>{const t=shortType(u.type);return /retail/i.test(t)?'Retail':/studio/i.test(t)?'Studio':(t.match(/^\d/)?t[0]+'BR':t)};
+const badges=u=>(u.badges||[]).map(b=>`<span class="bdg ${b}">${esc(t(b))}</span>`).join('');
+const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){toast(t('copyBlocked'))}}
 
+/* ---------- hero figures + sold ticker ---------- */
 function figs(){
  const L=live(),maxC=Math.max(...L.map(n=>parseFloat(projByName[n]?.commission)||0));
- $('figs').innerHTML=[[units.length,'units available now'],[L.length,'projects with stock'],[money(Math.min(...units.map(u=>u.after))),'starting price'],[maxC+'%','top commission','agent-only']].map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('figs').innerHTML=[[units.length,t('unitsNow')],[L.length,t('projStock')],[money(Math.min(...units.map(u=>u.after))),t('startPrice')],[maxC+'%',t('topCom'),'agent-only']].map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
+function ticker(){
+ const fresh=units.filter(u=>(u.badges||[]).length);
+ let h='';
+ if(D.sold.length)h+=`<b>${esc(t('soldWeek'))}</b>`+D.sold.map(s=>`<span><bdi>${esc(s.project)} ${esc(s.unit)}</bdi> · ${esc(trType(shortType(s.type||'')))}</span>`).join('');
+ if(fresh.length)h+=`<b style="color:var(--g);margin-inline-start:${D.sold.length?'12px':'0'}">${esc(t('justIn'))}</b>`+fresh.map(u=>`<span><a href="#${uid(u)}" style="color:inherit"><bdi>${esc(u.project)} ${esc(u.unit)}</bdi></a>${badges(u)}</span>`).join('');
+ $('ticker').hidden=!h;$('tickw').innerHTML=h;
+}
+
+/* ---------- selling now ---------- */
 function gal(){
- $('gal').innerHTML=live().map(n=>{const p=projByName[n]||{},c=units.filter(u=>u.project===n);return `<button class="tile" data-p="${esc(n)}" aria-pressed="${S.proj===n}"><img src="${esc(img(n))}" alt="" loading="lazy"><span class="cnt">${c.length} AVAILABLE</span><div><h3>${esc(n)}</h3><p>${esc(p.location)} · from ${money(Math.min(...c.map(u=>u.after)))}<span class="agent-only"> · ${esc(p.commission)} commission</span></p></div></button>`}).join('');
+ $('gal').innerHTML=live().map(n=>{const p=projByName[n]||{},c=units.filter(u=>u.project===n);return `<button class="tile" data-p="${esc(n)}" aria-pressed="${S.proj===n}"><img src="${esc(img(n))}" alt="" loading="lazy"><span class="cnt">${c.length} ${esc(t('available').toUpperCase())}</span><div><h3>${esc(n)}</h3><p>${esc(p.location)} · ${esc(t('from'))} ${money(Math.min(...c.map(u=>u.after)))}<span class="agent-only"> · ${esc(p.commission)} ${esc(t('commission'))}</span></p></div></button>`}).join('');
 }
 $('gal').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){setProj(S.proj===b.dataset.p?'all':b.dataset.p);$('availability').scrollIntoView({behavior:'smooth'})}});
 
-function opts(el,list,first){el.innerHTML=`<option value="">${first}</option>`+list.map(v=>`<option>${esc(v)}</option>`).join('')}
-opts($('fType'),[...new Set(units.map(typeKey))].sort(),'All types');
-opts($('fPlan'),[...new Set(units.map(u=>u.plan))].sort(),'All plans');
-$('cur').innerHTML=Object.keys(CUR).map(c=>`<option${c===S.cur?' selected':''}>${c}</option>`).join('');
-function maxOpts(){const v=$('fMax').value;$('fMax').innerHTML='<option value="">Any</option>'+[1e6,1.5e6,2e6,3e6,4e6,6e6].map(a=>`<option value="${a}">Up to ${money(a)}</option>`).join('');$('fMax').value=v}
-function chips(){$('chips').innerHTML=[['all','All projects',units.length],...live().map(n=>[n,n,units.filter(u=>u.project===n).length])].map(([v,l,c])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${S.proj===v}">${esc(l)}<small>${c}</small></button>`).join('')}
+/* ---------- filters + table ---------- */
+function opts(el,list,first,lab=v=>v){const v=el.value;el.innerHTML=`<option value="">${esc(first)}</option>`+list.map(x=>`<option value="${esc(x)}">${esc(lab(x))}</option>`).join('');el.value=v}
+function filtersUI(){
+ opts($('fType'),[...new Set(units.map(typeKey))].sort(),t('allTypes'),trType);
+ opts($('fPlan'),[...new Set(units.map(u=>u.plan))].sort(),t('allPlans'),trPlan);
+ const mv=$('fMax').value;$('fMax').innerHTML=`<option value="">${esc(t('any'))}</option>`+[1e6,1.5e6,2e6,3e6,4e6,6e6].map(a=>`<option value="${a}">${esc(t('upTo'))} ${money(a)}</option>`).join('');$('fMax').value=mv;
+ const sv=$('fSort').value||'price';$('fSort').innerHTML=[['price','sPrice'],['-price','sPriceD'],['psf','sPsf'],['area','sArea'],['disc','sDisc']].map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join('');$('fSort').value=sv;
+}
+function chips(){$('chips').innerHTML=[['all',t('allProjects'),units.length],...live().map(n=>[n,n,units.filter(u=>u.project===n).length])].map(([v,l,c])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${S.proj===v}">${esc(l)}<small>${c}</small></button>`).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setProj(b.dataset.v)});
 function setProj(v){S.proj=v;chips();gal();table()}
-
 function table(){
- const t=$('fType').value,pl=$('fPlan').value,mx=+$('fMax').value||Infinity,q=$('fQ').value.trim().toLowerCase(),so=$('fSort').value;
- let r=units.filter(u=>(S.proj==='all'||u.project===S.proj)&&(!t||typeKey(u)===t)&&(!pl||u.plan===pl)&&u.after<=mx&&(!q||[u.unit,u.view,u.floor,u.type,u.project].join(' ').toLowerCase().includes(q)));
+ const ty=$('fType').value,pl=$('fPlan').value,mx=+$('fMax').value||Infinity,q=$('fQ').value.trim().toLowerCase(),so=$('fSort').value||'price';
+ let r=units.filter(u=>(S.proj==='all'||u.project===S.proj)&&(!ty||typeKey(u)===ty)&&(!pl||u.plan===pl)&&u.after<=mx&&(!q||[u.unit,u.view,u.floor,u.type,u.project].join(' ').toLowerCase().includes(q)));
  const k={price:u=>u.after,'-price':u=>-u.after,psf:u=>psf(u),area:u=>-u.total,disc:u=>-(parseFloat(u.discount)||0)}[so];
  r.sort((a,b)=>k(a)-k(b));
- $('avh').textContent=(S.proj==='all'?'Available units':S.proj)+' · '+r.length;
- $('tb').innerHTML=r.length?r.map(u=>{const id=u.project+'|'+u.unit,on=S.sel.has(id);return `<tr class="${on?'sel':''}"><td><input type="checkbox" data-id="${esc(id)}" ${on?'checked':''} aria-label="Select unit ${esc(u.unit)}"></td><td class="th"><img src="${esc(img(u.project))}" alt="" loading="lazy"></td><td><span class="u">${esc(u.unit)}</span><span class="pj">${esc(u.project)}</span></td><td>${esc(u.type)}</td><td>${esc(u.floor)}<span class="pj">${esc(u.view)}</span></td><td class="n">${area(u.total)}</td><td class="n">${u.price-u.after>1?`<span class="was">${moneyFull(u.price)}</span>`:''}<b>${moneyFull(u.after)}</b>${/\d/.test(u.discount)?`<span class="disc">−${esc(u.discount)}</span>`:''}</td><td class="n">${S.cur} ${Math.round(psf(u)*CUR[S.cur]).toLocaleString('en-US')}</td><td>${esc(u.plan)}</td></tr>`}).join(''):`<tr><td colspan="9" class="empty">No units match. Clear a filter, or message me: new stock and cancellations come up often.</td></tr>`;
+ $('avh').textContent=(S.proj==='all'?t('availUnits'):S.proj)+' · '+r.length;
+ $('tb').innerHTML=r.length?r.map(u=>{const id=key(u),on=S.sel.has(id);return `<tr class="${on?'sel':''}" data-k="${esc(id)}"><td><input type="checkbox" data-id="${esc(id)}" ${on?'checked':''} aria-label="Select ${esc(u.unit)}"></td><td class="th"><img src="${esc(img(u.project))}" alt="" loading="lazy"></td><td><span class="u">${esc(u.unit)}</span>${badges(u)}<span class="pj">${esc(u.project)}</span></td><td>${esc(trType(u.type))}</td><td>${esc(trFloor(u.floor))}<span class="pj">${esc(trView(u.view))}</span></td><td class="n">${area(u.total)}</td><td class="n">${u.price-u.after>1?`<span class="was">${moneyFull(u.price)}</span>`:''}${u.was_after?`<span class="was">${moneyFull(u.was_after)}</span>`:''}<b>${moneyFull(u.after)}</b>${/\d/.test(u.discount)?`<span class="disc">−${esc(u.discount)}</span>`:''}</td><td class="n">${S.cur} ${num(psf(u)*CUR[S.cur])}</td><td>${esc(trPlan(u.plan))}</td></tr>`}).join(''):`<tr><td colspan="9" class="empty">${esc(t('noMatch'))}</td></tr>`;
 }
 ['fType','fPlan','fMax','fSort'].forEach(i=>$(i).addEventListener('change',table));$('fQ').addEventListener('input',table);
-$('tb').addEventListener('change',e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;c.checked?S.sel.add(c.dataset.id):S.sel.delete(c.dataset.id);c.closest('tr').classList.toggle('sel',c.checked);tray()});
+$('tb').addEventListener('click',e=>{if(e.target.closest('input'))return;const tr=e.target.closest('tr[data-k]');if(tr)openUnit(tr.dataset.k)});
+$('tb').addEventListener('change',e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;toggleSel(c.dataset.id,c.checked)});
+function toggleSel(id,on){on?S.sel.add(id):S.sel.delete(id);document.querySelectorAll(`#tb tr[data-k="${CSS.escape(id)}"]`).forEach(tr=>{tr.classList.toggle('sel',on);tr.querySelector('input').checked=on});tray()}
 
-function selText(){
- const L=[...S.sel].map(id=>{const [p,n]=id.split('|');const u=units.find(x=>x.project===p&&x.unit===n);return u?`• ${p} ${n} | ${shortType(u.type)} | ${area(u.total)} | ${moneyFull(u.after)}`:''}).filter(Boolean);
- return `Hi Khaled, please send me sales offers for:\n${L.join('\n')}`;
-}
-function tray(){const n=S.sel.size;$('tray').classList.toggle('on',n>0);$('trayT').textContent=n+(n===1?' unit selected':' units selected');$('wa').href='https://wa.me/971525797173?text='+encodeURIComponent(selText())}
+/* ---------- selection tray / compare ---------- */
+const selUnits=()=>[...S.sel].map(id=>units.find(u=>key(u)===id)).filter(Boolean);
+function selText(){return `Hi Khaled, please send me sales offers for:\n${selUnits().map(u=>`• ${u.project} ${u.unit} | ${shortType(u.type)} | ${area(u.total)} | ${moneyFull(u.after)}`).join('\n')}`}
+function tray(){const n=S.sel.size;$('tray').classList.toggle('on',n>0);$('trayT').textContent=n+' '+(n===1?t('sel1'):t('selN'));$('wa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(selText());$('cmpB').disabled=n<2;$('cmpB').style.opacity=n<2?.5:1}
 $('clr').addEventListener('click',()=>{S.sel.clear();table();tray()});
-$('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(selText());$('cpy').textContent='Copied'}catch(e){$('cpy').textContent='Copy blocked'}setTimeout(()=>$('cpy').textContent='Copy list',1600)});
+$('cpy').addEventListener('click',()=>copy(selText()));
+$('cmpB').addEventListener('click',()=>{
+ const L=selUnits().slice(0,4);if(L.length<2){toast(t('cmpNeed'));return}
+ const best=(f,lo=true)=>{const v=L.map(f);const b=lo?Math.min(...v):Math.max(...v);return v.map(x=>x===b)};
+ const bp=best(u=>u.after),bs=best(u=>psf(u)),ba=best(u=>u.total,false);
+ const R=[[t('price'),L.map((u,i)=>`<b style="${bp[i]?'color:var(--g)':''}">${moneyFull(u.after)}</b>${/\d/.test(u.discount)?`<span class="disc">−${esc(u.discount)}</span>`:''}`)],[t('perSq'),L.map((u,i)=>`<span style="${bs[i]?'color:var(--g);font-weight:700':''}">${S.cur} ${num(psf(u)*CUR[S.cur])}</span>`)],[t('total2'),L.map((u,i)=>`<span style="${ba[i]?'color:var(--g);font-weight:700':''}">${area(u.total)}</span>`)],[t('internal'),L.map(u=>area(u.internal))],[t('external'),L.map(u=>area(u.external))],[t('type'),L.map(u=>esc(trType(u.type)))],[t('floor'),L.map(u=>esc(trFloor(u.floor)))],[t('view'),L.map(u=>esc(trView(u.view)))],[t('plan'),L.map(u=>esc(trPlan(u.plan)))],[t('handoverL'),L.map(u=>esc(projByName[u.project]?.handover||''))],[t('commission'),L.map(u=>esc(projByName[u.project]?.commission||'')),'agent-only']];
+ modal(`<button class="x" data-close aria-label="${esc(t('close'))}">×</button><div class="bd"><h3 style="margin:6px 0 18px">${esc(t('cmpTitle'))}</h3><div class="scroll"><table class="cmpt"><thead><tr><th></th>${L.map(u=>`<th><img src="${esc(img(u.project))}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:8px"><span class="u" style="font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0">${esc(u.unit)}</span><span class="pj" style="text-transform:none;letter-spacing:0">${esc(u.project)}</span></th>`).join('')}</tr></thead><tbody>${R.map(([l,v,c])=>`<tr class="${c||''}"><th>${esc(l)}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="acts"><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent(selText())}">${esc(t('reqOffers'))}</a></div></div>`);
+});
 
+/* ---------- modal + unit detail + payment calculator ---------- */
+function modal(html){$('md').innerHTML=html;$('ov').classList.add('on');document.body.style.overflow='hidden';$('md').querySelector('.x')?.focus()}
+function closeModal(){$('ov').classList.remove('on');document.body.style.overflow='';if(location.hash.startsWith('#u-'))history.replaceState(null,'',location.pathname+location.search)}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[data-close]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeModal()});
+function ladderOpts(u){
+ const p=projByName[u.project]||{},base=[{label:u.plan,after:u.after,disc:u.discount,sched:X.plans[u.plan]||[[100,'On booking']]}];
+ if(!X.alt_plans.includes(u.project)||!p.ladder)return base;
+ return p.ladder.split('|').map(x=>{const [l,v]=x.split(':');const pct=parseFloat(v)||0;const lab=l.trim();return {label:lab,after:Math.round(u.price*(1-pct/100)),disc:pct+'%',sched:X.plans[lab]||X.plans[lab.replace(' (Standard)','')]||[[100,'On booking']]}});
+}
+function fpLink(u){const f=X.floorplans[u.project];if(!f)return '';return f.floors[String(floorNo(u.floor))]||f.all}
+function shareText(u){return `${u.project} – Unit ${u.unit}\n${shortType(u.type)} · ${area(u.total)} · ${u.view}\n${moneyFull(u.after)}${/\d/.test(u.discount)?' (after '+u.discount+' discount)':''} · ${u.plan}\n\n${SITE}#${uid(u)}`}
+function openUnit(k){
+ const u=units.find(x=>key(x)===k);if(!u)return;
+ if(location.hash!=='#'+uid(u))history.replaceState(null,'',location.pathname+location.search+'#'+uid(u));
+ const p=projByName[u.project]||{},O=ladderOpts(u),sel=Math.max(0,O.findIndex(o=>Math.abs(o.after-u.after)<2)),fp=fpLink(u),on=S.sel.has(k);
+ modal(`<button class="x" data-close aria-label="${esc(t('close'))}">×</button>
+ <div class="hd"><img src="${esc(img(u.project))}" alt=""><div><span class="tag live">${esc(u.project)}</span>${badges(u)}<h3 style="margin-top:8px"><span class="u" style="font-size:inherit">${esc(u.unit)}</span> · ${esc(trType(u.type))}</h3></div></div>
+ <div class="bd">
+  <div class="spec"><div><span>${esc(t('floor'))}</span><b>${esc(trFloor(u.floor))}</b></div><div><span>${esc(t('view'))}</span><b>${esc(trView(u.view))}</b></div><div><span>${esc(t('total2'))}</span><b>${area(u.total)}</b></div><div><span>${esc(t('internal'))} / ${esc(t('external'))}</span><b>${area(u.internal)} / ${area(u.external)}</b></div><div><span>${esc(t('listPrice'))}</span><b>${moneyFull(u.price)}</b></div><div><span>${esc(t('priceAfter'))}</span><b>${moneyFull(u.after)}</b></div><div><span>${esc(t('perSq'))}</span><b>${S.cur} ${num(psf(u)*CUR[S.cur])}</b></div><div><span>${esc(t('handoverL'))}</span><b>${esc(p.handover||'')}</b></div></div>
+  <div class="calc"><div class="ch"><b>${esc(t('payCalc'))}</b>${O.length>1?`<label class="f" style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0">${esc(t('option'))} <select id="calcO">${O.map((o,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(trPlan(o.label))} · ${esc(o.disc)} ${esc(t('off'))}</option>`).join('')}</select></label>`:`<span class="meta">${esc(trPlan(u.plan))}</span>`}</div><div id="calcB"></div></div>
+  <p class="note">${esc(t('calcNote'))}</p>
+  <div class="acts">
+   <a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Khaled, please send me the sales offer for '+u.project+' unit '+u.unit+' ('+shortType(u.type)+', '+moneyFull(u.after)+').')}">${esc(t('reqOffer'))}</a>
+   <a class="btn" href="https://wa.me/?text=${encodeURIComponent(shareText(u))}" target="_blank" rel="noopener">${esc(t('share'))}</a>
+   ${fp?`<a class="btn" href="${esc(fp)}" target="_blank" rel="noopener">${esc(t('floorPlan'))}</a>`:''}
+   ${p.brochure?`<a class="btn" href="${esc(p.brochure)}" target="_blank" rel="noopener">${esc(t('viewBrochure'))}</a>`:''}
+   <button class="btn" id="mCopy">${esc(t('copyLink'))}</button>
+   <button class="btn" id="mSel">${esc(on?t('remSel'):t('addSel'))}</button>
+  </div>
+ </div>`);
+ const draw=()=>{const o=O[+($('calcO')?.value??sel)];const com=parseFloat(p.commission)||0;
+  $('calcB').innerHTML=`<table><tbody>${o.sched.map(([pc,l])=>`<tr><td>${pc}% · ${esc(trPlan(l))}</td><td class="n">${moneyFull(o.after*pc/100)}</td></tr>`).join('')}<tr><td>${esc(t('dld'))}</td><td class="n">${moneyFull(o.after*.04)}</td></tr><tr class="tot"><td>${esc(t('total'))}</td><td class="n"><span class="big">${moneyFull(o.after*1.04)}</span></td></tr>${com?`<tr class="agent-only"><td>${esc(t('yourCom'))} (${esc(p.commission)})</td><td class="n" style="color:var(--g);font-weight:700">${moneyFull(o.after*com/100)}</td></tr>`:''}</tbody></table>`};
+ draw();$('calcO')?.addEventListener('change',draw);
+ $('mCopy').addEventListener('click',()=>copy(SITE+'#'+uid(u)));
+ $('mSel').addEventListener('click',()=>{const n=!S.sel.has(k);toggleSel(k,n);$('mSel').textContent=n?t('remSel'):t('addSel')});
+}
+function fromHash(){const h=location.hash.slice(1);if(!h.startsWith('u-'))return;const u=units.find(x=>uid(x)===h);if(u)openUnit(key(u))}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- terms ---------- */
 function terms(){
  $('terms-g').innerHTML=live().map(n=>{const p=projByName[n]||{name:n},c=units.filter(u=>u.project===n);
-  return `<article class="card"><div class="im"><img src="${esc(img(n))}" alt="${esc(n)} render" loading="lazy"></div><div class="bd"><span class="tag live">${c.length} available</span><h3>${esc(n)}</h3><p class="meta">${esc(p.location)} · handover ${esc(p.handover)}</p>
-  <div class="agent-only"><span class="com">${esc(p.commission)}</span> <span class="meta">commission</span></div>
-  <dl class="kv"><dt>From</dt><dd>${money(Math.min(...c.map(u=>u.after)))}</dd><dt>Plans</dt><dd>${esc(p.plans)}</dd><dt>Discount</dt><dd>${esc(p.discount)}</dd></dl>
-  ${p.ladder?`<div class="ladder">${p.ladder.split('|').map(x=>{const [a,b]=x.split(':');return `<div><span>${esc(a.trim())}</span><b>${esc((b||'').trim())} off</b></div>`}).join('')}</div>`:''}
+  return `<article class="card"><div class="im"><img src="${esc(img(n))}" alt="${esc(n)}" loading="lazy"></div><div class="bd"><span class="tag live">${c.length} ${esc(t('available'))}</span><h3>${esc(n)}</h3><p class="meta">${esc(p.location)} · ${esc(t('handover'))} ${esc(p.handover)}</p>
+  <div class="agent-only"><span class="com">${esc(p.commission)}</span> <span class="meta">${esc(t('commission'))}</span></div>
+  <dl class="kv"><dt>${esc(t('fromL'))}</dt><dd>${money(Math.min(...c.map(u=>u.after)))}</dd><dt>${esc(t('plans'))}</dt><dd>${esc(trPlan(p.plans))}</dd><dt>${esc(t('discount'))}</dt><dd>${esc(p.discount)}</dd></dl>
+  ${p.ladder?`<div class="ladder">${p.ladder.split('|').map(x=>{const [a,b]=x.split(':');return `<div><span>${esc(trPlan(a.trim()))}</span><b>${esc((b||'').trim())} ${esc(t('off'))}</b></div>`}).join('')}</div>`:''}
   ${p.ladder_note?`<p class="note" style="margin:0">${esc(p.ladder_note)}</p>`:''}
-  <div style="margin-top:auto;display:grid;gap:8px"><button class="btn" data-p="${esc(n)}">See ${esc(n)} units</button>${p.brochure?`<a class="btn g" href="${esc(p.brochure)}" target="_blank" rel="noopener">View brochure</a>`:''}</div></div></article>`}).join('');
+  <div style="margin-top:auto;display:grid;gap:8px"><button class="btn" data-p="${esc(n)}">${esc(t('seeUnits'))}</button>${p.brochure?`<a class="btn g" href="${esc(p.brochure)}" target="_blank" rel="noopener">${esc(t('viewBrochure'))}</a>`:''}</div></div></article>`}).join('');
 }
 $('terms-g').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){setProj(b.dataset.p);$('availability').scrollIntoView({behavior:'smooth'})}});
 
+/* ---------- track record ---------- */
+function track(){
+ const T=X.track;
+ $('trf').innerHTML=[[T.launched,t('launched')],[T.sold_out+'/'+T.launched,t('soldOut')],[T.handed_over,t('handedOver')],[T.handing_over,t('handingOver')]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('cons').innerHTML=Object.entries(X.construction).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div><div class="row"><span>${esc(n)}</span><b>${v}%</b></div><div class="prog" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(n)}"><i style="width:${v}%"></i></div><span class="meta" style="font-size:12px">${esc(t('handover'))} ${esc(projByName[n]?.handover||'')}</span></div>`).join('');
+ $('rrs').innerHTML=X.rr.map(([p,l,k])=>`<div class="rr"><div class="cmp" style="--x:50%"><img src="img/rr/${esc(k)}_real.jpg" alt="${esc(p)} ${esc(l)} delivered"><img class="top" src="img/rr/${esc(k)}_render.jpg" alt="${esc(p)} ${esc(l)} render"><span class="hnd"></span><input type="range" min="0" max="100" value="50" aria-label="${esc(p)} ${esc(l)}: render vs real"></div><p><b>${esc(p)}</b> · ${esc(l)}</p></div>`).join('');
+}
+$('rrs').addEventListener('input',e=>{const r=e.target.closest('input[type=range]');if(r)r.parentElement.style.setProperty('--x',r.value+'%')});
+const rrStep=d=>{const c=$('rrs'),w=c.querySelector('.rr')?.offsetWidth||320;c.scrollBy({left:(S.lang==='ar'?-d:d)*(w+16),behavior:'smooth'})};
+$('rrPrev').onclick=()=>rrStep(-1);$('rrNext').onclick=()=>rrStep(1);
+$('rrs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&e.target.type!=='range')rrStep(1);if(e.key==='ArrowLeft'&&e.target.type!=='range')rrStep(-1)});
+
+/* ---------- map ---------- */
+let MAP,MK={};
+function pcolor(p){return units.some(u=>u.project===p.name)?'#064322':/sold/i.test(p.status)?'#111511':'#a8875a'}
+function popup(p){const c=units.filter(u=>u.project===p.name).length;return `<b>${esc(p.name)}</b><br>${esc(p.location)} · ${esc(st(c?'Selling':p.status))}${c?`<br><a href="#availability" data-map-p="${esc(p.name)}">${c} ${esc(t('availableNow'))}</a>`:''}${p.brochure?`<br><a href="${esc(p.brochure)}" target="_blank" rel="noopener">${esc(t('viewBrochure'))}</a>`:''}`}
+function mapInit(){
+ const ps=D.projects.filter(p=>p.show&&X.coords[p.name]);
+ $('mlist').innerHTML=ps.map(p=>`<button data-m="${esc(p.name)}"><span><span class="dot" style="background:${pcolor(p)}"></span>${esc(p.name)}</span><span class="meta">${esc(p.location)}</span></button>`).join('');
+ if(!window.L){$('map').innerHTML='<p class="empty">Map unavailable</p>';return}
+ MAP=L.map('map',{scrollWheelZoom:false}).setView([25.075,55.215],12);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(MAP);
+ ps.forEach(p=>{MK[p.name]=L.marker(X.coords[p.name],{title:p.name,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${pcolor(p)}"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}).addTo(MAP).bindPopup(()=>popup(p))});
+ MAP.fitBounds(L.latLngBounds(ps.map(p=>X.coords[p.name])).pad(.08));
+}
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&MAP&&MK[b.dataset.m]){MAP.setView(X.coords[b.dataset.m],15);MK[b.dataset.m].openPopup();if(innerWidth<900)$('map').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('map').addEventListener('click',e=>{const a=e.target.closest('[data-map-p]');if(a){setProj(a.dataset.mapP)}});
+
+/* ---------- portfolio ---------- */
 const statOrder=['Selling','Sold out','Off-plan','Handing over','Ready'];
 function port(){
  const ps=D.projects.filter(p=>p.show),sts=statOrder.filter(s=>ps.some(p=>p.status===s));
- $('pchips').innerHTML=[['all','All',ps.length],...sts.map(s=>[s,s,ps.filter(p=>p.status===s).length])].map(([v,l,c])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${S.pstat===v}">${esc(l)}<small>${c}</small></button>`).join('');
- $('port').innerHTML=ps.filter(p=>S.pstat==='all'||p.status===S.pstat).map(p=>{const c=units.filter(u=>u.project===p.name).length;return `<article class="card"><div class="im"><img src="${esc(img(p.name))}" alt="${esc(p.name)} render" loading="lazy"></div><div class="bd"><span class="tag ${c?'live':/sold/i.test(p.status)?'out':''}">${esc(c?c+' available now':p.status)}</span><h3>${esc(p.name)}</h3><p class="meta">${esc(p.location)} · ${/ready/i.test(p.handover)?'Ready':'Handover '+esc(p.handover)}</p><dl class="kv"><dt>Building</dt><dd>${esc(p.config)}</dd><dt>Homes</dt><dd>${esc(p.total)}</dd><dt>Mix</dt><dd>${esc(p.mix)}</dd></dl>${p.brochure?`<a class="btn g" style="margin-top:auto" href="${esc(p.brochure)}" target="_blank" rel="noopener">View brochure</a>`:`<span class="meta" style="margin-top:auto">Brochure on request</span>`}</div></article>`}).join('');
+ $('pchips').innerHTML=[['all',t('all'),ps.length],...sts.map(s=>[s,st(s),ps.filter(p=>p.status===s).length])].map(([v,l,c])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${S.pstat===v}">${esc(l)}<small>${c}</small></button>`).join('');
+ $('port').innerHTML=ps.filter(p=>S.pstat==='all'||p.status===S.pstat).map(p=>{const c=units.filter(u=>u.project===p.name).length,cp=X.construction[p.name];return `<article class="card"><div class="im"><img src="${esc(img(p.name))}" alt="${esc(p.name)}" loading="lazy"></div><div class="bd"><span class="tag ${c?'live':/sold/i.test(p.status)?'out':''}">${esc(c?c+' '+t('availableNow'):st(p.status))}</span><h3>${esc(p.name)}</h3><p class="meta">${esc(p.location)} · ${/ready/i.test(p.handover)?esc(t('ready')):esc(t('handover'))+' '+esc(p.handover)}</p>${cp!=null?`<div><div class="row" style="display:flex;justify-content:space-between;font-size:13px"><span class="meta">${esc(t('consH')||'Construction')}</span><b>${cp}%</b></div><div class="prog"><i style="width:${cp}%"></i></div></div>`:''}<dl class="kv"><dt>${esc(t('building'))}</dt><dd>${esc(p.config)}</dd><dt>${esc(t('homes'))}</dt><dd>${esc(p.total)}</dd><dt>${esc(t('mix'))}</dt><dd>${esc(p.mix)}</dd></dl>${p.brochure?`<a class="btn g" style="margin-top:auto" href="${esc(p.brochure)}" target="_blank" rel="noopener">${esc(t('viewBrochure'))}</a>`:`<span class="meta" style="margin-top:auto">${esc(t('broReq'))}</span>`}</div></article>`}).join('');
 }
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.pstat=b.dataset.v;port()}});
+EN.consH='Construction';
 
-function seg(a,b,key,va,vb){const set=v=>{S[key]=v;$(a).setAttribute('aria-pressed',v===va);$(b).setAttribute('aria-pressed',v===vb);save();render()};$(a).onclick=()=>set(va);$(b).onclick=()=>set(vb);$(a).setAttribute('aria-pressed',S[key]===va);$(b).setAttribute('aria-pressed',S[key]===vb)}
-seg('mA','mC','mode','agent','client');seg('aF','aM','area','sqft','m2');
+/* ---------- registration ---------- */
+$('regF').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+ if(!v('name')||!v('agency')||!v('whatsapp')){$('regErr').textContent=t('regReq');$('regErr').hidden=false;return}
+ $('regErr').hidden=true;const btn=f.querySelector('button');btn.disabled=true;
+ const body=new URLSearchParams();['name','agency','whatsapp','email','rera'].forEach(n=>body.append(X.form[n],v(n)));
+ try{await fetch(X.form.action,{method:'POST',mode:'no-cors',body})}catch(err){}
+ const msg=`Hi Khaled, I just registered on your Brokers Hub.\nName: ${v('name')}\nAgency: ${v('agency')}\nWhatsApp: ${v('whatsapp')}${v('email')?'\nEmail: '+v('email'):''}${v('rera')?'\nRERA/BRN: '+v('rera'):''}`;
+ $('regBox').innerHTML=`<div class="ok">${esc(t('regOk'))}</div><a class="btn w" style="margin-top:14px" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${esc(t('waMe'))}</a>`;
+});
+
+/* ---------- controls ---------- */
+function seg(a,b,k,va,vb){const set=v=>{S[k]=v;$(a).setAttribute('aria-pressed',v===va);$(b).setAttribute('aria-pressed',v===vb);save();render()};$(a).onclick=()=>set(va);$(b).onclick=()=>set(vb);$(a).setAttribute('aria-pressed',S[k]===va);$(b).setAttribute('aria-pressed',S[k]===vb)}
+seg('mA','mC','mode','agent','client');seg('aF','aM','area','sqft','m2');seg('lE','lA','lang','en','ar');
+$('cur').innerHTML=Object.keys(CUR).map(c=>`<option${c===S.cur?' selected':''}>${c}</option>`).join('');
 $('cur').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
-function render(){document.body.classList.toggle('client',S.mode==='client');maxOpts();figs();gal();chips();table();terms();port();tray()}
-$('upd').textContent='Updated '+D.updated;$('upd2').textContent='Availability as of '+D.updated+'. Renders courtesy of Iman Developers. Currencies other than AED use the fixed GCC dollar pegs. Prices and availability are subject to change and are confirmed on the sales offer.';
-render();
+function render(){applyLang();document.body.classList.toggle('client',S.mode==='client');filtersUI();figs();ticker();gal();chips();table();terms();track();port();tray();
+ $('upd').textContent=t('updated')+' \u2068'+D.updated+'\u2069';$('upd2').textContent=t('footNote')+' \u2068'+D.updated+'\u2069. '+t('footNote2');
+ if(MAP)Object.values(MK).forEach(m=>m.closePopup());
+ if($('ov').classList.contains('on'))fromHash();}
+render();mapInit();fromHash();
 }
 </script>
 </body>

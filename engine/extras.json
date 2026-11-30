@@ -1,0 +1,283 @@
+{
+ "coords": {
+  "Element": [
+   25.06935,
+   55.24412
+  ],
+  "113 Residences": [
+   25.10908,
+   55.17857
+  ],
+  "Oxford Cove": [
+   25.06623,
+   55.21105
+  ],
+  "Sierra": [
+   25.04571,
+   55.2271
+  ],
+  "15 Cascade": [
+   25.04257,
+   55.22849
+  ],
+  "One Park Square": [
+   25.05941,
+   55.21422
+  ],
+  "One Sky Park": [
+   25.05583,
+   55.19659
+  ],
+  "One Park Central": [
+   25.0559,
+   55.20255
+  ],
+  "Gardens 2": [
+   25.0678,
+   55.23953
+  ],
+  "10 Oxford": [
+   25.06367,
+   55.20368
+  ],
+  "Oxford Gardens": [
+   25.06549,
+   55.24754
+  ],
+  "The Grove": [
+   25.11065,
+   55.25169
+  ],
+  "Oxford Terraces 2": [
+   25.06617,
+   55.2115
+  ],
+  "Oxford Terraces": [
+   25.0625,
+   55.21072
+  ],
+  "Oxford 212": [
+   25.06745,
+   55.20668
+  ],
+  "Oxford Boulevard": [
+   25.05871,
+   55.19959
+  ],
+  "Oxford Residence 2": [
+   25.06637,
+   55.20814
+  ],
+  "Oxford Residence": [
+   25.05141,
+   55.21212
+  ],
+  "Oxford Villas": [
+   25.05645,
+   55.20157
+  ]
+ },
+ "construction": {
+  "15 Cascade": 10,
+  "One Park Square": 18,
+  "One Sky Park": 9,
+  "One Park Central": 34,
+  "Gardens 2": 96,
+  "10 Oxford": 91
+ },
+ "floorplans": {
+  "113 Residences": {
+   "floors": {
+    "0": "https://drive.google.com/file/d/1ORrbfM9fBBQTNqRdIEnkAdh4dVnxTuMa/view",
+    "1": "https://drive.google.com/file/d/14I4QaxLJqaMbk2KAaDpvrCWl3zK3YP-B/view",
+    "2": "https://drive.google.com/file/d/1M4qKp7eOjtMVceUKXYRjTuWcjheJuPWb/view",
+    "3": "https://drive.google.com/file/d/1nEKauOIoVFxJHwGUNO61ZDawseUEZ5vf/view",
+    "4": "https://drive.google.com/file/d/14l7LBh6J6z7dndTz1h4FZbyrDH8ehJBm/view",
+    "5": "https://drive.google.com/file/d/1EYFsZPRguOl-N-wlZ7K5I1C0ePpG96EI/view",
+    "6": "https://drive.google.com/file/d/1WM0qyAkaZMV-u3BvdkY2nIJUwqiGTzT-/view",
+    "7": "https://drive.google.com/file/d/1otoRhNFp4WVMneU-zL_uM-nzX9iTX9F6/view",
+    "8": "https://drive.google.com/file/d/144lJd42fCeVuxHPmNKXdCYvbY85eHozo/view",
+    "9": "https://drive.google.com/file/d/1pYjkLBCK5P_tHbGY7arJCrXINIkXiJvJ/view"
+   },
+   "all": "https://drive.google.com/drive/folders/1IkOrrpsjIN_VW1qvCyOtoZ1VdYwnM5wQ"
+  },
+  "Sierra": {
+   "floors": {
+    "0": "https://drive.google.com/file/d/1MfjMODd6O9B4Pqq3x3KCUcrCIkSjsykV/view"
+   },
+   "all": "https://drive.google.com/drive/folders/1iteRi4mCOPfm9-xPUIk2EqVRfCed0yIH"
+  },
+  "15 Cascade": {
+   "floors": {
+    "1": "https://drive.google.com/drive/folders/1nBt9TkLhrPiMfw8RMyhqlvPlLwXCKFCM",
+    "2": "https://drive.google.com/drive/folders/1BmVowAXcUbZ8Lqm3jDIA1k6b82WHtZSA",
+    "3": "https://drive.google.com/drive/folders/1LmlCeh_So-pj6wKS_3pynNC9OcyPH_qk",
+    "4": "https://drive.google.com/drive/folders/1vw437dawACWK-cSN9Kp87bVMF_zkXgAQ",
+    "5": "https://drive.google.com/drive/folders/1Cl_fB8qwHB9KVl7uDCdf8k-vrHm9-dLp",
+    "6": "https://drive.google.com/drive/folders/1SwuCq-A6CjCkC85giyuZNfNr8nAm2i2u",
+    "7": "https://drive.google.com/drive/folders/1X-mIMEWtpdUsuUmo1mYlT-kHyUKQku2X",
+    "8": "https://drive.google.com/drive/folders/1j3VnmYD7wpCLtRIi0MBaqv_kHccuQ6r5",
+    "9": "https://drive.google.com/drive/folders/1NMcMaftpVZ4Hb3dNVRoGuVGf7-kndXUx",
+    "10": "https://drive.google.com/drive/folders/1cM6nzDBINa5qBY1QA5T9eZt9pXrpGbHG",
+    "11": "https://drive.google.com/drive/folders/1aoaapAhH8aRUqFHVbLs73XO9ySi31TMb",
+    "12": "https://drive.google.com/drive/folders/1D3GgozLhRadCKxcUaM_w4rJICTsdGoMO",
+    "13": "https://drive.google.com/drive/folders/1EXF8hpu-l_cRnbxsvBCd1q2u3uuH4iIt",
+    "14": "https://drive.google.com/drive/folders/1T1kRO4dbbNbJVkzxDVn2mke1hY4YTxe0",
+    "15": "https://drive.google.com/drive/folders/1J1tYUleX-SLZ7gBOue1R2noUzUQwO0vf"
+   },
+   "all": "https://drive.google.com/drive/folders/1Son2oGZz_Z9WxkZLX--Yw9dRBOesjYhM"
+  },
+  "One Sky Park": {
+   "floors": {
+    "0": "https://drive.google.com/drive/folders/17rFWyoW6GiD1EYTY0hZk79NeTy4zyQHC",
+    "1": "https://drive.google.com/drive/folders/1R8TRycg9qYvu-yyjgBRsU_GymeDDhQmy",
+    "2": "https://drive.google.com/drive/folders/1RUIfkGJ2L6DLJOuZvH3-cndkvNGASyOg",
+    "3": "https://drive.google.com/drive/folders/119YMFTNvoT_FjmfzBNV8rDmZCsUd2K90",
+    "4": "https://drive.google.com/drive/folders/1nlZYhf-PZoeon5iGeIpWDApaMl3fHbMU",
+    "5": "https://drive.google.com/drive/folders/1m5-tfMM94QFTyjsAcDGrQ5qklfQSQgnj",
+    "6": "https://drive.google.com/drive/folders/1nIGvVGXIykdtxpRmCinsuWcOJEzpPIq8",
+    "7": "https://drive.google.com/drive/folders/1uYNYAr83K8kUjZOz_udZqt0WAEIXHGse",
+    "8": "https://drive.google.com/drive/folders/1tCCUoNDtZwHX4qD7MTHk9CqBbO1-7xby",
+    "9": "https://drive.google.com/drive/folders/1oIemzwUhaI21RXV9GEUkaz0dn7QQZNPi",
+    "10": "https://drive.google.com/drive/folders/1zdjifchpsX-w0wikI9wCC-vqOPO2IFb7",
+    "11": "https://drive.google.com/drive/folders/1cdiLuBHSV3RfWJPXSgA-VDeGFwRsPwqg"
+   },
+   "all": "https://drive.google.com/drive/folders/11tMfn-zGSmZlesNCqb65EDJoo1NGM0r6"
+  }
+ },
+ "plans": {
+  "40-60 PP": [
+   [
+    20,
+    "On booking"
+   ],
+   [
+    10,
+    "Within 90 days"
+   ],
+   [
+    10,
+    "At 40% construction"
+   ],
+   [
+    60,
+    "On handover"
+   ]
+  ],
+  "20% DP (Standard)": [
+   [
+    20,
+    "On booking"
+   ],
+   [
+    10,
+    "Within 90 days"
+   ],
+   [
+    10,
+    "At 40% construction"
+   ],
+   [
+    60,
+    "On handover"
+   ]
+  ],
+  "40% DP": [
+   [
+    40,
+    "On booking"
+   ],
+   [
+    60,
+    "On handover"
+   ]
+  ],
+  "50% DP": [
+   [
+    50,
+    "On booking"
+   ],
+   [
+    50,
+    "On handover"
+   ]
+  ],
+  "60% DP": [
+   [
+    60,
+    "On booking"
+   ],
+   [
+    40,
+    "On handover"
+   ]
+  ],
+  "60-40 PP": [
+   [
+    60,
+    "On booking"
+   ],
+   [
+    40,
+    "On handover"
+   ]
+  ],
+  "100% Full": [
+   [
+    100,
+    "On booking"
+   ]
+  ]
+ },
+ "alt_plans": [
+  "113 Residences",
+  "Sierra"
+ ],
+ "rr": [
+  [
+   "The Grove",
+   "Lobby",
+   "grove_lobby"
+  ],
+  [
+   "The Grove",
+   "Gym",
+   "grove_gym"
+  ],
+  [
+   "Oxford Gardens",
+   "Pool deck",
+   "og_pool"
+  ],
+  [
+   "Oxford Gardens",
+   "Lobby",
+   "og_lobby"
+  ],
+  [
+   "Oxford Gardens",
+   "Clubhouse",
+   "og_club"
+  ],
+  [
+   "Oxford 212",
+   "Lobby",
+   "o212_lobby"
+  ]
+ ],
+ "form": {
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLSc3nmL_IYvwKIUWJzICQD-SfFJ0SaE0JLETpehqoiMsApBsoQ/formResponse",
+  "name": "entry.957663640",
+  "agency": "entry.241268708",
+  "whatsapp": "entry.187976634",
+  "email": "entry.1857503956",
+  "rera": "entry.401931035"
+ },
+ "track": {
+  "launched": 19,
+  "sold_out": 19,
+  "handed_over": 9,
+  "handing_over": 2,
+  "since": 2016
+ }
+}

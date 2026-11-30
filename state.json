@@ -1,0 +1,131 @@
+{
+ "baseline": "2026-11-30",
+ "units": {
+  "113 Residences|G01": {
+   "first_seen": "2026-11-30",
+   "after": 2891913.0
+  },
+  "113 Residences|102": {
+   "first_seen": "2026-11-30",
+   "after": 3651420.0
+  },
+  "113 Residences|105": {
+   "first_seen": "2026-11-30",
+   "after": 2650868.0
+  },
+  "113 Residences|106": {
+   "first_seen": "2026-11-30",
+   "after": 5225370.0
+  },
+  "113 Residences|107": {
+   "first_seen": "2026-11-30",
+   "after": 3053884.0
+  },
+  "113 Residences|110": {
+   "first_seen": "2026-11-30",
+   "after": 2907465.0
+  },
+  "113 Residences|205": {
+   "first_seen": "2026-11-30",
+   "after": 2895307.0
+  },
+  "113 Residences|209": {
+   "first_seen": "2026-11-30",
+   "after": 4150568.0
+  },
+  "113 Residences|310": {
+   "first_seen": "2026-11-30",
+   "after": 2681836.0
+  },
+  "113 Residences|312": {
+   "first_seen": "2026-11-30",
+   "after": 3051674.0
+  },
+  "113 Residences|606": {
+   "first_seen": "2026-11-30",
+   "after": 2798688.0
+  },
+  "113 Residences|709": {
+   "first_seen": "2026-11-30",
+   "after": 4188014.0
+  },
+  "113 Residences|809": {
+   "first_seen": "2026-11-30",
+   "after": 2800788.0
+  },
+  "113 Residences|802": {
+   "first_seen": "2026-11-30",
+   "after": 3813667.0
+  },
+  "Sierra|RETAIL-2": {
+   "first_seen": "2026-11-30",
+   "after": 7603116.0
+  },
+  "Sierra|RETAIL-3": {
+   "first_seen": "2026-11-30",
+   "after": 7930932.0
+  },
+  "Sierra|RETAIL-4": {
+   "first_seen": "2026-11-30",
+   "after": 8144748.0
+  },
+  "Sierra|RETAIL-5": {
+   "first_seen": "2026-11-30",
+   "after": 9676411.0
+  },
+  "15 Cascade|614": {
+   "first_seen": "2026-11-30",
+   "after": 764173.0
+  },
+  "15 Cascade|904": {
+   "first_seen": "2026-11-30",
+   "after": 932062.0
+  },
+  "15 Cascade|836": {
+   "first_seen": "2026-11-30",
+   "after": 1408230.0
+  },
+  "15 Cascade|421": {
+   "first_seen": "2026-11-30",
+   "after": 907434.5
+  },
+  "15 Cascade|431": {
+   "first_seen": "2026-11-30",
+   "after": 1553420.14
+  },
+  "One Sky Park|A101": {
+   "first_seen": "2026-11-30",
+   "after": 1263069.0
+  },
+  "One Sky Park|A507": {
+   "first_seen": "2026-11-30",
+   "after": 1172216.0
+  },
+  "One Sky Park|A115": {
+   "first_seen": "2026-11-30",
+   "after": 847085.0
+  },
+  "One Sky Park|A303": {
+   "first_seen": "2026-11-30",
+   "after": 1320000.0
+  },
+  "One Sky Park|A305": {
+   "first_seen": "2026-11-30",
+   "after": 1378527.0
+  }
+ },
+ "sold": [
+  {
+   "key": "113 Residences|206",
+   "type": "Two Bedroom",
+   "date": "2026-11-30"
+  },
+  {
+   "key": "113 Residences|111",
+   "type": "Two Bedroom with Study",
+   "date": "2026-11-30"
+  }
+ ],
+ "returned": {},
+ "drops": {}
+}
