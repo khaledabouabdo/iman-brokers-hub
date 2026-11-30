@@ -468,7 +468,7 @@ function mapInit(){
  $('mlist').innerHTML=ps.map(p=>`<button data-m="${esc(p.name)}"><span><span class="dot" style="background:${pcolor(p)}"></span>${esc(p.name)}</span><span class="meta">${esc(p.location)}</span></button>`).join('');
  if(!window.L){$('map').innerHTML='<p class="empty">Map unavailable</p>';return}
  MAP=L.map('map',{scrollWheelZoom:false}).setView([25.075,55.215],12);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(MAP);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri'}).addTo(MAP);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(MAP);
  ps.forEach(p=>{MK[p.name]=L.marker(X.coords[p.name],{title:p.name,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${pcolor(p)}"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}).addTo(MAP).bindPopup(()=>popup(p))});
  MAP.fitBounds(L.latLngBounds(ps.map(p=>X.coords[p.name])).pad(.08));
 }
