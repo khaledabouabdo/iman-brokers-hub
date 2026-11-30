@@ -214,6 +214,32 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.mapw{grid-template-columns:1fr}#map{height:400px}.mlist{max-height:260px}}
 @media(max-width:760px){.two{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pp{grid-template-columns:repeat(2,minmax(0,1fr))}.who{width:100%}.upd{margin-inline-start:0}.me{grid-template-columns:110px minmax(0,1fr)}.me img{width:110px;height:138px}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.reg form{grid-template-columns:1fr}.md .hd{aspect-ratio:16/8}}
 @media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(4,20,11,.55),rgba(4,20,11,.82) 30%,rgba(4,20,11,.95))}.gal{grid-template-columns:1fr}.tile{aspect-ratio:16/11}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack td.n{text-align:start}.stack td.th{padding-inline-start:0}.stack td.th::before{display:none}.th,.th img{width:100%;height:auto;aspect-ratio:16/7}.md .bd{padding:16px}}
+
+/* Element – light edition */
+.el{background:linear-gradient(180deg,#fbf8f2 0%,#f3ede2 100%);color:#2b3a31}
+.el::before{background:radial-gradient(45% 60% at 80% 20%,rgba(201,162,77,.16),transparent 70%)}
+.el .wrap.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.el .elpic{min-height:440px}
+.el .elpic img{box-shadow:0 24px 60px rgba(6,67,34,.18)}
+.eltext{display:flex;flex-direction:column;justify-content:center}
+.el .tag.glow{align-self:flex-start;background:rgba(201,162,77,.08);color:#8a6a2c;border-color:rgba(168,135,90,.55)}
+.el .sold{font-size:clamp(38px,4.6vw,62px);margin:14px 0 4px;background-image:linear-gradient(100deg,#7a5c22 0%,#b8913f 25%,#e3c77d 45%,#f3dfa3 50%,#b8913f 62%,#7a5c22 85%,#a8803a 100%);text-shadow:none}
+.el .elname{color:#064322;font-size:clamp(16px,1.5vw,19px);letter-spacing:.22em;margin:0}
+.el .elstats{display:flex;gap:0;margin:22px 0 24px;grid-template-columns:none}
+.el .elstats div{flex:1;border:0;background:none;padding:0 18px;border-inline-start:1px solid rgba(168,135,90,.45)}
+.el .elstats div:first-child{padding-inline-start:0;border:0}
+.el .elstats b{color:#064322;font-size:clamp(28px,3vw,38px)}
+.el .elstats span{color:#6b756e;font-size:12px}
+.el .canc{margin:0;padding:20px 22px;background:#fff;border:1px solid rgba(168,135,90,.5);box-shadow:0 14px 40px rgba(6,67,34,.08)}
+.el .canc h3{color:#064322;font-size:clamp(20px,2vw,24px);margin:8px 0 6px}
+.el .canc p{color:#55625a;font-size:14px;margin:0 0 16px}
+.el .live{color:#8a6a2c}
+.cact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.el .gbtn{color:#f6e7b8;background:#064322;background-image:none;padding:14px 22px;font-size:12px}
+.elbro{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#064322;text-decoration:none;border-bottom:1px solid #a8875a;padding-bottom:4px}
+.elbro:hover{color:#8a6a2c}
+@media(prefers-reduced-motion:no-preference){.el .gbtn{animation:gglow2 2.4s ease-in-out infinite}@keyframes gglow2{0%,100%{box-shadow:0 6px 18px rgba(6,67,34,.25)}50%{box-shadow:0 6px 30px rgba(201,162,77,.75)}}}
+@media(max-width:760px){.el .wrap.two{grid-template-columns:1fr}.el .elpic{min-height:0}.el .elstats div{padding:0 10px}.el .gbtn{width:100%;justify-content:center;font-size:11px;letter-spacing:.08em;white-space:nowrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -259,7 +285,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
   <img src="img/element_pool.jpg" alt="Element by Iman podium pool, Dubai Science Park">
   <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset=".45" stop-color="#c9a24d"/><stop offset=".7" stop-color="#8a6a2c"/><stop offset="1" stop-color="#e9d08a"/></linearGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gold)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#064322" stroke-width="1.2" opacity=".55"/><circle cx="100" cy="100" r="62" fill="#064322"/><g class="spin"><text font-family="Montserrat,sans-serif" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#064322"><textPath href="#ring">ELEMENT BY IMAN · SOLD OUT · 26.11.2026 · </textPath></text></g><text x="100" y="96" text-anchor="middle" font-family="Marcellus,serif" font-size="30" fill="#f6e7b8">SOLD</text><text x="100" y="124" text-anchor="middle" font-family="Marcellus,serif" font-size="30" fill="#f6e7b8">OUT</text></svg>
  </div>
- <div>
+ <div class="eltext">
   <span class="tag glow" data-i="elTag">Dubai Science Park · launched 26 Nov 2026</span>
   <h2 class="sold" data-i="elSold">Sold out in 1 hour</h2>
   <h3 class="elname">Element by Iman</h3>
@@ -268,20 +294,21 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
    <div><b data-count="60">60</b><span data-i="elS2">minutes</span></div>
    <div><b data-count="300" data-suffix="+">300+</b><span data-i="elS3">EOIs before launch</span></div>
   </div>
-  <p class="meta" data-i="elMeta">2B + G + 11 + R · 158 apartments and 4 retail units · rooftop infinity pool · handover Q2 2029</p>
-  <div class="pp"><div><b>24%</b><span data-i="pp1">down payment incl. 4% DLD</span></div><div><b>10%</b><span data-i="pp2">within 90 days</span></div><div><b>10%</b><span data-i="pp3">at 40% construction</span></div><div><b>60%</b><span data-i="pp4">on handover</span></div></div>
   <div class="canc">
    <span class="live"><i></i><b class="agent-only" data-i="cancLive">Cancellation list open</b><b class="client-only" data-i="cancLiveC">Waiting list open</b></span>
    <h3 class="agent-only" data-i="cancH">Work on Element cancellations</h3>
    <h3 class="client-only" data-i="cancHC">Want an Element home?</h3>
    <p class="agent-only" data-i="cancP">When an Element unit comes back, I post it to my Iman broker WhatsApp groups before anywhere else. Join the group and be first to sell it.</p>
    <p class="client-only" data-i="cancPC">If a unit is cancelled, I can tell you before it goes anywhere else.</p>
+   <div class="cact">
    <a class="gbtn agent-only" href="https://wa.me/971525797173?text=Hi%20Khaled%2C%20please%20add%20me%20to%20your%20Iman%20broker%20group%20for%20Element%20cancellations."><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="addGroup">Add me to the group</span></a>
    <a class="gbtn client-only" href="https://wa.me/971525797173?text=Hi%20Khaled%2C%20please%20tell%20me%20first%20if%20an%20Element%20unit%20becomes%20available%20again."><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="notifyMe">Tell me if a unit comes back</span></a>
+   <a class="elbro" href="https://drive.usercontent.google.com/download?id=1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe&export=download&confirm=t" download data-i="viewBro">Download brochure</a>
+   </div>
   </div>
-  <a class="btn" href="https://drive.usercontent.google.com/download?id=1CthdnmnC4Wikx5aiiMYeU6MLlvlasKMe&export=download&confirm=t" download data-i="viewBro">Download brochure</a>
  </div>
-</div></section>
+</div>
+</section>
 
 <section class="band" id="selling"><div class="wrap">
  <div class="eyebrow" data-i="sellingNow">Selling now</div>
