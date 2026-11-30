@@ -240,10 +240,39 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .elbro:hover{color:#8a6a2c}
 @media(prefers-reduced-motion:no-preference){.el .gbtn{animation:gglow2 2.4s ease-in-out infinite}@keyframes gglow2{0%,100%{box-shadow:0 6px 18px rgba(6,67,34,.25)}50%{box-shadow:0 6px 30px rgba(201,162,77,.75)}}}
 @media(max-width:760px){.el .wrap.two{grid-template-columns:1fr}.el .elpic{min-height:0}.el .elstats div{padding:0 10px}.el .gbtn{width:100%;justify-content:center;font-size:11px;letter-spacing:.08em;white-space:nowrap}}
+
+/* top settings bar */
+.bar{position:sticky;top:0;z-index:700;background:rgba(251,248,242,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#064322;border-bottom:1px solid rgba(168,135,90,.45);padding:7px max(5vw,16px);box-shadow:0 4px 18px rgba(6,67,34,.06)}
+.bar .wrap{gap:8px 14px}
+.barbrand{font:400 18px/1 Marcellus,serif;color:#064322;margin-inline-end:auto;letter-spacing:.02em}
+.bar .seg{border-color:rgba(168,135,90,.6)}
+.bar .seg button{min-height:32px;padding:0 12px;color:#064322;font-size:11px}
+.bar .seg button[aria-pressed=true]{background:#064322;color:#f6e7b8}
+.bar label{font-size:12px;color:#064322}
+.bar select{color:#064322;border-color:rgba(168,135,90,.6);min-height:32px;padding:0 8px;font-size:13px}
+.bar .upd{font-size:11px;color:#6b756e}
+@media(max-width:760px){.bar{padding:6px 12px}.bar .wrap{flex-wrap:nowrap;justify-content:space-between;gap:8px}.barbrand,.bar .upd,.bar label>span{display:none}.bar .seg button{padding:0 10px}}
+/* unit of the day */
+.uod{background:linear-gradient(180deg,#f3ede2,#fbf8f2);border-bottom:0;padding:26px max(5vw,16px)}
+.uodw{position:relative;grid-template-columns:200px minmax(0,1fr) auto auto;gap:22px;padding:14px 22px 14px 14px;background:#fff;border:1px solid #c9a24d;box-shadow:0 14px 40px rgba(168,135,90,.25)}
+.uodw img{width:200px;height:132px}
+.uodl{display:inline-block;justify-self:start;padding:6px 12px;color:#064322;font-size:11px;letter-spacing:.16em;background:linear-gradient(100deg,#c9a24d,#f6e7b8 45%,#e9d08a 55%,#b8913f);background-size:220% 100%}
+.uodt{gap:6px}
+.uodt b{font-size:clamp(24px,2.4vw,30px);color:#064322}
+.uodp .big{font-size:clamp(26px,2.6vw,32px);color:#064322}
+@media(prefers-reduced-motion:no-preference){.uodw{animation:uglow 2.8s ease-in-out infinite}@keyframes uglow{0%,100%{box-shadow:0 14px 40px rgba(168,135,90,.2)}50%{box-shadow:0 14px 48px rgba(201,162,77,.55),0 0 0 3px rgba(233,208,138,.35)}}.uodl{animation:gshine 3.5s ease-in-out infinite}}
+@media(max-width:760px){.uodw{grid-template-columns:1fr;padding:12px}.uodw img{width:100%;height:180px}.uodp{grid-column:auto}.uoda{grid-column:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="bar"><div class="wrap">
+ <span class="barbrand" data-i="hubTitle">Iman's Brokers Hub</span>
+  <div class="seg" role="group" aria-label="Area unit"><button id="aF" aria-pressed="true">sqft</button><button id="aM" aria-pressed="false">m²</button></div>
+ <label><span data-i="currency">Currency</span> <select id="cur"></select></label>
+ <div class="seg" role="group" aria-label="Language"><button id="lE" aria-pressed="true">EN</button><button id="lA" aria-pressed="false" lang="ar">عربي</button></div>
+ <span class="upd" id="upd"></span>
+</div></div>
 <header class="band hero" style="background-image:url('img/element.jpg')">
  <div class="wrap nav">
   <div class="mark">IMAN<small>DEVELOPERS</small></div>
@@ -271,12 +300,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
  </div>
 </header>
 
-<div class="bar"><div class="wrap">
-  <div class="seg" role="group" aria-label="Area unit"><button id="aF" aria-pressed="true">sqft</button><button id="aM" aria-pressed="false">m²</button></div>
- <label><span data-i="currency">Currency</span> <select id="cur"></select></label>
- <div class="seg" role="group" aria-label="Language"><button id="lE" aria-pressed="true">EN</button><button id="lA" aria-pressed="false" lang="ar">عربي</button></div>
- <span class="upd" id="upd"></span>
-</div></div>
+
 <section class="uod" id="uod" hidden></section>
 
 <main>
@@ -456,7 +480,7 @@ function figs(){
 }
 function ticker(){
  const u=units.find(x=>key(x)===D.uod);$('uod').hidden=!u;if(!u)return;
- $('uod').innerHTML=`<div class="wrap uodw"><img src="${esc(img(u.project))}" alt="" loading="lazy"><div class="uodt"><span class="uodl">${esc(t('uodL'))}</span><b><bdi>${esc(u.project)} · ${esc(u.unit)}</bdi>${badges(u)}</b><span class="meta">${esc(trType(u.type))} · ${area(u.total)} · ${esc(trView(u.view))} · ${esc(trPlan(u.plan))}</span></div><div class="uodp">${u.price-u.after>1?`<span class="was">${moneyFull(u.price)}</span>`:''}<span class="big">${moneyFull(u.after)}</span>${/\d/.test(u.discount)?`<span class="disc">−${esc(u.discount)}</span>`:''}</div><div class="uoda"><button class="btn g sm" data-uod>${esc(t('uodView'))}</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(shareText(u))}" target="_blank" rel="noopener">${esc(t('share'))}</a></div></div>`;
+ $('uod').innerHTML=`<div class="wrap uodw"><img src="${esc(img(u.project))}" alt="" loading="lazy"><div class="uodt"><span class="uodl">★ ${esc(t('uodL'))}</span><b><bdi>${esc(u.project)} · ${esc(u.unit)}</bdi>${badges(u)}</b><span class="meta">${esc(trType(u.type))} · ${area(u.total)} · ${esc(trView(u.view))} · ${esc(trPlan(u.plan))}</span></div><div class="uodp">${u.price-u.after>1?`<span class="was">${moneyFull(u.price)}</span>`:''}<span class="big">${moneyFull(u.after)}</span>${/\d/.test(u.discount)?`<span class="disc">−${esc(u.discount)}</span>`:''}</div><div class="uoda"><button class="btn g sm" data-uod>${esc(t('uodView'))}</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(shareText(u))}" target="_blank" rel="noopener">${esc(t('share'))}</a></div></div>`;
  $('uod').querySelector('[data-uod]').onclick=()=>openUnit(key(u));
 }
 
