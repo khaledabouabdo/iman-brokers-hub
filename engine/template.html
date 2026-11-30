@@ -118,7 +118,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .el{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#0d5a33 0%,#064322 45%,#03281a 100%)}
 .el::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 20% 40%,rgba(201,162,77,.18),transparent 70%);pointer-events:none}
 .el .wrap{position:relative}
-.elpic{position:relative}.elpic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.elpic{position:relative}.elpic img,.elpic video{background:#03281a;width:100%;aspect-ratio:4/3;object-fit:cover;display:block;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .seal{position:absolute;width:clamp(120px,17vw,190px);right:-18px;top:-26px;filter:drop-shadow(0 10px 25px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(233,208,138,.45))}
 [dir=rtl] .seal{right:auto;left:-18px}
 .seal .spin{transform-origin:100px 100px}
@@ -250,7 +250,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 <main>
 <section class="band el" id="element"><div class="wrap two">
  <div class="elpic">
-  <img src="img/element2.jpg" alt="Element by Iman, Dubai Science Park">
+  <video class="elvid" autoplay muted loop playsinline preload="metadata" poster="img/element2.jpg" aria-label="Element by Iman, Dubai Science Park"><source src="https://api.imandevelopers.com/wp-content/uploads/2026/11/Element-by-Iman-Video-Website-Homepage.mp4" type="video/mp4"></video>
   <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset=".45" stop-color="#c9a24d"/><stop offset=".7" stop-color="#8a6a2c"/><stop offset="1" stop-color="#e9d08a"/></linearGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gold)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#064322" stroke-width="1.2" opacity=".55"/><circle cx="100" cy="100" r="62" fill="#064322"/><g class="spin"><text font-family="Montserrat,sans-serif" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#064322"><textPath href="#ring">ELEMENT BY IMAN · SOLD OUT · 26.11.2026 · </textPath></text></g><text x="100" y="96" text-anchor="middle" font-family="Marcellus,serif" font-size="30" fill="#f6e7b8">SOLD</text><text x="100" y="124" text-anchor="middle" font-family="Marcellus,serif" font-size="30" fill="#f6e7b8">OUT</text></svg>
  </div>
  <div>
@@ -584,6 +584,7 @@ function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers H
  if(MAP)Object.values(MK).forEach(m=>m.closePopup());
  if($('ov').classList.contains('on'))fromHash();}
 render();mapInit();fromHash();
+const ev=document.querySelector('.elvid');if(ev){if(matchMedia('(prefers-reduced-motion: reduce)').matches)ev.removeAttribute('autoplay'),ev.pause();else ev.play().catch(()=>{})}
 const cnt=document.querySelectorAll('[data-count]');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),d=1400;const step=n=>{const p=Math.min(1,(n-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};el.textContent='0'+suf;requestAnimationFrame(step)}),{threshold:.6});cnt.forEach(c=>io.observe(c))}
 }
