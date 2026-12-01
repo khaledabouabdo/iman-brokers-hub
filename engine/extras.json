@@ -408,5 +408,19 @@
   "One Sky Park|A305": "img/plans/one-sky-park-a305.jpg",
   "One Sky Park|A507": "img/plans/one-sky-park-a507.jpg"
  },
- "offers": {}
+ "offers": {},
+ "current_offers": [
+  {
+   "project": "113 Residences",
+   "tag": "Exclusive agency offer",
+   "title": "Cash bonus",
+   "bonus": {
+    "2": 25000,
+    "3": 35000,
+    "4": 50000
+   },
+   "poster": "img/offers/113-cash-bonus.jpg",
+   "audience": "agent"
+  }
+ ]
 }
