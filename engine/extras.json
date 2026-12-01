@@ -422,5 +422,759 @@
    "poster": "img/offers/113-cash-bonus.jpg",
    "audience": "agent"
   }
- ]
+ ],
+ "profiles": {
+  "One Sky Park": {
+   "cfg": "B + G + 4P + 26 (Tower A)",
+   "total": "584",
+   "mix": [
+    [
+     "Studio",
+     218
+    ],
+    [
+     "1BR",
+     239
+    ],
+    [
+     "2BR",
+     67
+    ],
+    [
+     "3BR",
+     37
+    ],
+    [
+     "3BR Penthouse",
+     9
+    ],
+    [
+     "4BR Penthouse",
+     2
+    ],
+    [
+     "Retail",
+     12
+    ]
+   ],
+   "amen": [
+    "35 m sky bridge infinity pool",
+    "45 m beach edge pool",
+    "3,000 sq. ft. Skyfit gym",
+    "Club house",
+    "Rooftop cinema",
+    "Padel tennis court",
+    "Forest trail",
+    "Skate park",
+    "Basketball court",
+    "VR golf",
+    "Multi purpose lounge",
+    "Jungle gym"
+   ],
+   "status": "Handover Q1 2028"
+  },
+  "Oxford Cove": {
+   "cfg": "B + G + P + 5",
+   "total": "253",
+   "mix": [
+    [
+     "Studio",
+     109
+    ],
+    [
+     "1BR",
+     68
+    ],
+    [
+     "1BR + Study",
+     30
+    ],
+    [
+     "2BR",
+     21
+    ],
+    [
+     "2BR + Study",
+     15
+    ],
+    [
+     "2BR Duplex + Pool",
+     4
+    ],
+    [
+     "Retail",
+     6
+    ]
+   ],
+   "amen": [
+    "38 m leisure pool",
+    "Kids pool",
+    "Kids splash pad",
+    "Outdoor kids play area",
+    "Indoor kids play area",
+    "Outdoor dining area",
+    "Leisure seating",
+    "Clubhouse",
+    "Fitness center",
+    "Yoga meditation deck",
+    "Outdoor activity",
+    "BBQ lounge",
+    "Jacuzzi",
+    "30 m rooftop infinity pool"
+   ],
+   "status": "Handover Q1 2029"
+  },
+  "One Park Square": {
+   "cfg": "G + 5P + 24",
+   "total": "269",
+   "mix": [
+    [
+     "Studio",
+     107
+    ],
+    [
+     "1BR",
+     115
+    ],
+    [
+     "2BR",
+     34
+    ],
+    [
+     "2BR Duplex",
+     6
+    ],
+    [
+     "3BR Duplex Penthouse",
+     4
+    ],
+    [
+     "Retail",
+     3
+    ]
+   ],
+   "amen": [
+    "40 m leisure pool",
+    "Kids pool",
+    "Clubhouse",
+    "Sauna and steam room",
+    "Jungle gym",
+    "Jogging track",
+    "Splash pad",
+    "Pool bar",
+    "Skate park",
+    "Fitness center",
+    "Pet zone",
+    "Ice therapy room",
+    "Leisure lounge",
+    "BBQ lounge",
+    "Indoor kids play area"
+   ],
+   "status": "Handover Q2 2028"
+  },
+  "One Park Central": {
+   "cfg": "B + G + 5P + 23",
+   "total": "526",
+   "mix": [
+    [
+     "Studio",
+     197
+    ],
+    [
+     "1BR",
+     185
+    ],
+    [
+     "2BR",
+     88
+    ],
+    [
+     "2BR Duplex",
+     6
+    ],
+    [
+     "3BR Penthouse",
+     4
+    ],
+    [
+     "4BR Penthouse",
+     2
+    ],
+    [
+     "Commercial",
+     38
+    ],
+    [
+     "Retail",
+     6
+    ]
+   ],
+   "amen": [
+    "Infinity pool",
+    "Sun lounge areas",
+    "Splash pad",
+    "Kids swimming pool",
+    "Basketball court",
+    "Outdoor kids area",
+    "Tennis court",
+    "Skate park",
+    "Jogging track",
+    "Zen garden",
+    "Gym",
+    "Fitness studio",
+    "Outdoor yoga",
+    "Indoor VR golf",
+    "Sauna (male / female)",
+    "Coffee bar",
+    "Rooftop meditation",
+    "Rooftop Jacuzzi"
+   ],
+   "status": "Handover Q2 2027"
+  },
+  "10 Oxford": {
+   "cfg": "B + LG + G + 5",
+   "total": "430",
+   "mix": [
+    [
+     "Studio",
+     274
+    ],
+    [
+     "1BR",
+     101
+    ],
+    [
+     "2BR",
+     55
+    ]
+   ],
+   "amen": [
+    "Leisure deck and pool",
+    "Floating river",
+    "Hydro bikes",
+    "Padel tennis court",
+    "Splash pad",
+    "Jogging track",
+    "Fitness centre",
+    "Sauna and steam",
+    "Club house",
+    "Indoor and outdoor kids play area",
+    "Rooftop infinity pool and Jacuzzi",
+    "Zen garden",
+    "Meditation area",
+    "Rooftop farming area",
+    "Rooftop BBQ"
+   ],
+   "status": "Handover Q4 2026"
+  },
+  "Oxford Terraces 2": {
+   "cfg": "B + G + 4",
+   "total": "101",
+   "mix": [
+    [
+     "Studio",
+     48
+    ],
+    [
+     "1BR",
+     40
+    ],
+    [
+     "2BR",
+     13
+    ]
+   ],
+   "amen": [
+    "Rooftop pool",
+    "Rooftop BBQ",
+    "Tranquil garden area for residents",
+    "Majestic pool on podium level",
+    "Kids play area",
+    "Sunken seating by the pool"
+   ],
+   "status": "Ready Since 2025"
+  },
+  "Oxford Terraces": {
+   "cfg": "B + G + 5",
+   "total": "117",
+   "mix": [
+    [
+     "Studio",
+     58
+    ],
+    [
+     "1BR",
+     51
+    ],
+    [
+     "2BR",
+     8
+    ]
+   ],
+   "amen": [
+    "Cabana and decks",
+    "Rooftop adults pool",
+    "Rooftop BBQ",
+    "Double height lobby",
+    "Gym",
+    "Adults pool area",
+    "Garden area"
+   ],
+   "status": "Ready Since 2024"
+  },
+  "Oxford 212": {
+   "cfg": "B + G + 5",
+   "total": "212",
+   "mix": [
+    [
+     "Studio",
+     107
+    ],
+    [
+     "1BR",
+     85
+    ],
+    [
+     "2BR",
+     20
+    ]
+   ],
+   "amen": [
+    "Adults pool area",
+    "Cabana and decks",
+    "Garden area",
+    "Gym",
+    "Lift lobby",
+    "Barbecue area",
+    "Rooftop pool",
+    "Outdoor children's play area",
+    "Rooftop outdoor cinema"
+   ],
+   "status": "Ready Since 2023"
+  },
+  "Oxford Boulevard": {
+   "cfg": "B + G + 5",
+   "total": "131",
+   "mix": [
+    [
+     "Studio",
+     73
+    ],
+    [
+     "1BR",
+     50
+    ],
+    [
+     "2BR",
+     8
+    ]
+   ],
+   "amen": [
+    "Resident lobby",
+    "Fitness studio",
+    "Resort style pool",
+    "Green yoga space",
+    "Skyview BBQ lounge",
+    "Lift lobby",
+    "Rooftop",
+    "Garden",
+    "Changing rooms",
+    "Rooftop adults pool"
+   ],
+   "status": "Ready Since 2021"
+  },
+  "Oxford Residence 2": {
+   "cfg": "B + G + 5",
+   "total": "147",
+   "mix": [
+    [
+     "Studio",
+     85
+    ],
+    [
+     "1BR",
+     48
+    ],
+    [
+     "2BR",
+     14
+    ]
+   ],
+   "amen": [
+    "Swimming pool",
+    "Gym",
+    "Lift lobby",
+    "Kids play area",
+    "Garden court"
+   ],
+   "status": "Ready Since 2020"
+  },
+  "Oxford Residence": {
+   "cfg": "B + G + 6",
+   "total": "103",
+   "mix": [
+    [
+     "Studio",
+     43
+    ],
+    [
+     "1BR",
+     52
+    ],
+    [
+     "2BR",
+     8
+    ]
+   ],
+   "amen": [
+    "Swimming pool",
+    "Gym",
+    "Lift lobby",
+    "Kids play area"
+   ],
+   "status": "Ready Since 2018"
+  },
+  "Oxford Villas": {
+   "cfg": "12 villas",
+   "total": "",
+   "mix": [],
+   "amen": [],
+   "status": "Ready Since 2018"
+  },
+  "Sierra": {
+   "cfg": "B + G + 41",
+   "total": "598",
+   "mix": [
+    [
+     "Studio",
+     197
+    ],
+    [
+     "1BR",
+     154
+    ],
+    [
+     "1BR + Study",
+     40
+    ],
+    [
+     "2BR",
+     80
+    ],
+    [
+     "2BR + Study",
+     104
+    ],
+    [
+     "4BR Duplex + Pool",
+     18
+    ],
+    [
+     "Retail",
+     5
+    ]
+   ],
+   "amen": [
+    "75,000 sq. ft. wellness deck",
+    "Grand drive",
+    "Double height signature lobby",
+    "Amenity deck",
+    "Aqua gardens",
+    "BBQ area",
+    "Outdoor kids play area",
+    "Fitness centre",
+    "Yoga zone",
+    "Steam and sauna",
+    "Indoor kids play area",
+    "Clubhouse",
+    "Sky pools",
+    "Forest trails"
+   ],
+   "status": "Handover Q2 2029"
+  },
+  "15 Cascade": {
+   "cfg": "B + LG + G + 15",
+   "total": "442",
+   "mix": [
+    [
+     "Studio",
+     150
+    ],
+    [
+     "1BR",
+     203
+    ],
+    [
+     "2BR",
+     64
+    ],
+    [
+     "3BR",
+     4
+    ],
+    [
+     "3BR Duplex",
+     2
+    ],
+    [
+     "4BR Duplex",
+     5
+    ],
+    [
+     "4BR Penthouse",
+     2
+    ],
+    [
+     "Retail",
+     12
+    ]
+   ],
+   "amen": [
+    "15,000 sq. ft. double height retail",
+    "Basketball court",
+    "7,000 sq. ft. beach edge pool",
+    "Club house",
+    "Skyfit gym",
+    "30 m sky deck infinity pool",
+    "Multi-sports zone",
+    "Sauna and steam room",
+    "Skate park",
+    "Sky garden",
+    "Zen yoga deck",
+    "Scenic leisure walkway",
+    "Jacuzzi",
+    "Indoor kids play area"
+   ],
+   "status": "Handover Q3 2028"
+  },
+  "Gardens 2": {
+   "cfg": "B + G + 5",
+   "total": "223",
+   "mix": [
+    [
+     "Studio",
+     140
+    ],
+    [
+     "1BR",
+     46
+    ],
+    [
+     "2BR",
+     22
+    ],
+    [
+     "Retail",
+     15
+    ]
+   ],
+   "amen": [
+    "Indoor kids play area",
+    "Kids pool",
+    "Leisure deck",
+    "Infinity pool",
+    "Library wall",
+    "Meditation area",
+    "Pool sun loungers area",
+    "Pool table",
+    "Residents parking",
+    "Sauna and steam room",
+    "Seating area",
+    "Splash pad",
+    "Baja shelf",
+    "Club house",
+    "EV charging station",
+    "Fitness centre",
+    "Foosball table",
+    "BBQ area"
+   ],
+   "status": "Handover Q4 2026"
+  },
+  "Oxford Gardens": {
+   "cfg": "B + G + 10",
+   "total": "233",
+   "mix": [
+    [
+     "Studio",
+     130
+    ],
+    [
+     "1BR",
+     75
+    ],
+    [
+     "2BR",
+     27
+    ],
+    [
+     "4BR",
+     1
+    ]
+   ],
+   "amen": [
+    "Rooftop infinity pool",
+    "Club house",
+    "Kids play area",
+    "Rooftop gym",
+    "Rooftop cinema theatre",
+    "Kids pool",
+    "Jacuzzi jets",
+    "Padel tennis court",
+    "Outdoor yoga area",
+    "Jogging track",
+    "BBQ and seating",
+    "EV charging station"
+   ],
+   "status": "Ready Since 2025"
+  },
+  "113 Residences": {
+   "cfg": "B + G + 9",
+   "total": "113",
+   "mix": [
+    [
+     "1BR",
+     17
+    ],
+    [
+     "1BR + Study",
+     5
+    ],
+    [
+     "2BR",
+     39
+    ],
+    [
+     "2BR + Study",
+     20
+    ],
+    [
+     "2BR + Maid",
+     9
+    ],
+    [
+     "3BR + Study",
+     9
+    ],
+    [
+     "3BR + Maid",
+     9
+    ],
+    [
+     "4BR Duplex + Pool",
+     5
+    ]
+   ],
+   "amen": [
+    "Leisure deck",
+    "Leisure pool",
+    "Kids pool",
+    "Kids splash pad",
+    "Water fountain play area",
+    "Indoor kids play area",
+    "Double height signature lobby",
+    "Clubhouse",
+    "Fitness center",
+    "Yoga zone",
+    "Sauna and steam room",
+    "Skyview pool deck",
+    "Outdoor dining area",
+    "Rooftop kids play",
+    "Meditation area",
+    "Rooftop BBQ area"
+   ],
+   "status": "Handover Q2 2029"
+  },
+  "The Grove": {
+   "cfg": "G + 2P + 9",
+   "total": "125",
+   "mix": [
+    [
+     "Studio",
+     43
+    ],
+    [
+     "1BR",
+     41
+    ],
+    [
+     "2BR",
+     26
+    ],
+    [
+     "3BR",
+     11
+    ],
+    [
+     "Retail",
+     4
+    ]
+   ],
+   "amen": [
+    "Basketball court",
+    "Swimming pool",
+    "Gym",
+    "Kids pool",
+    "Play area",
+    "Outdoor seating area",
+    "Seating area",
+    "Club house",
+    "Indoor play area",
+    "Jacuzzi",
+    "Splash pad",
+    "Rooftop Jacuzzi",
+    "Infinity pool",
+    "Rooftop BBQ"
+   ],
+   "status": "Ready Since 2025"
+  },
+  "Element": {
+   "cfg": "2B + G + 11 + R",
+   "total": "162",
+   "mix": [
+    [
+     "Apartments",
+     158
+    ],
+    [
+     "Retail",
+     4
+    ]
+   ],
+   "amen": [
+    "Rooftop infinity pool"
+   ],
+   "status": "Handover Q2 2029",
+   "sizes": [
+    [
+     "Studio",
+     "334–458"
+    ],
+    [
+     "1 Bedroom",
+     "682–884"
+    ],
+    [
+     "1 Bedroom with Study",
+     "761–786"
+    ],
+    [
+     "2 Bedroom",
+     "1,046–1,325"
+    ],
+    [
+     "2 Bedroom with Study",
+     "1,042–1,642"
+    ],
+    [
+     "3 Bedroom Duplex with Pool",
+     "1,931–2,009"
+    ],
+    [
+     "Retail",
+     "1,792–2,405"
+    ]
+   ],
+   "tag": "Art in Every Curve"
+  }
+ }
 }
