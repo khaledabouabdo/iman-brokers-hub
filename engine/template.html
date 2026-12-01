@@ -476,6 +476,16 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .lbx button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;font-size:28px;cursor:pointer}
 .lbc{top:16px;right:16px}.lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}
 .lbk{position:absolute;bottom:18px;color:#f6e7b8;font:600 12px Montserrat,sans-serif;letter-spacing:.1em}
+
+/* profile top bar */
+.pnav{position:sticky;top:-4vh;z-index:5;display:grid;grid-template-columns:1fr auto 1fr 52px;align-items:center;gap:6px;background:rgba(251,248,242,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(168,135,90,.45);padding:6px 6px 6px 10px}
+.pnav b{font:400 18px Marcellus,serif;color:#064322;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.pnb{justify-self:start;background:none;border:0;color:#064322;font:600 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 6px;display:flex;gap:6px;align-items:center;max-width:100%}
+.pnb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnb.nx{justify-self:end}
+.pnx{width:44px;height:44px;border:0;background:#064322;color:#f6e7b8;font-size:24px;cursor:pointer;justify-self:end}
+.md:has(.pnav)>.x{display:none}
+@media(max-width:600px){.pnav b{display:none}.pnav{grid-template-columns:1fr 1fr 48px}.pnb span{max-width:28vw}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -888,7 +898,8 @@ function profile(n){
  const discs=[...new Set(us.map(u=>parseFloat(u.discount)).filter(x=>!isNaN(x)))].sort((a,b)=>a-b);
  const plans=[...new Set(us.map(u=>u.plan))];const mxMix=Math.max(1,...(pf.mix||[]).map(m=>m[1]));
  const stTxt=c?c+' '+t('availableNow'):t('soldOutW'),hand=/ready/i.test(p.handover)?t('ready'):t('handoverC')+' '+p.handover;
- modal(`<button class="x" data-close aria-label="${esc(t('close'))}">×</button><div class="pf">
+ const PL=[...document.querySelectorAll('#port [data-prof]')].map(c=>c.dataset.prof);const pi=PL.indexOf(n),pv=PL[(pi-1+PL.length)%PL.length],nx=PL[(pi+1)%PL.length];
+ modal(`<div class="pnav"><button class="pnb" data-prof-go="${esc(pv)}" aria-label="Previous project">‹ <span>${esc(pv)}</span></button><b>${esc(n)}</b><button class="pnb nx" data-prof-go="${esc(nx)}" aria-label="Next project"><span>${esc(nx)}</span> ›</button><button class="pnx" data-close aria-label="${esc(t('close'))}">×</button></div><div class="pf">
  <div class="pfh" style="background-image:linear-gradient(180deg,rgba(3,40,26,.05) 30%,rgba(3,40,26,.92)),url('${esc(img(n))}')"><span class="parea">${esc(p.location)}</span><h2>${esc(n)}</h2>${pf.tag?`<p class="ptag">${esc(pf.tag)}</p>`:''}<div class="pbd"><span>${esc(hand)}</span><span class="${c?'live':''}">${esc(stTxt)}</span></div></div>
  <div class="pfb">
  ${c?`<div class="pfst"><div><small>${esc(t('priceRange'))}</small><b>${moneyShort(us[0].after)} – ${moneyShort(us[c-1].after)}</b></div><div><small>${esc(t('plan'))}</small><b>${esc(plans.map(trPlan).join(' · '))}</b></div><div><small>${esc(t('discount'))}</small><b>${discs.length?discs[0]+(discs.length>1?'–'+discs[discs.length-1]:'')+'%':'–'}</b></div><div class="agent-only"><small>${esc(t('commission'))}</small><b>${esc(p.commission||'–')}</b></div></div>
@@ -900,13 +911,14 @@ function profile(n){
  ${md.ext.length?`<h4>${esc(t('gExt'))} <small>${md.ext.length} ${esc(t('photosW'))}</small></h4>${strip(md.ext,n)}`:''}
  ${md.int.length?`<h4>${esc(t('gInt'))} <small>${md.int.length} ${esc(t('photosW'))}</small></h4>${strip(md.int,n)}`:''}
  ${(md.amen.length||(pf.amen||[]).length)?`<h4>${esc(t('amenH'))} <small>${(md.amen.length||pf.amen.length)}</small></h4>${md.amr.length?strip(md.amr,n):''}<div class="pami">${(md.amen.length?md.amen:pf.amen.map(a=>[a,''])).map(([a,ic])=>`<div>${ic?`<img src="${esc(ic)}" alt="" loading="lazy">`:'<i></i>'}<span>${esc(a.replace(/&amp;/g,'&'))}</span></div>`).join('')}</div>`:''}
- ${md.vid.length?`<h4>${esc(md.vid[0][0]==='Handover'?t('gHand'):t('gVid'))}</h4><div class="pvids">${md.vid.map(([l,ty,src])=>`<figure>${ty==='mp4'?`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`:`<div class="pvd" data-drive="${esc(src)}"><img src="https://drive.google.com/thumbnail?id=${esc(src)}&sz=w1280" alt="" loading="lazy" onerror="this.remove()"><button aria-label="Play">▶</button></div>`}</figure>`).join('')}</div>`:''}
+ ${md.vid.length?`<h4>${esc(md.vid[0][0]==='Handover'?t('gHand'):t('gVid'))}</h4><div class="pvids">${md.vid.map(([l,ty,src])=>`<figure>${ty==='mp4'?`<video controls muted playsinline loop preload="metadata" src="${esc(src)}"></video>`:`<div class="pvd" data-drive="${esc(src)}"><img src="https://drive.google.com/thumbnail?id=${esc(src)}&sz=w1280" alt="" loading="lazy" onerror="this.remove()"><button aria-label="Play">▶</button></div>`}</figure>`).join('')}</div>`:''}
  <h4>${esc(t('theProject'))}</h4><div class="pfst two"><div><small>${esc(t('building'))}</small><b>${esc(pf.cfg||p.config||'–')}</b></div><div><small>${esc(t('homes'))}</small><b>${esc(pf.total||p.total||'–')}</b></div></div>
  ${(pf.mix||[]).length?`<div class="pmix">${pf.mix.map(([a,b])=>`<div><span>${esc(a)}</span><i><em style="width:${Math.max(3,b/mxMix*100)}%"></em></i><b>${b}</b></div>`).join('')}</div>`:''}
  
  <div class="acts">${p.brochure?`<a class="btn g" href="${esc(dl(p.brochure))}" download>${esc(t('viewBrochure'))}</a>`:''}${ll?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}">${esc(t('directions'))}</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n+' by Iman · '+p.location+'\n'+stTxt+'\n'+location.origin+location.pathname+location.search+'#p-'+slug(n))}">${esc(t('share'))}</a><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Khaled, I have a question about '+n+'.')}">${esc(t('askMe'))}</a></div>
  </div></div>`);
  history.replaceState(null,'','#p-'+slug(n));
+ setTimeout(vidObserve,300);
 }
 
 
@@ -924,6 +936,9 @@ let LBL=[],LBI=0;
 function lbOpen(L,i){LBL=L;LBI=Math.max(0,i);let lb=$('lb');if(!lb){lb=document.createElement('div');lb.id='lb';lb.className='lbx';document.body.appendChild(lb)}lb.innerHTML=`<button class="lbc" aria-label="Close">×</button><button class="lbp" aria-label="Previous">‹</button><img alt=""><button class="lbn" aria-label="Next">›</button><span class="lbk"></span>`;lbGo(0)}
 function lbGo(d){LBI=(LBI+d+LBL.length)%LBL.length;const lb=$('lb');lb.querySelector('img').src=LBL[LBI];lb.querySelector('.lbk').textContent=(LBI+1)+' / '+LBL.length}
 document.addEventListener('keydown',e=>{if(!$('lb'))return;if(e.key==='Escape')$('lb').remove();if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-prof-go]');if(g){profile(g.dataset.profGo);$('ov').scrollTop=0;const md=$('md');md&&md.scrollIntoView({block:'start'})}});
+function vidObserve(){const box=$('ov');if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(en.isIntersecting){if(el.dataset.drive){el.outerHTML=`<iframe class="pvf" src="https://drive.google.com/file/d/${encodeURIComponent(el.dataset.drive)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`}else if(el.tagName==='VIDEO'){el.play().catch(()=>{})}}else if(el.tagName==='VIDEO'){el.pause()}}),{root:null,threshold:.5});document.querySelectorAll('.pvids [data-drive],.pvids video').forEach(v=>io.observe(v))}
 const moneyShort=v=>S.cur+' '+((v*CUR[S.cur])>=1e6?((v*CUR[S.cur])/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':Math.round(v*CUR[S.cur]/1e3)+'K');
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.pstat=b.dataset.v;port()}});
 EN.consH='Construction';
