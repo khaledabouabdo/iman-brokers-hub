@@ -78,11 +78,17 @@ for u in live:
 sold_recent = [dict(s, project=s["key"].split("|")[0], unit=s["key"].split("|")[1]) for s in state["sold"] if recent(s["date"], 7)]
 if state_f: json.dump(state, open(state_f, "w"), indent=1)
 
-# ---- unit of the day: the row marked "Yes" in the sheet's "Unit of the day" column, else a daily rotation (newest projects first) ----
-rank = {p["name"]: i for i, p in enumerate(projects)}
-pool = sorted(live, key=lambda u: (rank.get(u["project"], 99), u["after"]))
-picked = [u for u in pool if u.get("pick")]
-uod = (picked or pool[d0.toordinal() % len(pool):] or [None])[0] if pool else None
+# ---- unit of the day: Khaled's pick only (the row marked "Yes" in the sheet's "Unit of the day" column).
+# No automatic rotation: with no new pick, yesterday's unit stays; if it is no longer available the band is hidden.
+live_keys = {u["project"] + "|" + u["unit"]: u for u in live}
+prev = state.get("uod", "")
+picked = [u for u in live if u.get("pick")]
+fresh = [u for u in picked if u["project"] + "|" + u["unit"] != prev]
+uod = (fresh or picked or [live_keys.get(prev)])[0]
+state["uod"] = (uod["project"] + "|" + uod["unit"]) if uod else ""
+if uod and (not state.setdefault("uod_history", []) or state["uod_history"][-1]["key"] != state["uod"]):
+    state["uod_history"].append({"key": state["uod"], "date": today})
+if state_f: json.dump(state, open(state_f, "w"), indent=1)
 
 extras = json.load(open(extras_f))
 data = {"updated": updated, "today": today, "projects": projects, "units": live, "sold": sold_recent, "uod": (uod["project"] + "|" + uod["unit"]) if uod else "", "extras": extras}
