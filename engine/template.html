@@ -346,20 +346,19 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 /* current offers */
 .offers{background:#fbf8f2;padding:10px max(5vw,16px) 34px}
 .offers .eyebrow{margin-bottom:14px}
-.offer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;background:linear-gradient(120deg,#173a63 0%,#25507e 55%,#3a6a96 100%);color:#fff;padding:16px;box-shadow:0 14px 40px rgba(23,58,99,.25)}
+.offer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;background:#fff;color:#2b3a31;padding:16px;border:1px solid #c9a24d;box-shadow:0 14px 40px rgba(168,135,90,.22)}
 .offer+.offer{margin-top:14px}
-.opost img{width:170px;height:100%;max-height:255px;object-fit:cover;object-position:top;display:block;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.opost img{width:170px;height:100%;max-height:255px;object-fit:cover;object-position:top;display:block;box-shadow:0 8px 22px rgba(6,67,34,.18)}
 .obd{display:flex;flex-direction:column;justify-content:center;gap:10px}
-.otag{align-self:flex-start;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;color:#173a63;background:linear-gradient(100deg,#e9d08a,#f6e7b8 50%,#c9a24d)}
-.obd h3{font:400 clamp(24px,2.6vw,34px)/1.1 Marcellus,serif;color:#fff;margin:0}
-.obon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
-.obon div{padding:12px 14px;border-inline-start:1px solid rgba(255,255,255,.3);display:grid;gap:2px}.obon div:first-child{border:0;padding-inline-start:0}
-.obon b{font:400 clamp(22px,2.4vw,30px)/1.1 Marcellus,serif;color:#f6e7b8}
-.obon span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.obon small{font-size:11px;color:rgba(255,255,255,.75)}
+.otag{align-self:flex-start;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;color:#064322;background:linear-gradient(100deg,#c9a24d,#f6e7b8 45%,#e9d08a 55%,#b8913f);background-size:220% 100%}
+.obd h3{font:400 clamp(24px,2.6vw,34px)/1.1 Marcellus,serif;color:#064322;margin:0}
+.obon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(168,135,90,.45);border-bottom:1px solid rgba(168,135,90,.45)}
+.obon div{padding:12px 14px;border-inline-start:1px solid rgba(168,135,90,.45);display:grid;gap:2px}.obon div:first-child{border:0;padding-inline-start:0}
+.obon b{font:400 clamp(22px,2.4vw,30px)/1.1 Marcellus,serif;color:#064322}
+.obon span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2c}
+.obon small{font-size:11px;color:#6b756e}
 .oact{display:flex;flex-wrap:wrap;gap:8px}
-.offer .btn{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
-.offer .btn.g{background:#f6e7b8;border-color:#f6e7b8;color:#173a63}
+@media(prefers-reduced-motion:no-preference){.offer{animation:uglow 2.8s ease-in-out infinite}.otag{animation:gshine 3.5s ease-in-out infinite}}
 @media(max-width:760px){.offer{grid-template-columns:1fr;padding:12px}.opost img{width:100%;max-height:220px}.obon div{padding:10px 8px}.obon b{font-size:18px;white-space:nowrap}.oact{display:grid}.oact .btn{justify-content:center;text-align:center}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
