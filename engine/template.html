@@ -314,9 +314,10 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .shl{display:none}@media(max-width:760px){.lgl{display:none}.shl{display:inline}.bwa,.bav{flex:1 1 auto;font-size:11px;letter-spacing:.06em;padding:0 8px}}
 
 /* map v2 */
+#map .leaflet-tile-pane{filter:saturate(.7) brightness(.88) contrast(1.05)}
 #map{height:560px;background:#0c1a12}
 .mchips{margin:22px 0 0}
-.ppin{width:42px;height:42px;border-radius:50%;border:3px solid var(--c);background:#fff center/cover no-repeat;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(0,0,0,.5);position:relative;transition:transform .2s}
+.ppin{width:36px;height:36px;border-radius:50%;border:3px solid var(--c);background:#fff center/cover no-repeat;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(0,0,0,.5);position:relative;transition:transform .2s}
 .ppin.sell{width:58px;height:58px;border-width:4px;box-shadow:0 0 0 2px #e9d08a,0 8px 22px rgba(0,0,0,.55)}
 .ppin:hover{transform:scale(1.12)}
 .ppin b{position:absolute;top:-8px;inset-inline-end:-10px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:linear-gradient(100deg,#c9a24d,#f6e7b8);color:#064322;font:700 12px/24px Montserrat,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -687,8 +688,8 @@ function mapInit(){
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery &copy; Esri'}).addTo(MAP);
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.55}).addTo(MAP);
  LMK.forEach(([n,a,b])=>L.marker([a,b],{interactive:false,icon:L.divIcon({className:'',html:`<div class="lmk"><i></i><span>${esc(n)}</span></div>`,iconSize:[0,0],iconAnchor:[5,5]})}).addTo(MAP));
- ps.sort((a,b)=>units.filter(u=>u.project===a.name).length-units.filter(u=>u.project===b.name).length).forEach(p=>{const n=units.filter(u=>u.project===p.name).length,z=n?58:42;
-  MK[p.name]=L.marker(X.coords[p.name],{title:p.name,riseOnHover:true,zIndexOffset:n?1000:0,icon:L.divIcon({className:'',html:`<div class="ppin${n?' sell':''}" style="--c:${pcolor(p)};background-image:url('${esc(img(p.name))}')">${n?`<b>${n}</b>`:''}</div>`,iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}).addTo(MAP).bindPopup(()=>popup(p),{maxWidth:280,minWidth:260,className:'mpopw'}).bindTooltip(esc(p.name),{direction:'bottom',offset:[0,z/2-2],permanent:!!n,className:'plabel'+(n?' on':'')})});
+ ps.sort((a,b)=>units.filter(u=>u.project===a.name).length-units.filter(u=>u.project===b.name).length).forEach(p=>{const n=units.filter(u=>u.project===p.name).length,z=n?58:36;
+  MK[p.name]=L.marker(X.coords[p.name],{title:p.name,riseOnHover:true,zIndexOffset:n?1000:0,icon:L.divIcon({className:'',html:`<div class="ppin${n?' sell':''}" style="--c:${pcolor(p)};background-image:url('${esc(img(p.name))}')">${n?`<b>${n}</b>`:''}</div>`,iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}).addTo(MAP).bindPopup(()=>popup(p),{maxWidth:280,minWidth:260,className:'mpopw'}).bindTooltip(esc(p.name),{direction:p.name==='Sierra'?'top':'bottom',offset:[0,p.name==='Sierra'?-z/2+2:z/2-2],permanent:!!n,className:'plabel'+(n?' on':'')})});
  MAP.fitBounds(L.latLngBounds(ps.map(p=>X.coords[p.name])).pad(.08));
 }
 $('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)mapView(b.dataset.c)});
