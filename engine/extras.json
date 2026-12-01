@@ -1176,5 +1176,1254 @@
    ],
    "tag": "Art in Every Curve"
   }
+ },
+ "media": {
+  "Element": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/1.Elevation.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/2.Hero-Shot.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.Elevation-Top-Shot.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/1.Elevation-Night-Shot.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/2.Top-View-Elevation.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/Living-Room.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/Kitchen-Area.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/Bedroom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/Bathroom.jpg"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/3.Podium-Leisure-Pool-Top-View.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/3.Grand-Drive-and-Retial-Frontage.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.Rooftop-Shot.jpg"
+   ],
+   "amen": [
+    [
+     "Leisure Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/1.-Leisure-Pool.png"
+    ],
+    [
+     "Rooftop Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/15.-Rooftop-Infinity-Pool.png"
+    ],
+    [
+     "Steam and Sauna",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/12.-Steam-and-Sauna.png"
+    ],
+    [
+     "Walking Trail",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/11.-Walking-Trail.png"
+    ],
+    [
+     "BBQ Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/8.-BBQ-Area.png"
+    ],
+    [
+     "Outdoor Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/7.-Outdoor-Gym.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/11.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Clubhouse",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/10.-Clubhouse.png"
+    ],
+    [
+     "Double-Height Signature Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/5.-Double-Height-Signature-Lobby.png"
+    ],
+    [
+     "Yoga Meditation Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/6.-Yoga-Meditation-Deck.png"
+    ],
+    [
+     "Leisure Seating",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Leisure-Deck.png"
+    ],
+    [
+     "Outdoor Dining Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/16.-Outdoor-Dining-Area.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Kids Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Splash-Pad.png"
+    ],
+    [
+     "Outdoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/10.-Outdoor-Kids-Play-Area.png"
+    ],
+    [
+     "Zen Garden",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/15.-Zen-Garden.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Element by Iman",
+     "mp4",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/Element-by-Iman-Video-Website-Homepage.mp4"
+    ]
+   ]
+  },
+  "113 Residences": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/1.-Elevation.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/2.-Elevation.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/1-Exterior.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/2-Exterior.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/3-Exterior.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/6.-Living-Room.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/7.-Kitchen-Area.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/8.-Dining-Area.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/9.-Bedroom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/10.-Bathroom.jpg"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/3.-Leisure-Deck.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/4.-The-Arrival.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/07/5.-Double-Height-Entrance-Lobby.jpg"
+   ],
+   "amen": [
+    [
+     "Leisure Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Infinity-Pool.png"
+    ],
+    [
+     "Skyview Pool Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/08/deck.png"
+    ],
+    [
+     "Rooftop Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/15.-Rooftop-Infinity-Pool.png"
+    ],
+    [
+     "Rooftop BBQ Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/14.-Rooftop-BBQ-Area.png"
+    ],
+    [
+     "Rooftop Kids Play and Meditation Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/11.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Sauna and Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/8.-Sauna-and-Steam-Room.png"
+    ],
+    [
+     "Yoga Zone",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/9.-Yoga-Zone.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/11.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Clubhouse",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/10.-Clubhouse.png"
+    ],
+    [
+     "Double-Height Signature Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/07/5.-Double-Height-Signature-Lobby.png"
+    ],
+    [
+     "Leisure Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Leisure-Deck.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Lifestyle video",
+     "drive",
+     "14TDky7coXyI8zXxE7UHGipniba4xvSyd"
+    ],
+    [
+     "Project film",
+     "mp4",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/01/113-Residences.mp4"
+    ]
+   ]
+  },
+  "Oxford Cove": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/1.-Elevation.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/2.-Elevation-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/Exterior-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/Exterior-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/Exterior-3.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/6.-Living-room.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/7.-Kitchen.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/8.-Bedroom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/9.-Bathroom.jpg"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/3.-Amenity-deck.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/4.-Grand-Drive.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2026/01/5.-Double-Height-Entrance-Lobby.jpg"
+   ],
+   "amen": [
+    [
+     "30M Rooftop Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Infinity-Pool.png"
+    ],
+    [
+     "38M Leisure Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Adults-Pool.png"
+    ],
+    [
+     "Outdoor Activity",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/05/outdoor_activity.png"
+    ],
+    [
+     "Yoga Meditation Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/6.-Yoga-Meditation-Deck.png"
+    ],
+    [
+     "Leisure Seating",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Leisure-Deck.png"
+    ],
+    [
+     "Outdoor Dining Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/16.-Outdoor-Dining-Area.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Kids Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Splash-Pad.png"
+    ],
+    [
+     "Outdoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/10.-Outdoor-Kids-Play-Area.png"
+    ],
+    [
+     "Jacuzzi",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Jacuzzi.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Show apartment tour",
+     "drive",
+     "1lOot0H3a7Y7DUsK130glbY3COTyMBGKi"
+    ]
+   ]
+  },
+  "Sierra": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/1.-Elevation_v1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/2.-Elevation_v1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/SIERRA-SIDE-ELEVATION.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/06_Living-rom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/07_kitchen.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/08_Bedroom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/09_Bathroom.jpg"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/03_Gran-Drive.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/3.Double-Height-Signature-Lobby.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/08/05_Amenity-Deck.jpg"
+   ],
+   "amen": [
+    [
+     "Water Garden",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/08/water-lily.png"
+    ],
+    [
+     "Sky Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/08/deck.png"
+    ],
+    [
+     "Indoor Yoga",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/08/yoga-pose.png"
+    ],
+    [
+     "Jungle Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/State-of-The-Art-Gymnasium.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Double Height Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/9.-Double-Height-Lobby.png"
+    ],
+    [
+     "Outdoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/10.-Outdoor-Kids-Play-Area.png"
+    ],
+    [
+     "Yoga Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Yoga-Deck.png"
+    ],
+    [
+     "Clubhouse",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Club-House.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ],
+    [
+     "Swimming Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Swimming-Pool.png"
+    ],
+    [
+     "Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Project film",
+     "mp4",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/01/sierra_video_ads_horizontal.mp4"
+    ],
+    [
+     "Show apartment tour",
+     "drive",
+     "1RMFPIoNET31iB226Yrm9_sBx0Rp16KNI"
+    ]
+   ]
+  },
+  "15 Cascade": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/15-cascade-Elevation-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Daylight-Elevation-Render-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/15_Cascade_c.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Grand-Drive-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Sky-Garden-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Double-Height-Lobby.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Gamezon-and-Mutlipurpose-Lounge-2-1.jpg"
+   ],
+   "amen": [
+    [
+     "15,000 Sq.ft Double Height Retail",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/15000-Sq.ft-Double-Height-Retail.png"
+    ],
+    [
+     "7,000 Sq.ft Beach Edge Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/7000-Sq.ft-Beach-Edge-Pool.png"
+    ],
+    [
+     "30M Sky Deck Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Basketball Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Basketball-Court.png"
+    ],
+    [
+     "Skyfit Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skyfit-Gym.png"
+    ],
+    [
+     "Multi-Sports Zone",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Multi-Sports-Zone.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Skate Park",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skate-Park.png"
+    ],
+    [
+     "Sky Garden",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sky-Garden.png"
+    ],
+    [
+     "Forest Trail",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Forest-Trail.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ],
+    [
+     "Garden Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Tranquil-Garden-Area-for-Residence.png"
+    ],
+    [
+     "Fitness Studio",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ]
+   ],
+   "vid": []
+  },
+  "One Park Square": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/One-Park-Square_c-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-5.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/living-room.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Kitchen-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Bedroom-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Bathroom-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-1.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "40M Leisure Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Adults-Pool.png"
+    ],
+    [
+     "Jungle Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/State-of-The-Art-Gymnasium.png"
+    ],
+    [
+     "Pet Zone",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pet-Zone.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Pool Bar",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pool-Bar.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Skate Park",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skate-Park.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Splash-Pad.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Show apartment tour",
+     "drive",
+     "1tkXIRki-cwrgN_73FNSH7c04LQlNTuH3"
+    ]
+   ]
+  },
+  "One Sky Park": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/one-sky-park_main_c.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-5-1.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/2-2bhk_View04-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/4-2bhk_View24-1.jpg"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "35M Sky Bridge Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "45M Beach Edge Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/7000-Sq.ft-Beach-Edge-Pool.png"
+    ],
+    [
+     "3,000 Sq.ft Skyfit Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skyfit-Gym.png"
+    ],
+    [
+     "Jungle Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/State-of-The-Art-Gymnasium.png"
+    ],
+    [
+     "Basketball Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Basketball-Court.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Skate Park",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skate-Park.png"
+    ],
+    [
+     "Forest Trail",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Forest-Trail.png"
+    ],
+    [
+     "Multi Purpose Lounge",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Multi-Purpose-Lounge.png"
+    ],
+    [
+     "Padel Tennis Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Table-Tennis.png"
+    ],
+    [
+     "Virtual Reality Golf",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Mask-group.png"
+    ],
+    [
+     "Rooftop Cinema",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Cinema.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ]
+   ],
+   "vid": []
+  },
+  "One Park Central": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/One-Park-Central_c-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-2.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-3.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Amenities-Deck-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Infinity-Pool-35m-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Roof-Top-Infinity-Pool-1.jpg"
+   ],
+   "amen": [
+    [
+     "Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Roof Top Jacuzzi",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Jaccuzi-Jets.png"
+    ],
+    [
+     "Basketball Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Basketball-Court.png"
+    ],
+    [
+     "Tennis Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Table-Tennis.png"
+    ],
+    [
+     "Skate Park",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Skate-Park.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Outdoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/10.-Outdoor-Kids-Play-Area.png"
+    ],
+    [
+     "Virtual Reality Golf",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Mask-group.png"
+    ],
+    [
+     "Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Splash-Pad.png"
+    ],
+    [
+     "Zen Garden",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/15.-Zen-Garden.png"
+    ],
+    [
+     "Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Outdoor Yoga Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Yoga-Deck.png"
+    ],
+    [
+     "Sauna (Male/Female)",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Lifestyle video",
+     "drive",
+     "1RUsOPbBVeerwhqiGzAqVyC45mH8jecQr"
+    ],
+    [
+     "Teaser",
+     "drive",
+     "1mq56-6Kyz1Xzc7PrDhEVHzOb2syCJPeY"
+    ]
+   ]
+  },
+  "Gardens 2": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-5.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-5.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-5.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Gardens-2-01-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Amenities-Deck-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Infinity-Pool-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Rooftop-Infinity-Pool-1-1.jpg"
+   ],
+   "amen": [
+    [
+     "Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Pool Table",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pool-Table.png"
+    ],
+    [
+     "Leisure Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Leisure-Deck.png"
+    ],
+    [
+     "Library Wall",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Library-Wall.png"
+    ],
+    [
+     "Meditation Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Meditation-Area.png"
+    ],
+    [
+     "Pool Sun Loungers Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pool-Sun-Loungers-Area.png"
+    ],
+    [
+     "Seating Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Seating-Area.png"
+    ],
+    [
+     "Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Splash-Pad.png"
+    ],
+    [
+     "Foosball Table",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Foosball-Table.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Lifestyle video",
+     "drive",
+     "17MuKzpFtPNUc2ON5uH8Lh2TgapoSLaJM"
+    ]
+   ]
+  },
+  "10 Oxford": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/10-Oxford-by-Iman_c-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-6.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-6.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-6.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-6.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-5-4.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1-The-Kitchen-view-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/2-Living-Room-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/3-Bedroom-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/4-Bathroom-3-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-6.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-6.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Fitness Center",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/5.-Fitness-Center.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Pool Table",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pool-Table.png"
+    ],
+    [
+     "Leisure Deck",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Leisure-Deck.png"
+    ],
+    [
+     "Library Wall",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Library-Wall.png"
+    ],
+    [
+     "Meditation Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Meditation-Area.png"
+    ],
+    [
+     "Pool Sun Loungers Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Pool-Sun-Loungers-Area.png"
+    ],
+    [
+     "Seating Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Seating-Area.png"
+    ],
+    [
+     "Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Splash-Pad.png"
+    ],
+    [
+     "Foosball Table",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Foosball-Table.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford Gardens": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Front-View-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-11.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-9.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-9.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-9.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-9.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Oxford-Gardens-c.jpg"
+   ],
+   "amen": [
+    [
+     "Rooftop Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/13.-Roogftop-Infinty-Pool.png"
+    ],
+    [
+     "15M Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Rooftop Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Rooftop Cinema",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Cinema.png"
+    ],
+    [
+     "Padel Tennis Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Table-Tennis.png"
+    ],
+    [
+     "Sauna Steam Room",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sauna-Steam-Room.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Playground.png"
+    ],
+    [
+     "Library Wall",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Library-Wall.png"
+    ],
+    [
+     "Jacuzzi Jets",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Jaccuzi-Jets.png"
+    ],
+    [
+     "Outdoor Yoga Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Yoga-Deck.png"
+    ],
+    [
+     "BBQ & Seating",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-BBQ-amp-Seating.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Handover",
+     "drive",
+     "1Ha-lvI7MXCfIPOTn1L3tXJO-maj9pcXS"
+    ]
+   ]
+  },
+  "The Grove": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/the-grove-by-iman-big_c.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Front-View-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-8.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1-Dining-Area-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/2-Living-room-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/3-Bedroom-1-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/4-Bathroom-2-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-9.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Basketball-and-seating-view-1.jpg"
+   ],
+   "amen": [
+    [
+     "Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Swimming Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Swimming-Pool.png"
+    ],
+    [
+     "Roof Top Jacuzzi",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Jaccuzi-Jets.png"
+    ],
+    [
+     "Basketball Court",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Basketball-Court.png"
+    ],
+    [
+     "Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Indoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/4.-Indoor-Kids-Play-Area.png"
+    ],
+    [
+     "Kids Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Pool.png"
+    ],
+    [
+     "Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Playground.png"
+    ],
+    [
+     "Splash Pad",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Splash-Pad.png"
+    ],
+    [
+     "Jacuzzi",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Jacuzzi.png"
+    ],
+    [
+     "Outdoor Seating Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Seating-Area.png"
+    ],
+    [
+     "Rooftop BBQ & Seating",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-BBQ-amp-Seating.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Lifestyle video",
+     "drive",
+     "1tMGCDOVgGBN7IyEpNjsSzVHi5khkzWCV"
+    ],
+    [
+     "Handover",
+     "drive",
+     "1YtMwr4xmgKQ3xwP2tIXwGjHryFlh7m3m"
+    ]
+   ]
+  },
+  "Oxford Terraces 2": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Oxford-Terraces-2_c.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-12.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-10.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/top-slid-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/top-slid-2.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1-kitchen_View03-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-11.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-11.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-11.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Rooftop Infinity Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/13.-Roogftop-Infinty-Pool.png"
+    ],
+    [
+     "Majestic Pool on Podium Level",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Infinity-Pool.png"
+    ],
+    [
+     "Rooftop BBQ & Seating",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-BBQ-amp-Seating.png"
+    ],
+    [
+     "Tranquil Garden Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Tranquil-Garden-Area-for-Residence.png"
+    ],
+    [
+     "Sunken Seating by the Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sunken-Seating-by-the-Pool.png"
+    ],
+    [
+     "Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Playground.png"
+    ]
+   ],
+   "vid": [
+    [
+     "Project completion",
+     "drive",
+     "1vKfgYlSZuUIMHpFgyQT7nPC2u_E7xuju"
+    ]
+   ]
+  },
+  "Oxford Terraces": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/oxford-terraces-big-img.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-13.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-11.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-11.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1-Kitchen-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/2-Living-room-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/3-Dining-Area.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/4-Bathroom-1.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-12.webp"
+   ],
+   "amr": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Cabana-and-Decks.jpg"
+   ],
+   "amen": [
+    [
+     "Rooftop Adults Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Adults-Pool.png"
+    ],
+    [
+     "Adults Pool Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Cabana and Decks",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sunken-Seating-by-the-Pool.png"
+    ],
+    [
+     "Double Height Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/9.-Double-Height-Lobby.png"
+    ],
+    [
+     "Garden Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Tranquil-Garden-Area-for-Residence.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford 212": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/oxford-21big-img.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-14.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-12.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-12.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-10.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1-Kitchen.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/2-Living-room.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/3-Bedroom.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/inrerior-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/inrerior-2.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Rooftop Adults Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Adults-Pool.png"
+    ],
+    [
+     "Rooftop Outdoor Cinema",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Cinema.png"
+    ],
+    [
+     "Cabana and Decks",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sunken-Seating-by-the-Pool.png"
+    ],
+    [
+     "Gym",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Barbecue Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ],
+    [
+     "Outdoor Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2026/11/10.-Outdoor-Kids-Play-Area.png"
+    ],
+    [
+     "Garden Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Tranquil-Garden-Area-for-Residence.png"
+    ],
+    [
+     "Lift Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Resident-Lobby.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford Boulevard": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Oxford-Boulevard_c.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-15.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-13.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-13.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-13.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-13.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-11.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-5-3.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Rooftop Adults Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Adults-Pool.png"
+    ],
+    [
+     "Resort Style Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/30-Meters-Sky-Deck-Infinity-Pool.png"
+    ],
+    [
+     "Fitness Studio",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Rooftop-Gym.png"
+    ],
+    [
+     "Green Yoga Space",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Yoga-Deck.png"
+    ],
+    [
+     "Skyview BBQ Lounge",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Barbecue-Area.png"
+    ],
+    [
+     "Rooftop Garden",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sky-Garden.png"
+    ],
+    [
+     "Resident Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Resident-Lobby.png"
+    ],
+    [
+     "Changing Rooms",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Changing-Rooms.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford Residence 2": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/3_Oxford-Residence-2-2.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-16.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-14.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-13.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-11.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/intrior-1.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/intrior-2.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/intrior-3.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/intrior-4.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Swimming Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Swimming-Pool.png"
+    ],
+    [
+     "State of The Art Gymnasium",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/State-of-The-Art-Gymnasium.png"
+    ],
+    [
+     "Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Playground.png"
+    ],
+    [
+     "Designer Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sunken-Seating-by-the-Pool.png"
+    ],
+    [
+     "High Speed Elevators",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Seating-Area.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford Residence": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/Oxford-Residence_c.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-2-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-3-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-4-7.webp"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-7.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-7.webp"
+   ],
+   "amr": [],
+   "amen": [
+    [
+     "Swimming Pool",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Swimming-Pool.png"
+    ],
+    [
+     "State of The Art Gymnasium",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/State-of-The-Art-Gymnasium.png"
+    ],
+    [
+     "Kids Play Area",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Kids-Playground.png"
+    ],
+    [
+     "Designer Lobby",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Sunken-Seating-by-the-Pool.png"
+    ],
+    [
+     "High Speed Elevators",
+     "https://api.imandevelopers.com/wp-content/uploads/2025/04/Seating-Area.png"
+    ]
+   ],
+   "vid": []
+  },
+  "Oxford Villas": {
+   "ext": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/oxford-villa-big-img.jpg",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/exterior-1-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/1_Oxford-Villa-2.jpg"
+   ],
+   "int": [
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-1-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-2-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-3-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-4-8.webp",
+    "https://api.imandevelopers.com/wp-content/uploads/2025/03/interior-5-2.webp"
+   ],
+   "amr": [],
+   "amen": [],
+   "vid": []
+  }
  }
 }
