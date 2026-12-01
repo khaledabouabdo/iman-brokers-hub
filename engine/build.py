@@ -43,6 +43,7 @@ for u in rows(units_f):
         "price": num(u["Selling price (AED)"]), "discount": str(u["Discount"]), "after": num(u["Price after discount (AED)"]),
         "plan": u["Payment plan"], "status": u["Status"] or "Available",
         "pick": str(u.get("Unit of the day") or "").strip().lower() in ("yes", "y", "x", "1", "true"),
+        "offer": str(u.get("Sales offer") or "").strip() if str(u.get("Sales offer") or "").strip().startswith(("https://", "img/", "offers/")) else "",
     })
 
 # ---- availability history -> badges ----
