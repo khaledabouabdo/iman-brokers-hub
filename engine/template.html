@@ -303,7 +303,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
   <div class="seg" role="group" aria-label="Area unit"><button id="aF" aria-pressed="true">sqft</button><button id="aM" aria-pressed="false">m²</button></div>
  <label><span data-i="currency">Currency</span> <select id="cur"></select></label>
  <div class="seg" role="group" aria-label="Language"><button id="lE" aria-pressed="true">EN</button><button id="lA" aria-pressed="false" lang="ar">عربي</button></div>
- <span class="upd" id="upd"></span>
+ <span class="upd" id="upd" hidden></span>
  <div class="baract"><a class="bwa" href="https://wa.me/971525797173"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="waMe">WhatsApp me</span></a><a class="bav" href="#availability" data-i="seeAv">See availability</a></div>
 </div></div>
 <header class="band hero" style="background-image:url('img/element.jpg')">
@@ -670,7 +670,7 @@ seg('aF','aM','area','sqft','m2');seg('lE','lA','lang','en','ar');
 $('cur').innerHTML=Object.keys(CUR).map(c=>`<option${c===S.cur?' selected':''}>${c}</option>`).join('');
 $('cur').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
 function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers Hub · Khaled Mohamed':'Iman Developers · Live Availability · Khaled Mohamed';document.body.classList.toggle('client',S.mode==='client');filtersUI();figs();ticker();gal();chips();table();terms();track();port();tray();
- $('upd').textContent=t('updated')+' \u2068'+D.updated+'\u2069';$('upd2').textContent=t('footNote')+' \u2068'+D.updated+'\u2069. '+t('footNote2');
+ $('upd').textContent='';$('upd2').textContent=t('footNote2');
  if(MAP)Object.values(MK).forEach(m=>m.closePopup());
  if($('ov').classList.contains('on'))fromHash();}
 render();mapInit();fromHash();
