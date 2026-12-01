@@ -360,12 +360,18 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .oact{display:flex;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:no-preference){.offer{animation:uglow 2.8s ease-in-out infinite}.otag{animation:gshine 3.5s ease-in-out infinite}}
 @media(max-width:760px){.offer{grid-template-columns:1fr;padding:12px}.opost img{width:100%;max-height:220px}.obon div{padding:10px 8px}.obon b{font-size:18px;white-space:nowrap}.oact{display:grid}.oact .btn{justify-content:center;text-align:center}}
+
+.barbrand{text-decoration:none;cursor:pointer}.barbrand:hover{color:#8a6a2c}
+.upbtn{position:fixed;right:16px;bottom:22px;z-index:650;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#064322;color:#f6e7b8;box-shadow:0 0 0 2px #e9d08a,0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+[dir=rtl] .upbtn{right:auto;left:16px}
+.scrolled .upbtn{opacity:1;pointer-events:auto;transform:none}
+.tray.on~.upbtn,.scrolled:has(.tray.on) .upbtn{bottom:86px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="bar"><div class="wrap">
- <span class="barbrand" data-i="hubTitle">Iman's Brokers Hub</span>
+ <a class="barbrand totop" href="#" data-i="hubTitle" aria-label="Back to top">Iman's Brokers Hub</a>
   <div class="seg" role="group" aria-label="Area unit"><button id="aF" aria-pressed="true">sqft</button><button id="aM" aria-pressed="false">m²</button></div>
  <label><span data-i="currency">Currency</span> <select id="cur"></select></label>
  <div class="seg" role="group" aria-label="Language"><button id="lE" aria-pressed="true">EN</button><button id="lA" aria-pressed="false" lang="ar">عربي</button></div>
@@ -398,6 +404,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 <section class="uod" id="uod" hidden></section>
 <section class="offers" id="offers" hidden><div class="wrap"><div class="eyebrow" data-i="offersE">Current offers</div><div id="offersL"></div></div></section>
 
+<a class="totop upbtn" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 14l6-6 6 6"/></svg></a>
 <main>
 <section class="band el" id="element"><div class="wrap two">
  <div class="elpic">
@@ -759,6 +766,8 @@ function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers H
  if(MAP)Object.values(MK).forEach(m=>m.closePopup());
  if($('ov').classList.contains('on'))fromHash();}
 render();mapInit();fromHash();
+document.addEventListener('click',e=>{const a=e.target.closest('.totop');if(!a)return;e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})});
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>700),{passive:true});
 const cnt=document.querySelectorAll('[data-count]');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),d=1400;const step=n=>{const p=Math.min(1,(n-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};el.textContent='0'+suf;requestAnimationFrame(step)}),{threshold:.6});cnt.forEach(c=>io.observe(c))}
 }
