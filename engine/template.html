@@ -345,21 +345,21 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 
 /* current offers */
 .offers{background:#fbf8f2;padding:10px max(5vw,16px) 34px}
-.offers .eyebrow{margin-bottom:14px}
+.offh{font:400 clamp(28px,3.2vw,40px)/1.1 Marcellus,serif;text-transform:uppercase;letter-spacing:.02em;color:#064322;margin:8px 0 16px;display:flex;align-items:center;gap:12px}.offh::before{content:"";width:10px;height:10px;background:linear-gradient(135deg,#c9a24d,#f6e7b8);transform:rotate(45deg);flex:none}
 .offer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;background:#fff;color:#2b3a31;padding:16px;border:1px solid #c9a24d;box-shadow:0 14px 40px rgba(168,135,90,.22)}
 .offer+.offer{margin-top:14px}
 .opost img{width:170px;height:100%;max-height:255px;object-fit:cover;object-position:top;display:block;box-shadow:0 8px 22px rgba(6,67,34,.18)}
 .obd{display:flex;flex-direction:column;justify-content:center;gap:10px}
-.otag{align-self:flex-start;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;color:#064322;background:linear-gradient(100deg,#c9a24d,#f6e7b8 45%,#e9d08a 55%,#b8913f);background-size:220% 100%}
-.obd h3{font:400 clamp(24px,2.6vw,34px)/1.1 Marcellus,serif;color:#064322;margin:0}
+.otag{align-self:flex-start;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;color:#064322;background:linear-gradient(100deg,#c9a24d,#f6e7b8 45%,#e9d08a 55%,#b8913f);background-size:220% 100%}
+.obd h3{font:400 clamp(28px,3vw,40px)/1.1 Marcellus,serif;color:#064322;margin:0}
 .obon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(168,135,90,.45);border-bottom:1px solid rgba(168,135,90,.45)}
 .obon div{padding:12px 14px;border-inline-start:1px solid rgba(168,135,90,.45);display:grid;gap:2px}.obon div:first-child{border:0;padding-inline-start:0}
-.obon b{font:400 clamp(22px,2.4vw,30px)/1.1 Marcellus,serif;color:#064322}
-.obon span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2c}
-.obon small{font-size:11px;color:#6b756e}
+.obon b{font:400 clamp(24px,2.8vw,36px)/1.1 Marcellus,serif;color:#064322}
+.obon span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2c}
+.obon small{font-size:12.5px;color:#6b756e}
 .oact{display:flex;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:no-preference){.offer{animation:uglow 2.8s ease-in-out infinite}.otag{animation:gshine 3.5s ease-in-out infinite}}
-@media(max-width:760px){.offer{grid-template-columns:1fr;padding:12px}.opost img{width:100%;max-height:220px}.obon div{padding:10px 8px}.obon b{font-size:18px;white-space:nowrap}.oact{display:grid}.oact .btn{justify-content:center;text-align:center}}
+@media(max-width:760px){.offer{grid-template-columns:1fr;padding:12px}.opost img{width:100%;max-height:220px}.obon div{padding:10px 8px}.obon b{font-size:18px;white-space:nowrap}.obon div{padding:10px 6px}.oact{display:grid}.oact .btn{justify-content:center;text-align:center}}
 
 .barbrand{text-decoration:none;cursor:pointer}.barbrand:hover{color:#8a6a2c}
 .upbtn{position:fixed;right:16px;bottom:22px;z-index:650;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#064322;color:#f6e7b8;box-shadow:0 0 0 2px #e9d08a,0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
@@ -402,7 +402,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 
 
 <section class="uod" id="uod" hidden></section>
-<section class="offers" id="offers" hidden><div class="wrap"><div class="eyebrow" data-i="offersE">Current offers</div><div id="offersL"></div></div></section>
+<section class="offers" id="offers" hidden><div class="wrap"><h2 class="offh" data-i="offersE">Current offers</h2><div id="offersL"></div></div></section>
 
 <a class="totop upbtn" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 14l6-6 6 6"/></svg></a>
 <main>
