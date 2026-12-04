@@ -3,7 +3,7 @@
  "units": {
   "113 Residences|G01": {
    "first_seen": "2026-11-30",
-   "after": 2891913.0
+   "after": 2831664.0
   },
   "113 Residences|102": {
    "first_seen": "2026-11-30",
@@ -11,47 +11,47 @@
   },
   "113 Residences|105": {
    "first_seen": "2026-11-30",
-   "after": 2650868.0
+   "after": 2595642.0
   },
   "113 Residences|106": {
    "first_seen": "2026-11-30",
-   "after": 5225370.0
+   "after": 5116508.0
   },
   "113 Residences|107": {
    "first_seen": "2026-11-30",
-   "after": 3053884.0
+   "after": 2990261.0
   },
   "113 Residences|110": {
    "first_seen": "2026-11-30",
-   "after": 2907465.0
+   "after": 2846892.0
   },
   "113 Residences|205": {
    "first_seen": "2026-11-30",
-   "after": 2895307.0
+   "after": 2834988.0
   },
   "113 Residences|209": {
    "first_seen": "2026-11-30",
-   "after": 4150568.0
+   "after": 4064098.0
   },
   "113 Residences|312": {
    "first_seen": "2026-11-30",
-   "after": 3051674.0
+   "after": 2988097.0
   },
   "113 Residences|606": {
    "first_seen": "2026-11-30",
-   "after": 2798688.0
+   "after": 2740382.0
   },
   "113 Residences|709": {
    "first_seen": "2026-11-30",
-   "after": 4188014.0
+   "after": 4100764.0
   },
   "113 Residences|809": {
    "first_seen": "2026-11-30",
-   "after": 2800788.0
+   "after": 2742439.0
   },
   "113 Residences|802": {
    "first_seen": "2026-11-30",
-   "after": 3813667.0
+   "after": 3734216.0
   },
   "Sierra|RETAIL-2": {
    "first_seen": "2026-11-30",
@@ -107,11 +107,11 @@
   },
   "113 Residences|710": {
    "first_seen": "2026-12-04",
-   "after": 3179311.0
+   "after": 3113075.0
   },
   "113 Residences|708": {
    "first_seen": "2026-12-04",
-   "after": 2711706.0
+   "after": 2655212.0
   }
  },
  "sold": [
@@ -141,9 +141,65 @@
   "113 Residences|102": {
    "date": "2026-12-01",
    "from": 3651420.0
+  },
+  "113 Residences|G01": {
+   "date": "2026-12-04",
+   "from": 2891913.0
+  },
+  "113 Residences|105": {
+   "date": "2026-12-04",
+   "from": 2650868.0
+  },
+  "113 Residences|106": {
+   "date": "2026-12-04",
+   "from": 5225370.0
+  },
+  "113 Residences|107": {
+   "date": "2026-12-04",
+   "from": 3053884.0
+  },
+  "113 Residences|110": {
+   "date": "2026-12-04",
+   "from": 2907465.0
+  },
+  "113 Residences|205": {
+   "date": "2026-12-04",
+   "from": 2895307.0
+  },
+  "113 Residences|209": {
+   "date": "2026-12-04",
+   "from": 4150568.0
+  },
+  "113 Residences|312": {
+   "date": "2026-12-04",
+   "from": 3051674.0
+  },
+  "113 Residences|606": {
+   "date": "2026-12-04",
+   "from": 2798688.0
+  },
+  "113 Residences|709": {
+   "date": "2026-12-04",
+   "from": 4188014.0
+  },
+  "113 Residences|809": {
+   "date": "2026-12-04",
+   "from": 2800788.0
+  },
+  "113 Residences|802": {
+   "date": "2026-12-04",
+   "from": 3813667.0
+  },
+  "113 Residences|710": {
+   "date": "2026-12-04",
+   "from": 3179311.0
+  },
+  "113 Residences|708": {
+   "date": "2026-12-04",
+   "from": 2711706.0
   }
  },
- "uod": "113 Residences|102",
+ "uod": "113 Residences|106",
  "uod_history": [
   {
    "key": "One Sky Park|A115",
@@ -152,6 +208,10 @@
   {
    "key": "113 Residences|102",
    "date": "2026-12-01"
+  },
+  {
+   "key": "113 Residences|106",
+   "date": "2026-12-04"
   }
  ]
 }
