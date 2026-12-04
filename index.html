@@ -6,7 +6,7 @@
 <title>Iman's Brokers Hub · Khaled Mohamed</title>
 <meta name="description" content="Live availability across Iman Developers' projects: prices, discounts, payment plans, commission and brochures. Updated daily.">
 <meta property="og:title" content="Iman Developers · Live Availability">
-<meta property="og:description" content="Available units, prices, payment plans and brochures across Iman projects. Updated daily by Khaled Mohamed.">
+<meta property="og:description" content="Available units, prices, payment plans and brochures across Iman projects. Updated daily.">
 <meta property="og:image" content="https://iman-live-availability.khaledmohamed.ae/img/element.jpg">
 <meta property="og:url" content="https://iman-live-availability.khaledmohamed.ae/">
 <meta property="og:type" content="website">
@@ -113,7 +113,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .tag.live{background:var(--gd);color:#fff}.tag.out{background:var(--ink);color:var(--bg)}
 .ladder{display:grid;margin-top:2px}.ladder div{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);padding:6px 0}.ladder b{color:var(--g)}
 .com{font:400 34px/1 Marcellus,serif;color:var(--g)}
-.client .agent-only{display:none!important}body:not(.client) .client-only{display:none!important}
+.client .agent-only{display:none!important}.client a[href^="https://wa.me/971525797173"],.client .who,.client #contact .me{display:none!important}body:not(.client) .client-only{display:none!important}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 .el{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#0d5a33 0%,#064322 45%,#03281a 100%)}
 .el::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 20% 40%,rgba(201,162,77,.18),transparent 70%);pointer-events:none}
@@ -959,7 +959,7 @@ function seg(a,b,k,va,vb){const set=v=>{S[k]=v;$(a).setAttribute('aria-pressed',
 seg('aF','aM','area','sqft','m2');seg('lE','lA','lang','en','ar');
 $('cur').innerHTML=Object.keys(CUR).map(c=>`<option${c===S.cur?' selected':''}>${c}</option>`).join('');
 $('cur').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
-function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers Hub · Khaled Mohamed':'Iman Developers · Live Availability · Khaled Mohamed';document.body.classList.toggle('client',S.mode==='client');filtersUI();figs();ticker();offers();perf();gal();chips();table();terms();track();port();tray();
+function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers Hub · Khaled Mohamed':'Iman Developers · Live Availability';document.body.classList.toggle('client',S.mode==='client');filtersUI();figs();ticker();offers();perf();gal();chips();table();terms();track();port();tray();
  $('upd').textContent='';$('upd2').textContent=t('footNote2');
  if(MAP)Object.values(MK).forEach(m=>m.closePopup());
  if($('ov').classList.contains('on'))fromHash();}
