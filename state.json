@@ -55,19 +55,19 @@
   },
   "Sierra|RETAIL-2": {
    "first_seen": "2026-11-30",
-   "after": 7603116.0
+   "after": 7444718.0
   },
   "Sierra|RETAIL-3": {
    "first_seen": "2026-11-30",
-   "after": 7930932.0
+   "after": 7765704.0
   },
   "Sierra|RETAIL-4": {
    "first_seen": "2026-11-30",
-   "after": 8144748.0
+   "after": 7975065.0
   },
   "Sierra|RETAIL-5": {
    "first_seen": "2026-11-30",
-   "after": 9676411.0
+   "after": 9474819.0
   },
   "15 Cascade|614": {
    "first_seen": "2026-11-30",
@@ -197,6 +197,22 @@
   "113 Residences|708": {
    "date": "2026-12-04",
    "from": 2711706.0
+  },
+  "Sierra|RETAIL-2": {
+   "date": "2026-12-05",
+   "from": 7603116.0
+  },
+  "Sierra|RETAIL-3": {
+   "date": "2026-12-05",
+   "from": 7930932.0
+  },
+  "Sierra|RETAIL-4": {
+   "date": "2026-12-05",
+   "from": 8144748.0
+  },
+  "Sierra|RETAIL-5": {
+   "date": "2026-12-05",
+   "from": 9676411.0
   }
  },
  "uod": "113 Residences|106",
