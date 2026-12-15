@@ -4,7 +4,8 @@ Usage: python3 build.py sheet_units.json sheet_projects.json "<Updated label>" o
 - state.json (optional, updated in place): availability history that drives the New / Back in stock /
   Price drop / Just sold badges. Keep it next to index.html in the website repository.
 - extras.json: map coordinates, construction progress, floor-plan links, payment schedules, form ids.
-- date: today's date in Dubai (defaults to the system date)."""
+- date: today's date in Dubai (defaults to the system date).
+Writes two pages: out/index.html (client, no commission or agency offers) and the broker page next to it (see pages.py)."""
 import datetime, json, os, sys
 
 def num(v):
@@ -93,8 +94,7 @@ if state_f: json.dump(state, open(state_f, "w"), indent=1)
 
 extras = json.load(open(extras_f))
 data = {"updated": updated, "today": today, "projects": projects, "units": live, "sold": sold_recent, "uod": (uod["project"] + "|" + uod["unit"]) if uod else "", "extras": extras}
-html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
-html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
-os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-open(out, "w").write(html)
-print(f"{len(live)} available units, {len(sold_recent)} sold this week, {len(projects)} projects -> {out} ({len(html)//1024} KB)")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pages import write_pages, BROKER_PAGE
+size = write_pages(data, out)
+print(f"{len(live)} available units, {len(sold_recent)} sold this week, {len(projects)} projects -> {out} ({size//1024} KB) + broker page {BROKER_PAGE}")

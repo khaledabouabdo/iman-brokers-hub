@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iman's Brokers Hub · Khaled Mohamed</title>
-<meta name="description" content="Live availability across Iman Developers' projects: prices, discounts, payment plans, commission and brochures. Updated daily.">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+__ROBOTS__
 <meta property="og:title" content="Iman Developers · Live Availability">
 <meta property="og:description" content="Available units, prices, payment plans and brochures across Iman projects. Updated daily.">
 <meta property="og:image" content="https://iman-live-availability.khaledmohamed.ae/img/element.jpg">
-<meta property="og:url" content="https://iman-live-availability.khaledmohamed.ae/">
+<meta property="og:url" content="__OGURL__">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -663,7 +664,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const WA='971525797173',SITE=location.origin+location.pathname;
 const CUR={AED:1,USD:1/3.6725,SAR:3.75/3.6725,QAR:3.64/3.6725,BHD:0.376/3.6725,OMR:0.3845/3.6725};
-const VIEW=new URLSearchParams(location.search).get('view')||'';
+const VIEW='__VIEW__';
+const OLDBROKER=!VIEW&&/^(broker|agent)$/i.test(new URLSearchParams(location.search).get('view')||'');
+if(OLDBROKER){const b=document.createElement('div');b.style.cssText='background:#064322;color:#fff;text-align:center;padding:10px 14px;font:500 14px/1.5 Montserrat,sans-serif';b.textContent='The broker view has a new link. Please ask Khaled for it. · رابط صفحة الوسطاء تغيّر، اطلبه من خالد';document.body.prepend(b)}
 const S={mode:/^(broker|agent)$/i.test(VIEW)?'agent':'client',area:'sqft',cur:'AED',lang:'en',proj:'',sel:new Set(),pstat:'all'};
 try{const s=JSON.parse(localStorage.getItem('khub')||'{}');Object.assign(S,{area:s.area||S.area,cur:CUR[s.cur]?s.cur:'AED',lang:s.lang==='ar'?'ar':'en'})}catch(e){}
 const save=()=>{try{localStorage.setItem('khub',JSON.stringify({area:S.area,cur:S.cur,lang:S.lang}))}catch(e){}};
@@ -915,7 +918,7 @@ function profile(n){
  <h4>${esc(t('theProject'))}</h4><div class="pfst two"><div><small>${esc(t('building'))}</small><b>${esc(pf.cfg||p.config||'–')}</b></div><div><small>${esc(t('homes'))}</small><b>${esc(pf.total||p.total||'–')}</b></div></div>
  ${(pf.mix||[]).length?`<div class="pmix">${pf.mix.map(([a,b])=>`<div><span>${esc(a)}</span><i><em style="width:${Math.max(3,b/mxMix*100)}%"></em></i><b>${b}</b></div>`).join('')}</div>`:''}
  
- <div class="acts">${p.brochure?`<a class="btn g" href="${esc(dl(p.brochure))}" download>${esc(t('viewBrochure'))}</a>`:''}${ll?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}">${esc(t('directions'))}</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n+' by Iman · '+p.location+'\n'+stTxt+'\n'+location.origin+location.pathname+location.search+'#p-'+slug(n))}">${esc(t('share'))}</a><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Khaled, I have a question about '+n+'.')}">${esc(t('askMe'))}</a></div>
+ <div class="acts">${p.brochure?`<a class="btn g" href="${esc(dl(p.brochure))}" download>${esc(t('viewBrochure'))}</a>`:''}${ll?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}">${esc(t('directions'))}</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n+' by Iman · '+p.location+'\n'+stTxt+'\n'+location.origin+'/#p-'+slug(n))}">${esc(t('share'))}</a><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Khaled, I have a question about '+n+'.')}">${esc(t('askMe'))}</a></div>
  </div></div>`);
  history.replaceState(null,'','#p-'+slug(n));
  setTimeout(vidObserve,300);
