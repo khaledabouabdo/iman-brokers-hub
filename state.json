@@ -108,10 +108,6 @@
   "15 Cascade|530": {
    "first_seen": "2026-12-23",
    "after": 1440212.0
-  },
-  "One Park Square|403": {
-   "first_seen": "2026-12-23",
-   "after": 727500.0
   }
  },
  "sold": [
@@ -144,6 +140,11 @@
    "key": "One Sky Park|A507",
    "type": "One Bedroom",
    "date": "2026-12-23"
+  },
+  {
+   "key": "One Park Square|403",
+   "type": "Studio",
+   "date": "2026-12-24"
   }
  ],
  "returned": {
