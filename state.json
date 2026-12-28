@@ -108,6 +108,34 @@
   "15 Cascade|530": {
    "first_seen": "2026-12-23",
    "after": 1440212.0
+  },
+  "113 Residences|G07": {
+   "first_seen": "2026-12-28",
+   "after": 2856284.0
+  },
+  "113 Residences|108": {
+   "first_seen": "2026-12-28",
+   "after": 2557040.0
+  },
+  "113 Residences|207": {
+   "first_seen": "2026-12-28",
+   "after": 2944224.0
+  },
+  "113 Residences|502": {
+   "first_seen": "2026-12-28",
+   "after": 3656094.0
+  },
+  "113 Residences|607": {
+   "first_seen": "2026-12-28",
+   "after": 3124338.0
+  },
+  "113 Residences|805": {
+   "first_seen": "2026-12-28",
+   "after": 2600142.0
+  },
+  "113 Residences|902": {
+   "first_seen": "2026-12-28",
+   "after": 3597211.0
   }
  },
  "sold": [
