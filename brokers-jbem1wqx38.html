@@ -975,5 +975,17 @@ const cnt=document.querySelectorAll('[data-count]');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),d=1400;const step=n=>{const p=Math.min(1,(n-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};el.textContent='0'+suf;requestAnimationFrame(step)}),{threshold:.6});cnt.forEach(c=>io.observe(c))}
 }
 </script>
+<script>
+/* visitor counter: GoatCounter (imanhub). Counts page visits plus Register, Join Group and WhatsApp clicks. */
+{const PG='Broker page';
+window.goatcounter={path:()=>PG,title:PG};
+const hit=n=>{try{window.goatcounter.count({path:PG+': '+n,title:n,event:true})}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ if(a.href.includes('chat.whatsapp.com'))return hit('Join Group');
+ if(a.href.includes('wa.me/971525797173'))hit('WhatsApp')},true);
+const rf=document.getElementById('regF');if(rf)rf.addEventListener('submit',()=>{const v=n=>rf.elements[n].value.trim();if(v('company')&&v('phone')&&v('email')&&rf.elements.email.checkValidity())hit('Register')},true);
+}
+</script>
+<script data-goatcounter="https://imanhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
