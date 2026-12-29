@@ -530,8 +530,8 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gd)}
 .picked .pchip .pim{display:none}.picked .pchip{padding:10px 12px!important;min-height:0}.picked .pchip span,.picked .pchip small{padding:0}}
 /* gold waves retired: Iman style is plain white */
 /* ---------- motion and richer surfaces (all movement is off for visitors who prefer reduced motion) ---------- */
-.hero{isolation:isolate;background-image:url(img/hero/113-residences.jpg)}
-@media(max-width:760px){.hero{background-image:url(img/hero/113-residences-m.jpg)}.hero .who,.hero .jump a,.hero .hcap{backdrop-filter:none}.hero .who{background:rgba(4,20,11,.68)}}
+.hero{isolation:isolate;background-image:none;background-color:#10181c}
+@media(max-width:760px){.hero .who,.hero .jump a,.hero .hcap{backdrop-filter:none}.hero .who{background:rgba(4,20,11,.68)}}
 .hero>.hslides{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hslides i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s ease}.hslides i.on{opacity:1}
 .hero::before{background:linear-gradient(180deg,rgba(4,20,11,.55) 0%,rgba(4,20,11,.12) 30%,rgba(4,20,11,.62) 62%,rgba(4,20,11,.94) 100%)}
@@ -709,6 +709,18 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
 #port,.gal{scroll-padding-inline:max(5vw,16px)}
 [dir=rtl] .pcard h3,[dir=rtl] #avh,[dir=rtl] .md .hd .tag{unicode-bidi:plaintext;text-align:right}
 .md .hd h3{text-transform:uppercase;-webkit-text-stroke:.3px currentColor;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+/* header pictures: the whole building is always visible. On wide screens the picture keeps its full height and melts into a soft copy of itself on the side */
+.hslides{container-type:size}.hslides i{background:none;overflow:hidden}.hslides i.on,.hslides i.was{animation:none}
+.hslides i::before,.hslides i::after{content:"";position:absolute;inset:0;background:var(--b) center/cover no-repeat}
+.hslides i::before{inset:-40px;filter:blur(22px)}
+.hslides i::after{background-image:var(--a)}
+@container (min-aspect-ratio:178/100){.hslides i::after{inset:0 0 0 auto;width:177.78cqh;background-size:100% 100%;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}[dir=rtl] .hslides i::after{inset:0 auto 0 0;-webkit-mask:linear-gradient(270deg,transparent,#000 24%);mask:linear-gradient(270deg,transparent,#000 24%)}}
+.hero{min-height:min(94vh,1000px)}
+@media(max-width:760px){.hslides i::after{inset:64px 0 auto;height:112cqw;background-size:contain;-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+.hgrow{padding-top:86vw}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.05) 110px,rgba(0,0,0,.05) 82vw,rgba(8,14,12,.86) 118vw,rgba(8,14,12,.94) 100%)}}
+@media(min-width:761px){.hero .who{background:rgba(8,16,13,.62);backdrop-filter:blur(10px);padding:10px 20px 10px 10px}[dir=rtl] .hero .who{padding:10px 10px 10px 20px}.hcap{text-shadow:0 1px 10px #000}
+.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.04) 24%,rgba(0,0,0,.08) 48%,rgba(0,0,0,.82) 88%,rgba(0,0,0,.88) 100%),linear-gradient(90deg,rgba(0,0,0,.4),transparent 50%)}
+[dir=rtl] .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.04) 24%,rgba(0,0,0,.08) 48%,rgba(0,0,0,.82) 88%,rgba(0,0,0,.88) 100%),linear-gradient(270deg,rgba(0,0,0,.4),transparent 50%)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1197,10 +1209,10 @@ function render(){applyLang();document.title=S.mode==='agent'?'Iman\'s Brokers H
 render();mapInit();fromHash();
 /* ---------- hero slides: projects with available units ---------- */
 const HS=live().filter(n=>projByName[n]?.img&&/^(113-residences|sierra|15-cascade|one-sky-park)$/.test(projByName[n].img)),CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let HI=0;const hsrc=n=>'img/hero/'+projByName[n].img+(innerWidth<=760?'-m':'')+'.jpg';
+let HI=0;const hsrc=n=>'img/hero/'+projByName[n].img+(innerWidth<=760?'-m':'')+'.webp',hset=(e,n)=>{e.style.setProperty('--a',`url(/${hsrc(n)})`);e.style.setProperty('--b',`url(/img/hero/${projByName[n].img}-b.jpg)`)};
 function heroCap(sw){const c=$('hcap'),n=HS[HI];c.hidden=!n;if(!n)return;const k=units.filter(u=>u.project===n).length;c.innerHTML=`<b><bdi>${esc(n)}</bdi></b><span>${k} ${esc(t('available'))} · ${esc(projByName[n].location||'')}</span><em>${HS.map((_,i)=>`<i class="${i<HI?'done':i===HI?'on':''}"></i>`).join('')}</em>`;if(sw){c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw')}}
-function heroGo(i){const L=[...$('hs').children],im=new Image();im.onload=im.onerror=()=>{L.forEach((x,j)=>{x.classList.toggle('was',j===HI&&j!==i);x.classList.toggle('on',j===i)});HI=i;heroCap(true)};L[i].style.backgroundImage=`url(${hsrc(HS[i])})`;im.src=hsrc(HS[i])}
-if(HS.length){$('hs').innerHTML=HS.map(()=>'<i></i>').join('');$('hs').children[0].style.backgroundImage=`url(${hsrc(HS[0])})`;$('hs').children[0].className='on';heroCap();
+function heroGo(i){const L=[...$('hs').children],im=new Image();im.onload=im.onerror=()=>{L.forEach((x,j)=>{x.classList.toggle('was',j===HI&&j!==i);x.classList.toggle('on',j===i)});HI=i;heroCap(true)};hset(L[i],HS[i]);im.src=hsrc(HS[i])}
+if(HS.length){$('hs').innerHTML=HS.map(()=>'<i></i>').join('');hset($('hs').children[0],HS[0]);$('hs').children[0].className='on';heroCap();
  $('hcap').addEventListener('click',()=>{if(S.proj!==HS[HI])setProj(HS[HI]);$('availability').scrollIntoView({behavior:'smooth'})});
  if(!CALM&&HS.length>1)setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)heroGo((HI+1)%HS.length)},6500)}
 /* ---------- reveal on scroll, counting figures, reading progress ---------- */
