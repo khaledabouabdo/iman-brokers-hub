@@ -796,6 +796,32 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
 .tabs button[aria-selected=true]{background:#064322;border-color:#064322;color:#fff}
 @media(max-width:1180px){.barbrand{font-size:22px;-webkit-text-stroke-width:.6px}}
 @media(max-width:760px){.tabs{gap:8px;margin-bottom:28px}.tabs button,.tabs button[aria-selected=true]{min-height:54px;font-size:16px;padding:0 6px}.mq div{padding-block:18px}.mq span{font-size:17px}.mq span::after{width:7px;height:7px;margin:0 20px 2px}}
+/* 30 Dec 2026: register and contact stand out again and match each other */
+.reg{background:#064322;color:#fff;isolation:isolate;padding-block:clamp(56px,6.6vw,104px)}
+.reg::before{display:block!important;content:"";position:absolute;inset:0;z-index:-1;animation:none!important;background:linear-gradient(90deg,rgba(6,67,34,.95) 0,rgba(6,67,34,.86) 46%,rgba(6,67,34,.5) 100%),url(/img/hero/one-sky-park.webp) center 42%/cover}
+[dir=rtl] .reg::before{background:linear-gradient(270deg,rgba(6,67,34,.95) 0,rgba(6,67,34,.86) 46%,rgba(6,67,34,.5) 100%),url(/img/hero/one-sky-park.webp) center 42%/cover}
+.reg .wrap.two{align-items:center}
+.reg h2{color:#fff!important;font-size:clamp(36px,4.5vw,66px);line-height:1.04}
+.reg .meta{color:#fff;font-size:clamp(16px,1.25vw,19px);line-height:1.6;max-width:46ch;margin-top:18px!important}
+.rst3{list-style:none;counter-reset:r;margin:30px 0 0;padding:0;display:grid;gap:14px}.rst3 li{counter-increment:r;display:flex;align-items:center;gap:16px;font-size:17px;font-weight:500}
+.rst3 li::before{content:counter(r);flex:none;width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#064322;font-weight:600;font-size:17px}
+.reg #regBox{background:#fff;padding:clamp(22px,2.8vw,42px);box-shadow:0 26px 70px rgba(0,0,0,.34)}
+.reg label.f{color:#22302a;font-size:14px;font-weight:500}.reg input{min-height:52px;background:#fff;border:1px solid #9fb0a6;font-size:16px}.reg input:focus{border-color:#064322;outline:2px solid rgba(6,67,34,.25);outline-offset:0}
+.reg .btn.w{min-height:60px;font-size:17px!important;font-weight:600!important;margin-top:6px}
+.foot{border-top:0;padding-top:clamp(44px,5vw,76px)}
+.foot .ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#064322;color:#fff;padding:0 clamp(22px,3.4vw,52px) 0 0;max-width:1240px;margin-inline:auto}[dir=rtl] .foot .ft{padding:0 0 0 clamp(22px,3.4vw,52px)}
+.foot .me{display:grid;grid-template-columns:clamp(190px,18vw,250px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:center}.foot .me img{width:100%;height:100%;min-height:clamp(240px,22vw,300px);object-fit:cover;object-position:50% 20%}
+.foot .me h3{color:#fff;font-size:clamp(32px,3.3vw,48px);line-height:1.05}.foot .me .meta{color:#fff;font-size:16.5px;line-height:1.7}
+.foot .btn.w{background:#fff;border-color:#fff;color:#064322;min-height:58px;padding-inline:26px;font-size:15px!important;font-weight:600!important}.foot .btn.w:hover{background:#e6efe9}
+.client .foot .ft{display:none}#upd2{margin-top:26px}
+@media(max-width:1000px){.foot .ft{grid-template-columns:1fr;gap:0;padding:0!important}.foot .btn.w{margin:0 clamp(16px,3vw,28px) 26px}}
+@media(max-width:760px){.reg::before,[dir=rtl] .reg::before{background:linear-gradient(180deg,rgba(6,67,34,.74) 0,rgba(6,67,34,.95) 46%,#064322 100%),url(/img/hero/one-sky-park-m.webp) center top/100% auto no-repeat}.rst3{margin-top:24px;gap:11px}.rst3 li{font-size:16px;gap:13px}.rst3 li::before{width:34px;height:34px;font-size:16px}
+.foot .me{grid-template-columns:1fr;gap:20px}.foot .me img{width:100%;height:auto;min-height:0;aspect-ratio:4/3.6;object-position:50% 12%}.foot .me>div{padding:0 18px 20px}.foot .me .meta{font-size:15.5px;overflow-wrap:anywhere}.foot .btn.w{width:auto;margin:0 18px 22px}}
+/* track record: no photo, the four figures in one row */
+.trw{display:block;padding-bottom:clamp(38px,4vw,60px)}.trw .meta{max-width:70ch;font-size:clamp(16px,1.2vw,18px)}
+#track .tr-figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,2.6vw,40px);margin-top:26px}#track .tr-figs b{font-size:clamp(42px,5vw,74px)}#track .tr-figs span{font-size:16px;font-weight:500}
+[dir=rtl] .foot .me h3{font-family:HubHead,Montserrat,serif;font-weight:400;letter-spacing:-.01em}
+@media(max-width:760px){#track .tr-figs{grid-template-columns:1fr 1fr}#track .tr-figs b{font-size:44px}#track .tr-figs span{font-size:14.5px}.foot .me img{aspect-ratio:4/3.1;object-position:50% 10%}.foot .btn.w{font-size:14px!important;padding-inline:12px;white-space:nowrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -904,7 +930,7 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
  <h2 data-i="trackH">Track record</h2>
  <p class="meta" style="margin-top:12px;max-width:62ch" data-i="trackP">Iman builds boutique: small buildings with a limited number of homes. What you sell is what gets delivered: compare the renders with the finished buildings below.</p>
  <div class="tr-figs" id="trf"></div>
- </div><figure class="trp"><img src="img/rr/grove_lobby_real.webp" srcset="img/rr/grove_lobby_real-s.webp 640w, img/rr/grove_lobby_real.webp 900w" sizes="(max-width:900px) 92vw, 40vw" decoding="async" alt="Delivered lobby at The Grove by Iman" loading="lazy" width="900" height="1125"><figcaption data-i="trPic">The Grove, delivered</figcaption></figure></div><div class="mq" id="mq" aria-hidden="true"></div></section>
+ </div></div><div class="mq" id="mq" aria-hidden="true"></div></section>
 <section class="band trb"><div class="wrap">
  <div class="cons" id="cons" hidden></div>
  <div class="perf" id="perf">
@@ -958,8 +984,7 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
 <footer class="band foot" id="contact"><div class="wrap"><div class="fln"><i></i><div class="mark">IMAN<small>DEVELOPERS</small></div><i></i></div></div><div class="wrap ft">
  <div class="me"><img decoding="async" src="img/khaled.webp" alt="Khaled Mohamed" loading="lazy"><div><h3>Khaled Mohamed</h3><p class="meta"><span data-i="rmFull">Relationship Manager, Iman Developers</span><br><span data-i="direct">Your direct line for availability, offers and EOIs.</span><br>WhatsApp <span dir="ltr">+971 52 579 7173</span> · khaled@imandevelopers.com</p></div></div>
  <a class="btn w" href="https://wa.me/971525797173" data-i="msgMe">Message me on WhatsApp</a>
- <p class="note" id="upd2" style="flex-basis:100%"></p>
-</div></footer>
+</div><div class="wrap"><p class="note" id="upd2"></p></div></footer>
 
 <div class="tray" id="tray"><div class="wrap">
  <span id="trayT"></span>
