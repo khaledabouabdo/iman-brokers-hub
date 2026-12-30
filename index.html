@@ -761,7 +761,6 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
 .tabs{grid-template-columns:1fr 1fr;gap:8px;border:0;margin-bottom:26px}.tabs button{min-height:48px;border:1px solid #dfe4e1;margin:0;font-size:14.5px}.tabs button[aria-selected=true]{background:#064322;border-color:#064322;color:#fff}}
 
 /* 30 Dec 2026 phone pass */
-.mq div{animation:none!important;transform:none!important;flex-wrap:wrap;justify-content:center;width:auto;padding:0 max(5vw,16px);column-gap:4px}
 .live i{animation:none!important}
 @media(max-width:760px){
  .jump{flex-wrap:wrap!important;overflow:visible!important;gap:4px 20px!important;white-space:normal}
@@ -788,14 +787,15 @@ th{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;bor
 }
 /* 30 Dec 2026: hub name, project names and proof tabs made more visible */
 .barbrand{font-size:27px;color:#064322;letter-spacing:0;-webkit-text-stroke:.75px currentColor;white-space:nowrap}
-.mq{background:#fff;border-block:1px solid #cfdad3}.mq div{padding-block:20px!important;row-gap:14px}
-.mq span{font:600 17px/1.2 Montserrat,sans-serif;color:#064322;letter-spacing:.01em;padding:0}.mq span::after{width:7px;height:7px;margin:0 20px 2px}.mq span:last-child::after{display:none}
+.mq{background:#fff;border-block:1px solid #cfdad3}.mq div{padding-block:24px}.mq:hover div{animation-play-state:paused}
+.mq span{font:600 20px/1.2 Montserrat,sans-serif;color:#064322;letter-spacing:.01em;padding:0}.mq span::after{width:8px;height:8px;margin:0 28px 3px}
+@media(prefers-reduced-motion:reduce){.mq div{width:auto;flex-wrap:wrap;justify-content:center;row-gap:12px;padding-inline:max(5vw,16px)}.mq span:nth-child(n+20){display:none}}
 .tabs{gap:10px;border:0;margin-bottom:38px}
 .tabs button,.tabs button[aria-selected=true]{min-height:66px;margin:0;border:1px solid #b9c9bf;font-size:19px;font-weight:600}
 .tabs button{background:#eef3f0;color:#064322}.tabs button:hover{background:#dfe9e3;border-color:#064322}
 .tabs button[aria-selected=true]{background:#064322;border-color:#064322;color:#fff}
 @media(max-width:1180px){.barbrand{font-size:22px;-webkit-text-stroke-width:.6px}}
-@media(max-width:760px){.tabs{gap:8px;margin-bottom:28px}.tabs button,.tabs button[aria-selected=true]{min-height:54px;font-size:16px;padding:0 6px}.mq div{padding-block:16px!important;row-gap:10px}.mq span{font-size:14px}.mq span::after{width:6px;height:6px;margin:0 11px 2px}}
+@media(max-width:760px){.tabs{gap:8px;margin-bottom:28px}.tabs button,.tabs button[aria-selected=true]{min-height:54px;font-size:16px;padding:0 6px}.mq div{padding-block:18px}.mq span{font-size:17px}.mq span::after{width:7px;height:7px;margin:0 20px 2px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1198,7 +1198,7 @@ $('terms-g').addEventListener('click',e=>{const b=e.target.closest('button[data-
 /* ---------- track record ---------- */
 const cv=v=>v==='BCC'?100:+v;const cl=v=>v==='BCC'?t('bcc'):(+v).toLocaleString('en-US',{maximumFractionDigits:2})+'%';
 function track(){
- const T=X.track;{const M=D.projects.filter(p=>p.show).map(p=>`<span>${esc(p.name)}</span>`).join('');$('mq').innerHTML=`<div>${M}</div>`}
+ const T=X.track;{const M=D.projects.filter(p=>p.show).map(p=>`<span>${esc(p.name)}</span>`).join('');$('mq').innerHTML=`<div>${M}${M}</div>`}
  $('trf').innerHTML=[[2016,t('founded')],[T.launched,t('launched')],[T.handed_over,t('handedOver')],[T.handing_over,t('handingOver')]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  $('cons').innerHTML=Object.entries(X.construction).sort((a,b)=>cv(b[1])-cv(a[1])).map(([n,v])=>`<div><div class="row"><span>${esc(n)}</span><b>${esc(cl(v))}</b></div><div class="prog" role="progressbar" aria-valuenow="${cv(v)}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(n)}"><i style="width:${cv(v)}%"></i></div><span class="meta" style="font-size:12px">${v==='BCC'?esc(t('bccNote')):esc(t('handoverL'))+' '+esc(projByName[n]?.handover||'')}</span></div>`).join('');
  $('rrs').innerHTML=X.rr.map(([p,l,k])=>`<div class="rr"><div class="cmp" style="--x:50%"><img decoding="async" loading="lazy" src="img/rr/${esc(k)}_real${PH?'-s':''}.webp" alt="${esc(p)} ${esc(l)} delivered"><img decoding="async" loading="lazy" class="top" src="img/rr/${esc(k)}_render${PH?'-s':''}.webp" alt="${esc(p)} ${esc(l)} render"><span class="hnd"></span><input type="range" min="0" max="100" value="50" aria-label="${esc(p)} ${esc(l)}: render vs real"></div><p><b>${esc(p)}</b> · ${esc(l)}</p></div>`).join('');
