@@ -260,7 +260,7 @@
    "from": 907435.0
   }
  },
- "uod": "113 Residences|106",
+ "uod": "113 Residences|802",
  "uod_history": [
   {
    "key": "One Sky Park|A115",
@@ -273,6 +273,10 @@
   {
    "key": "113 Residences|106",
    "date": "2026-12-04"
+  },
+  {
+   "key": "113 Residences|802",
+   "date": "2026-12-30"
   }
  ]
 }
